@@ -22,7 +22,8 @@ Hosted free on GitHub Pages from the `main` branch root.
   from Xyean's A3 portfolio boards (Drive: ACADEMIC / COMPETITION / PROFESSIONAL PORTFOLIO.pdf). Items without images
   (Bamiyan, Berger Award) stay in the "Also shortlisted & exhibited" list in `index.html`.
 - `lebenslauf.pdf` (German, with photo) is generated from `lebenslauf.src.html` the same way; `arbeitsproben.pdf` = cover +
-  Drive PROFESSIONAL, ACADEMIC, COMPETITION PORTFOLIO.pdf merged with pikepdf (12 A3 pages).
+  Drive PROFESSIONAL, ACADEMIC, COMPETITION PORTFOLIO.pdf merged with pikepdf (12 A3 pages). The cover (page 1) is printed from `arbeitsproben-cover.src.html` with the
+  same Chrome command (A3 landscape) and swapped in with pikepdf; pages 2–12 stay as they are.
 - The HOAI matrix in `#apply` maps only documented tasks to LP 1–9; change it only from the CV or Xyean's word.
 - `cv.pdf` is generated from `cv.src.html` (public version: no address, phone, DOB, referees' contacts). Regenerate with
   `google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=cv.pdf cv.src.html`. Keep it at 2 A4 pages.
@@ -41,7 +42,8 @@ Hosted free on GitHub Pages from the `main` branch root.
 - Teaching: External Lecturer (part-time), Department of Architecture, HSTU Dinajpur, Jan–Apr 2026 (past). No Khulna University
   teaching on the site — Xyean's decision 2 Nov 2026: the signed CV (22 Sep 2026) is authoritative for every conflict.
 - Certified Rhinoceros Professional · D5 Certified User · Rhino/Grasshopper, AutoCAD, D5 Render
-- IELTS Academic 7.0 (C1) · German: A2 course level, working towards B2
+- IELTS Academic 7.0 (C1) · German: Goethe-Zertifikat A1: Start Deutsch 1 (Goethe-Institut Dhaka, 12/2026) — show the
+  grade only as "ausreichend · pass", never the points; courses up to A2.1 (Deutsch Akademie); working towards B2
 - Projects: High Tech Park Mymensingh (thesis, 2026 degree show) · "Pause in a Motion" metro station ·
   Bamiyan Cultural Centre (competition, shortlisted, UNESCO) · Berger Award (shortlisted) · Ma Matin Library ·
   Ma O Shishu Hospital (PM + construction detailing, JV) · Spaceverse: Silicon Europa, Rasel Residence,
@@ -51,8 +53,8 @@ Hosted free on GitHub Pages from the `main` branch root.
   Bangladesh Ltd. Feb 2024–Feb 2025 (SCRDP for LGED; 2,260 h) · Architect, VolumeZero Ltd. Feb 2020–Jul 2022 (6,215 h) ·
   Assistant Architect, Age & Edge Sep 2019–Jan 2020 · Intern, Bose & Partners Aug 2017–Sep 2018 · B.Arch graduated Jul 2019,
   202.5 credits · IAB Accredited Member & RAJUK enlisted since Dec 2022 · Rhino Certified Professional L1 Oct 2020 ·
-  D5 Certified User Sep 2025 · IELTS 7.0 Dec 2024 · German courses A1.1–A2.1 (Deutsch Akademie) · PICC competition
-  shortlisted Apr 2024 · Berger Award Mar 2023 · Dolpur housing exhibition Nov 2019 · IEB Convention Centre 2017 ·
+  D5 Certified User Sep 2025 · IELTS 7.0 Dec 2024 · German courses A1.1–A2.1 (Deutsch Akademie) · Goethe-Zertifikat A1 12/2026 (ausreichend · pass) · PICC competition
+  exhibition entry Apr 2024 (IAB exhibition; NOT shortlisted — Xyean's correction 10 Dec 2026) · Berger Award Mar 2023 · Dolpur housing exhibition Nov 2019 · IEB Convention Centre 2017 ·
   Bamiyan Feb 2015 · IJMRAP paper 2021 (co-author) · AAKAr sports & cultural manager Feb 2022– · founder of Smart Home
   Mentor (smarthomentor.com). Project roles with dates: Silicon Heights (Sep 2024–), Divisional Training Centre
   (Feb 2024–Feb 2025, for Nippon Koei), Ma Matin Library (Feb 2023–), Single-family Triplex, Mymensingh (Feb 2025–),

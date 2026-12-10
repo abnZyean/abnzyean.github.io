@@ -1503,25 +1503,25 @@ window.PRACTICE_PROJECTS = [
   "en": {
    "t": "Purbachal International Convention Centre",
    "loc": "Purbachal, Dhaka",
-   "d": "Open competition entry, shortlisted for exhibition by the IAB in 2024: a stacked convention centre with ballrooms, auditorium and a public gateway plaza.",
+   "d": "Open competition entry, exhibited by the IAB in 2024: a stacked convention centre with ballrooms, auditorium and a public gateway plaza.",
    "b": "The entry stacks the programme vertically — ballrooms, auditorium, dining and seminar floors — over a ground level that stays open as a public gateway and festival plaza towards the lake. Form development, strategies for naturally ventilated lobbies and peripheral service zones are set out in a series of diagrams; the ground-floor plan resolves 77 functional areas from vehicular entry to backstage.",
    "client": "",
    "year": "2024",
    "area": "",
    "scope": "Convention centre competition",
-   "status": "Shortlisted",
+   "status": "Exhibition entry",
    "role": "Concept development, plan and presentation drawings."
   },
   "de": {
    "t": "Purbachal International Convention Centre",
    "loc": "Purbachal, Dhaka",
-   "d": "Offener Wettbewerb, 2024 vom IAB für die Ausstellung in die engere Auswahl genommen: ein gestapeltes Kongresszentrum mit Ballsälen, Auditorium und öffentlicher Eingangsplaza.",
+   "d": "Offener Wettbewerb, Beitrag 2024 in der Ausstellung des IAB gezeigt: ein gestapeltes Kongresszentrum mit Ballsälen, Auditorium und öffentlicher Eingangsplaza.",
    "b": "Der Beitrag stapelt das Programm – Ballsäle, Auditorium, Gastronomie- und Seminargeschosse – über einem Erdgeschoss, das als öffentliches Tor und Festplaza zum See hin offen bleibt. Formfindung, natürlich belüftete Foyers und periphere Technikzonen sind in einer Diagrammreihe dargestellt; der Erdgeschossgrundriss löst 77 Funktionsbereiche von der Vorfahrt bis zum Backstage.",
    "client": "",
    "year": "2024",
    "area": "",
    "scope": "Wettbewerb Kongresszentrum",
-   "status": "Engere Auswahl",
+   "status": "Ausstellungsbeitrag",
    "role": "Konzeptentwicklung, Pläne und Präsentationszeichnungen."
   },
   "imgs": [
