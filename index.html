@@ -465,6 +465,13 @@ section,[id]{scroll-margin-top:60px}
 .cs-loop{background:#1d1e21;padding:6%}
 .cs-media.no-pins .cs-pin{opacity:0!important}
 .motion .cs{height:400vh}
+/* larger case images (Xyean, 13 Dec 2026: "enlarge it"): the image column runs to the left edge of the screen */
+@media(min-width:900px){
+  .motion .cs-stage{grid-template-columns:minmax(0,2.3fr) minmax(300px,1fr);gap:40px;padding-left:max(20px,calc((100vw - 1720px)/2));padding-right:max(28px,calc((100vw - 1720px)/2))}
+  .motion .cs-media{aspect-ratio:1.9/1;max-height:84vh;border-radius:12px}
+  .motion .cs-i{object-position:50% 50%}
+  .motion .cs .sh h2{font-size:clamp(28px,2.5vw,42px);line-height:1.08}
+}
 @media(min-width:900px){
   .motion .cs .sub{display:none}
   .motion .cs-s a{padding:12px 0}
