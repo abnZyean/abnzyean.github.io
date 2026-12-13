@@ -9,6 +9,11 @@ Hosted free on GitHub Pages from the `main` branch root.
 
 ## Rules
 - Single static page: `index.html` (inline CSS + JS). No build step, no frameworks, no npm.
+- Exception (Dec 2026): the computational case pages in `work/` (work index, `metro-r12`, `daad-5-1`, `htp-thesis-20`,
+  `teaching-and-tools`, and `west-facade-study`, which still has SAMPLE values). They share `assets/case.css`, `assets/work.css`
+  and `assets/work.js`, keep English in the markup with German in `data-de` attributes, and use the same `lang` localStorage key
+  as `index.html`. Each case says who did what: Claude (through Rhino MCP) and ChatGPT wrote and reviewed the scripts; Xyean set
+  the design and the rules and checked the results. Never write "I scripted". `#computational` on the home page links to them.
 - Every visible string exists in BOTH English and German: `<span lang="en">…</span><span lang="de">…</span>`.
   German must be natural, professional German (Sie-form), not word-for-word translation.
 - Practice projects live in `data.js`, synced from the spaceverseltd.com source (`src/constants.ts` + `src/content-de.ts` in repo
@@ -78,3 +83,10 @@ Hosted free on GitHub Pages from the `main` branch root.
 4. Add a one-line work-permit/visa status in the hero summary once Xyean confirms it.
 5. Add a German-HOAI-phase label (LP 1–9) to each project once he confirms which phases he did.
 6. Lighthouse pass: performance, accessibility, SEO ≥ 95.
+
+## Reel layer (Dec 2026)
+`index.html` now has a scroll-driven "reel" layer (CSS block "REEL LAYER" + script block of the same name at the end):
+pinned hero that frames itself, an "AI-computational workflow" band (#ai: I decide · AI writes · Rhino checks · traceable, with four key numbers from the case pages) directly after the hero, a 4-step case stepper (#computational, incl. teaching and tools), word-by-word statement, Silicon Heights as hero and signature-project walkthrough (6 frames, Xyean's choice 10 Dec 2026), horizontal "built work" strip
+(ids in `FEAT`), High Tech Park zoom, and a 3-step computational stepper. Every effect reads one CSS variable `--p` (0→1)
+per `[data-scroll]` section. No JS or prefers-reduced-motion = plain static page. All text still EN/DE; featured cards and
+thesis text come from `data.js`. `index-classic.html` is the previous design, kept for comparison; delete it when no longer needed.

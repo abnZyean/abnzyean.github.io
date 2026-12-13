@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAAD 5-1: one Python script against a SketchUp model — Abdullah Al Numan Xyean</title>
+<meta name="description" content="Computational case: the tower and podium of a Virtual Game Development Center (Studio IX, Khulna University) rebuilt as one Grasshopper Python script from a SketchUp model, with the fit measured per view: 86 to 92 percent within 0.3 m.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/case.css">
+<link rel="stylesheet" href="../../assets/work.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">XYEAN<b>/</b>ARCH</a>
+    <nav aria-label="Site">
+      <a href="../" data-de="Arbeiten">Work</a>
+      <a href="/#apply" data-de="Bewerbung">Application</a>
+      <a href="/#cv" data-de="Lebenslauf">CV</a>
+      <a href="/#contact" data-de="Kontakt">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="q wrap" id="question">
+  <a class="back mono" href="../" data-de="← Alle Arbeiten">← All work</a>
+  <p class="mono" data-de="Computational-Fall 02 · Grasshopper 1 · Python 3 · Dezember 2026">Computational case 02 · Grasshopper 1 · Python 3 · December 2026</p>
+  <h1 data-de="Wie nah kommt ein einzelnes Python-Skript an ein <em>SketchUp</em>-Modell?">How close can one Python script get to a <em>SketchUp</em> model?</h1>
+  <dl class="facts">
+    <div><dt data-de="Projekt">Project</dt><dd data-de="Virtual Game Development Center, Studio IX, Khulna University · Variante DAAD 5-1">Virtual Game Development Center, Studio IX, Khulna University · scheme DAAD 5-1</dd></div>
+    <div><dt data-de="Meine Rolle">My role</dt><dd class="role" data-de="Das SketchUp-Modell ist von mir. Ich habe den Nachbau gesteuert und die Prüfblätter beurteilt; Claude schrieb das Skript über Rhino MCP, ChatGPT Astra prüfte es zweimal.">The SketchUp model is mine. I directed the rebuild and judged the review sheets; Claude wrote the script through Rhino MCP and ChatGPT Astra reviewed it twice.</dd></div>
+    <div><dt data-de="Werkzeuge">Tools</dt><dd>Rhino 9 · Grasshopper 1 · Python 3 · SketchUp 2025 (DAE)</dd></div>
+    <div><dt data-de="Ergebnis">Result</dt><dd data-de="86–92 % jeder Ansicht liegen innerhalb von 0,3 m zur Quelle.">86–92% of each view within 0.3 m of the source.</dd></div>
+  </dl>
+  <nav class="toc" aria-label="On this page">
+    <a href="#model" data-de="Modell">Model</a><a href="#compare" data-de="Vergleich">Compare</a><a href="#fit" data-de="Passung">Fit</a>
+    <a href="#lean" data-de="Neigung">Lean</a><a href="#open" data-de="Offen">Open items</a><a href="#files" data-de="Dateien">Files</a>
+  </nav>
+</section>
+
+<section class="band" id="model">
+  <div class="wrap">
+    <figure class="hero">
+      <button type="button" class="zoomable" data-full="img/podium-south.webp"><img src="img/podium-south.webp" width="1600" height="900" alt="Rhino viewport of the rebuilt podium from the south: cantilevered clad volumes, glazed entrance and diagonal steel supports, tower behind"></button>
+      <figcaption data-de="Grasshopper-Nachbau, Podium von Süden, mit zweifarbiger Bekleidung aus den Fassadendaten.">Grasshopper rebuild, podium from the south, with two-tone cladding from the façade data.</figcaption>
+    </figure>
+    <div class="stats">
+      <div><b>1</b><span data-de="Python-3-Komponente, 21 Eingänge, 13 Ausgänge">Python 3 component, 21 inputs, 13 outputs</span></div>
+      <div><b>18</b><span data-de="Turmgeschosse: 6 Sockel, 4 geneigt, 8 Schaft">tower floors: 6 base, 4 leaning, 8 shaft</span></div>
+      <div><b>56.31°</b><span data-de="Neigung, 3,048 m Versatz je 4,572-m-Geschoss" >lean, 3.048 m shift per 4.572 m floor</span></div>
+      <div><b>+101.27 m</b><span data-de="Oberkante Krone">top of crown</span></div>
+      <div><b>≈ 17,377 m²</b><span data-de="BGF des Turms">tower gross floor area</span></div>
+      <div><b>21.03 m</b><span data-de="Auskragung der Galerie über den Aufzugskern">gallery cantilever past the lift core</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Vergleich">Compare</p><h2 data-de="Quelle, Nachbau, <em>Abweichung</em>">Source, rebuild, <em>deviation</em></h2></div>
+      <p data-de="Wählen Sie eine Ansicht. Im Vergleich ziehen Sie über das Bild: links die SketchUp-Quelle, rechts der Nachbau aus derselben Kamera. Abweichungskarte: Grün liegt nah an der Quelle, Gelb bis Rot weiter weg.">Pick a view. In Compare, drag across the image: the SketchUp source on the left, the rebuild from the same camera on the right. Deviation map: green is close to the source, yellow to red further away.</p>
+    </div>
+    <div class="vw">
+      <div>
+        <div class="stage" id="stage" data-wipe="vcut" data-mode="compare">
+          <img class="sc on" alt=""><img class="rb on" alt=""><img class="dv" alt="">
+          <div class="rule"></div><span class="tag" style="left:10px" data-de="Quelle">Source</span><span class="tag" style="right:10px" data-de="Nachbau">Rebuild</span>
+        </div>
+        <div id="vcutw"><label class="lbl" for="vcut" style="margin-top:12px" data-de="Trennlinie">Divider</label><input type="range" id="vcut" min="0" max="100" value="50"></div>
+      </div>
+      <div class="ctl">
+        <div><span class="lbl" id="vtl" data-de="Ansicht">View</span><div class="chips" id="vtabs" role="radiogroup" aria-labelledby="vtl"></div></div>
+        <div><span class="lbl" id="vml" data-de="Darstellung">Show</span><div class="chips" id="vmodes" role="radiogroup" aria-labelledby="vml"></div></div>
+        <div class="readout" aria-live="polite"><b id="vpct">—</b><span id="vtxt"></span></div>
+        <p class="cap" data-de="Bilder aus den Prüfblättern v4. Ein Klick auf einen Balken unten wählt die Ansicht.">Images from the v4 review sheets. Click a bar below to pick that view.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fit">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Passung">Fit</p><h2 data-de="Gemessen, nicht <em>geschätzt</em>">Measured, not <em>eyeballed</em></h2></div>
+      <p data-de="Anteil jeder Ansicht innerhalb von 0,3 m. Darunter derselbe Abstand über die Flächen, in beide Richtungen.">Share of each view within 0.3 m. Below, the same distance over the surfaces, in both directions.</p>
+    </div>
+    <ul class="bars" id="fitbars" aria-label="Share of each view within 0.3 m">
+      <li data-v="top" style="cursor:pointer"><span data-de="Draufsicht">Top</span><span class="t"><span style="width:92%"></span></span><b>92%</b></li>
+      <li data-v="east" style="cursor:pointer"><span data-de="Ost">East</span><span class="t"><span style="width:90%"></span></span><b>90%</b></li>
+      <li data-v="south" style="cursor:pointer"><span data-de="Süd">South</span><span class="t"><span style="width:89%"></span></span><b>89%</b></li>
+      <li data-v="west" style="cursor:pointer"><span data-de="West">West</span><span class="t"><span style="width:87%"></span></span><b>87%</b></li>
+      <li data-v="north" style="cursor:pointer"><span data-de="Nord">North</span><span class="t"><span style="width:86%"></span></span><b>86%</b></li>
+    </ul>
+    <h3 style="margin:32px 0 8px" data-de="Über die Flächen">Over the surfaces</h3>
+    <ul class="bars" aria-label="Surface distance between source and rebuild">
+      <li><span data-de="Quelle ≤ 0,5 m">Source ≤ 0.5 m</span><span class="t"><span style="width:88%"></span></span><b>88%</b></li>
+      <li><span data-de="Quelle ≤ 1 m">Source ≤ 1 m</span><span class="t"><span style="width:92%"></span></span><b>92%</b></li>
+      <li class="hi"><span data-de="Nachbau ≤ 0,5 m">Rebuild ≤ 0.5 m</span><span class="t"><span style="width:96%"></span></span><b>96%</b></li>
+    </ul>
+    <p class="cap" data-de="Mehr vom Nachbau liegt nah an der Quelle (96 %) als umgekehrt (88 %): Der Nachbau lässt eher Details der Quelle weg, als Geometrie hinzuzufügen, die es dort nicht gibt.">More of the rebuild lies close to the source (96%) than the other way round (88%): the rebuild leaves some source detail out rather than adding geometry that isn't there.</p>
+  </div>
+</section>
+
+<section class="band" id="lean">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Neigung">Lean</p><h2 data-de="Ein Regler, <em>ein</em> Winkel">One input, <em>one</em> angle</h2></div>
+      <p data-de="Der Turm neigt sich über vier Geschosse nach Westen. Der Winkel ergibt sich aus Geschosshöhe und Versatz: atan(4,572 ÷ 3,048) = 56,31°. Geschosshöhe, Versatz, Breite 28,96 m und Kronenneigung 25° sind die Standardwerte des Skripts; der Sockel ist vereinfacht.">The tower leans west over four floors. The angle follows from floor height and shift: atan(4.572 ÷ 3.048) = 56.31°. Floor height, shift, width 28.96 m and the 25° crown slope are the script's defaults; the base is simplified.</p>
+    </div>
+    <div class="lean">
+      <div class="fig2"><svg id="leansvg" role="img" aria-label="South elevation diagram of the tower: base floors, four floors shifted west, a vertical shaft and a sloped crown"></svg></div>
+      <div class="ctl">
+        <div><label class="lbl" for="leanIn"><span data-de="Versatz je geneigtem Geschoss (lean_shift)">Shift per leaning floor (lean_shift)</span>: <output id="leanOut">—</output></label>
+          <input type="range" id="leanIn" min="0" max="4.6" step="0.001" value="3.048"></div>
+        <div class="readout"><b id="leanAng">—</b><span id="leanTot"></span></div>
+        <div><button type="button" class="btn" id="leanReset" data-de="Standard: 3,048 m">Default: 3.048 m</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="open">
+  <div class="wrap">
+    <div class="head"><div><p class="mono" data-de="Offen">Open items</p><h2 data-de="Was noch <em>fehlt</em>">What is still <em>open</em></h2></div></div>
+    <div class="cols">
+      <div class="card"><h3 data-de="Zweites Review">Second review</h3><p data-de="Etwa sieben kleine, örtliche Punkte aus Astras zweitem Review sind noch offen.">About seven small, local items from Astra's second review are still open.</p></div>
+      <div class="card"><h3 data-de="Was die Zahlen nicht sagen">What the numbers don't say</h3><p data-de="Die Passung misst Geometrie gegen die Quelle. Sie sagt nichts über Statik, Fluchtwege oder Normen; das Modell ist ein Entwurfsmodell.">The fit measures geometry against the source. It says nothing about structure, escape routes or codes; this is a design model.</p></div>
+      <div class="card keep"><h3 data-de="Wer was">Who did what</h3><p data-de="Ich: das SketchUp-Modell, das Ziel des Nachbaus, die Beurteilung der Blätter, die Entscheidungen. Claude: das Python-Skript, über Rhino MCP. ChatGPT Astra: zwei Reviews.">Me: the SketchUp model, the aim of the rebuild, judging the sheets, the decisions. Claude: the Python script, through Rhino MCP. ChatGPT Astra: two reviews.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="files">
+  <div class="wrap">
+    <div class="head"><div><p class="mono" data-de="Dateien">Files</p><h2 data-de="Zum <em>Öffnen</em>">To <em>open</em></h2></div>
+      <p data-de="Alle Eingänge sind optional; die Standardwerte erzeugen das SketchUp-Modell.">Every input is optional; the defaults reproduce the SketchUp model.</p></div>
+    <div class="files">
+      <a href="files/DAAD_5-1_parametric.gh" data-de="Grasshopper-Definition (.gh)">Grasshopper definition (.gh)</a>
+      <a href="files/DAAD_5-1_tower_podium.py" data-de="Python-Skript (.py)">Python script (.py)</a>
+      <a href="files/v4_sheet_elev.jpg" data-de="Prüfblatt Ansichten (.jpg)">Review sheet, elevations (.jpg)</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap chap one">
+    <div><p class="mono" data-de="Weitere Fälle">More cases</p>
+      <ol>
+        <li><a href="../metro-r12/"><span>01</span><b data-de="Eine Station, die sich selbst prüft">A station that checks itself</b><i class="mono" data-de="14 Prüfungen">14 checks</i></a></li>
+        <li><a href="../htp-thesis-20/"><span>03</span><b data-de="Code-Review der Thesis-Türme">Code review of the thesis towers</b><i class="mono" data-de="21 Befunde">21 findings</i></a></li>
+        <li><a href="../teaching-and-tools/"><span>04</span><b data-de="Lehre und Werkzeuge">Teaching and tools</b><i class="mono" data-de="5 Kurseinheiten">5 classes</i></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Abdullah Al Numan Xyean · <a href="mailto:abnzyean@yahoo.com">abnzyean@yahoo.com</a> · <a href="https://www.linkedin.com/in/architect-zyean/">LinkedIn</a></div></footer>
+
+<script type="application/json" id="viewData">
+{"base":"img/","views":[
+ {"id":"south","en":"South","de":"Süd","fit":89},
+ {"id":"north","en":"North","de":"Nord","fit":86},
+ {"id":"east","en":"East","de":"Ost","fit":90},
+ {"id":"west","en":"West","de":"West","fit":87},
+ {"id":"top","en":"Top","de":"Draufsicht","fit":92},
+ {"id":"iso-sw","en":"Iso SW","de":"Iso SW","fit":null},
+ {"id":"iso-ne","en":"Iso NE","de":"Iso NO","fit":null}]}
+</script>
+<script type="application/json" id="leanData">{"floorH":4.572,"shift":3.048,"base":6,"lean":4,"shaft":8,"width":28.96,"crown":25.005}</script>
+<script src="../../assets/work.js"></script>
+</body>
+</html>

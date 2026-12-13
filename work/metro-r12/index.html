@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metro station R12: a definition that checks itself — Abdullah Al Numan Xyean</title>
+<meta name="description" content="Computational case: a Grasshopper definition of a Dhaka MRT Line 6 station with 42 sliders, 8 C# scripts and 14 checks that block the bake when the train, track or roof no longer fit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/case.css">
+<link rel="stylesheet" href="../../assets/work.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">XYEAN<b>/</b>ARCH</a>
+    <nav aria-label="Site">
+      <a href="../" data-de="Arbeiten">Work</a>
+      <a href="/#apply" data-de="Bewerbung">Application</a>
+      <a href="/#cv" data-de="Lebenslauf">CV</a>
+      <a href="/#contact" data-de="Kontakt">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="q wrap" id="question">
+  <a class="back mono" href="../" data-de="← Alle Arbeiten">← All work</a>
+  <p class="mono" data-de="Computational-Fall 01 · Grasshopper 1 · Rhino 9 · Dezember 2026">Computational case 01 · Grasshopper 1 · Rhino 9 · December 2026</p>
+  <h1 data-de="Kann sich ein Stationsmodell selbst <em>sperren</em>, wenn der Zug nicht mehr passt?">Can a station model <em>refuse</em> to bake when the train no longer fits?</h1>
+  <dl class="facts">
+    <div><dt data-de="Projekt">Project</dt><dd data-de="„Pause in Motion“, Station der Dhaka MRT Linie 6 · Studio V, Khulna University · parametrische Definition 2026 (Stand R12)">"Pause in Motion", Dhaka MRT Line 6 station · Studio V, Khulna University · parametric definition 2026 (revision R12)</dd></div>
+    <div><dt data-de="Meine Rolle">My role</dt><dd class="role" data-de="Entwurf und die zu prüfenden Regeln. Die Skripte schrieben Claude (über Rhino MCP) und ChatGPT Astra; ich habe sie gesteuert und geprüft.">Design and the rules to check. Claude (through Rhino MCP) and ChatGPT Astra wrote the scripts; I directed and checked them.</dd></div>
+    <div><dt data-de="Werkzeuge">Tools</dt><dd>Rhino 9 · Grasshopper 1 · C# · Rhino MCP · ChatGPT Astra</dd></div>
+    <div><dt data-de="Ergebnis">Result</dt><dd data-de="14 von 14 Prüfungen bestanden; fällt eine durch, ist das Bake gesperrt.">14 of 14 checks pass; if any fails, the bake is blocked.</dd></div>
+  </dl>
+  <nav class="toc" aria-label="On this page">
+    <a href="#station" data-de="Station">Station</a><a href="#definition" data-de="Definition">Definition</a><a href="#gatesec" data-de="Freigabe">Bake gate</a>
+    <a href="#tests" data-de="Tests">Tests</a><a href="#limits" data-de="Grenzen">Limits</a><a href="#who" data-de="Wer was">Who did what</a><a href="#files" data-de="Dateien">Files</a>
+  </nav>
+</section>
+
+<section class="band" id="station">
+  <div class="wrap">
+    <figure class="hero">
+      <button type="button" class="zoomable" data-full="img/station.webp"><img src="img/station.webp" width="1280" height="720" alt="Rhino viewport: folded ribbon roof over an elevated metro track on a landscaped island between two roads"></button>
+      <figcaption data-de="Modell R12 im Rhino-Viewport, 10. Dezember 2026. Ein gefaltetes Band-Dach über der aufgeständerten Trasse; Oberkante Schiene +8.348,8 mm.">R12 model in the Rhino viewport, 10 December 2026. A folded ribbon roof over the elevated track; top of rail +8,348.8 mm.</figcaption>
+    </figure>
+    <div class="stats">
+      <div><b>216</b><span data-de="Objekte in der Definition">objects in the definition</span></div>
+      <div><b>42</b><span data-de="Regler in vier Gruppen">sliders in four groups</span></div>
+      <div><b>8</b><span data-de="C#-Skripte">C# scripts</span></div>
+      <div><b>14</b><span data-de="Prüfungen vor dem Bake">checks before the bake</span></div>
+      <div><b>1,851</b><span data-de="Objekte pro Bake, ein Undo">objects per bake, one Undo</span></div>
+      <div><b>≤ 0.002 mm</b><span data-de="Abstand des Dachs zu R12">roof deviation from R12</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="definition">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Definition">Definition</p><h2 data-de="Sechs Gruppen, <em>gelesen</em> von oben nach unten">Six groups, <em>read</em> top to bottom</h2></div>
+      <p data-de="Beim Scrollen fährt die Ansicht über das echte Canvas zur jeweiligen Gruppe. Ein Klick auf das Bild öffnet das ganze Canvas. Reglerbereiche in mm, Standardwert fett.">As you scroll, the view moves over the real canvas to each group. Click the image to open the whole canvas. Slider ranges in mm, default in bold.</p>
+    </div>
+    <div class="reader" id="reader">
+      <div class="frame"><button type="button" class="zoomable" data-full="img/canvas.webp" aria-label="Open the whole canvas"><img src="img/canvas.webp" data-w="1578" width="1578" height="5406" alt="The Grasshopper canvas of the station definition, six coloured groups stacked from top to bottom"></button><span class="lab" aria-live="polite"></span></div>
+      <ol class="rsteps">
+        <li class="rstep" data-y0="270" data-y1="1000" data-label="01 RIBBON"><span class="n">01</span><h3 data-de="Band-Dach">Ribbon roof</h3>
+          <p data-de="Ein C#-Skelett baut das gefaltete Dach aus 18 Reglern. Mit 7 Faltungen und Foto-Abgleich 1 entsteht genau das R12-Dach; jede andere Anzahl ergibt eine saubere generative Variante. Glasfugen unter dem Mindestmaß bekommen kein Glas und eine Warnung. Fuge 9 bleibt wie in R12 ohne Glas.">A C# skeleton builds the folded roof from 18 sliders. With 7 folds and photo-match blend 1 it gives exactly the R12 roof; any other fold count gives a clean generative variant. Glass gaps below the minimum get no glass and raise a warning. Gap 9 stays unglazed, as in R12.</p>
+          <ul class="sl"><li>Folds 2–12 · <b>7</b></li><li>Fold pitch 6,000–16,000 · <b>11,209</b></li><li>Photo-match blend 0–1 · <b>1</b></li><li>Min glass gap 0–2,000 · <b>300</b></li><li>Glass panels per gap 1–12 · <b>4</b></li><li>North crest height 12,000–24,000 · <b>17,583</b></li></ul></li>
+        <li class="rstep" data-y0="1090" data-y1="1720" data-label="02 FLOORS"><span class="n">02</span><h3 data-de="Ebenen">Floors</h3>
+          <p data-de="Verteilerebene auf +5.182 und Bahnsteige auf +9.449, in die Hülle geschnitten und 1,2 m von jedem Bein entfernt (Regel aus R9). Die Bahnsteigkante liegt nie näher als die halbe Wagenbreite plus 87 mm Spalt. Treppen-, Aufzugs- und Rolltreppenöffnungen sind nicht ausgeschnitten.">Concourse at +5,182 and platforms at +9,449, clipped inside the shell and kept 1.2 m clear of every leg (a rule from R9). The platform edge is never closer than half the car width plus an 87 mm gap. Stair, lift and escalator openings are not cut.</p>
+          <ul class="sl"><li>Concourse FFL 3,000–7,336 · <b>5,182</b></li><li>Platform FFL 7,000–12,000 · <b>9,449</b></li><li>Leg clearance 0–3,000 · <b>1,200</b></li><li>Platform edge Y 2,500–4,900 · <b>3,562</b></li></ul></li>
+        <li class="rstep" data-y0="1790" data-y1="3150" data-label="03 TRACK"><span class="n">03</span><h3 data-de="Gleis">Track</h3>
+          <p data-de="Zwei Achsen auf Schienenoberkante werden zu Schienen in Spurweite, Gleisbetten, einem 8,5 m breiten Deck und 1.614 Grundplatten im Abstand von 600 mm (C# BASEPLATES).">Two centrelines at top of rail become rails at gauge, track beds, an 8.5 m deck and 1,614 baseplates at 600 mm centres (C# BASEPLATES).</p>
+          <ul class="sl"><li>Rail gauge 1,000–1,676 · <b>1,435</b></li><li>Baseplate pitch 300–1,000 · <b>600</b></li><li>Deck width 7,500–12,000 · <b>8,500</b></li><li>Track bed width 2,128–3,500 · <b>2,600</b></li></ul></li>
+        <li class="rstep" data-y0="3230" data-y1="3870" data-label="04 TRAIN"><span class="n">04</span><h3 data-de="Zug">Train</h3>
+          <p data-de="Der Regler MOTION fährt den 4-Wagen-Zug der MRT-6 durch die Station; TRAIN_PLACER hält ihn zwischen den Gleisenden. Die Räder folgen der Spurweite. Türen, die nicht auf die Wagenlänge passen, entfallen mit einer Fehlermeldung.">The MOTION slider runs the 4-car MRT-6 train through the station; TRAIN_PLACER keeps it between the track ends. The wheels follow the rail gauge. Doors that don't fit the car length are left out with an error.</p>
+          <ul class="sl"><li>MOTION 0–240 m · <b>109.1</b></li><li>Cars 1–8 · <b>4</b></li><li>Car body length 10,000–25,000 · <b>19,500</b></li><li>Doors per side 1–6 · <b>4</b></li><li>Door width 900–1,800 · <b>1,300</b></li></ul></li>
+        <li class="rstep" data-y0="3940" data-y1="4260" data-label="05 BAKE"><span class="n">05</span><h3>Bake</h3>
+          <p data-de="Schreibt nur nach GH_R12_PARAMETRIC. Ersetzt werden nur Objekte, die diese Komponente markiert hat; ein Undo stellt den vorigen Stand her. Letztes Bake: +1.851 / −1.851 Objekte.">Writes only to GH_R12_PARAMETRIC. Only objects this component tagged are replaced, and one Undo restores the previous state. Last bake: +1,851 / −1,851 objects.</p>
+          <ul class="sl"><li>force (bypass checks) · <b>off</b></li></ul></li>
+        <li class="rstep" data-y0="4350" data-y1="5380" data-label="06 STATION CHECKS"><span class="n">06</span><h3 data-de="Stationsprüfungen">Station checks</h3>
+          <p data-de="Ein C#-Skript misst sieben Abstände; sieben Vergleiche zählen Dachblätter, Beine, Glas, Schienen, Betten, Deck und Wagen. Alle vierzehn gehen in ein UND. Ist eines falsch, schreibt das Bake nichts.">One C# script measures seven clearances; seven comparisons count roof leaves, legs, glass, rails, beds, deck and cars. All fourteen go into one AND. If any is false, the bake writes nothing.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gatesec">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Freigabe">Bake gate</p><h2 data-de="Vierzehn Prüfungen, <em>eine</em> Freigabe">Fourteen checks, <em>one</em> gate</h2></div>
+      <p data-de="Werte des Standardlaufs, am 10. Dezember 2026 aus der laufenden Definition gelesen. Klicken Sie eine Prüfung an, um zu sehen, wie die Freigabe reagiert, wenn sie durchfällt. Balken: Reserve, logarithmisch.">Values from the default run, read from the live definition on 10 December 2026. Click a check to see how the gate responds if it fails. Bars: margin, log scale.</p>
+    </div>
+    <div class="gate" id="gate">
+      <div>
+        <p class="ghead"><span data-de="Abstände (C# STATION_CHECKS)">Clearances (C# STATION_CHECKS)</span><span data-de="Reserve">Margin</span></p>
+        <ul class="chk" id="chkC"></ul>
+        <p class="ghead"><span data-de="Zählungen (n = 7 Faltungen)">Counts (n = 7 folds)</span><span data-de="Regel = Wert">Rule = value</span></p>
+        <ul class="chk" id="chkN"></ul>
+      </div>
+      <div class="gpanel">
+        <svg id="gsvg" viewBox="0 0 330 300" role="img" aria-label="Logic diagram: seven clearance checks and seven counts feed one AND gate before the bake"></svg>
+        <div class="gstate" id="gstate" aria-live="polite"></div>
+        <div class="gtools">
+          <button type="button" class="btn" id="greset" data-de="Alle bestanden">All pass</button>
+          <label class="tog"><input type="checkbox" id="gforce"><span data-de="force (Prüfungen übergehen)">force (bypass checks)</span></label>
+        </div>
+      </div>
+    </div>
+    <p class="cap" data-de="Die knappste Reserve hat die Einstiegsstufe: 0,8 mm bei 1 mm Modelltoleranz. Die Prüfungen sind geometrische Abstände, keine statische oder Normenprüfung.">The tightest margin is the boarding step: 0.8 mm against a 1 mm model tolerance. The checks are geometric clearances, not a structural or code check.</p>
+  </div>
+</section>
+
+<section class="band" id="tests">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Tests">Tests</p><h2 data-de="Was geprüft wurde, und <em>wie</em>">What was tested, and <em>how</em></h2></div>
+      <p data-de="Alle Tests liefen am 10. Dezember 2026 in Rhino 9 auf dem R12-Modell.">All tests ran on 10 December 2026 in Rhino 9 on the R12 model.</p>
+    </div>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th data-de="Test">Test</th><th data-de="Eingabe">Input</th><th data-de="Ergebnis">Result</th></tr></thead>
+        <tbody>
+          <tr><td data-de="Dach gegen R12">Roof against R12</td><td data-de="7 Faltungen, Abgleich 1">7 folds, blend 1</td><td data-de="Abweichung ≤ 0,002 mm">Deviation ≤ 0.002 mm</td></tr>
+          <tr><td data-de="Standardlauf">Default run</td><td data-de="alle Regler auf Standard">every slider at default</td><td data-de="7 von 7 Abständen, 7 von 7 Zählungen bestanden">7 of 7 clearances and 7 of 7 counts pass</td></tr>
+          <tr><td data-de="Extreme Eingaben">Extreme inputs</td><td data-de="12 Faltungen, gekreuzte Fugen, Spurweite 1.676 mm, übergroße Türen, Zug an beiden Gleisenden">12 folds, crossed gaps, 1,676 mm gauge, oversized doors, train at both track ends</td><td data-de="stabil; das Bake ist gesperrt, wo eine Prüfung durchfällt">stable; the bake is blocked where a check fails</td></tr>
+          <tr><td data-de="Erneutes Bake">Re-bake</td><td data-de="BAKE zweimal">BAKE twice</td><td data-de="ersetzt genau die 1.851 Objekte des ersten Bakes; ein Undo stellt sie wieder her">replaces exactly the 1,851 objects of the first bake; one Undo restores them</td></tr>
+          <tr><td data-de="Grundplatten">Baseplates</td><td data-de="Abstand 600 mm">600 mm pitch</td><td data-de="1.614 gesetzt">1,614 placed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="limits">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Grenzen">Limits</p><h2 data-de="Wo das Modell noch <em>abweicht</em>">Where the model still <em>differs</em></h2></div>
+      <p data-de="Die Deckenflächen sind größer als in R12, weil Treppen, Aufzüge und Rolltreppen nicht ausgeschnitten sind.">Slab areas are larger than in R12 because stairs, lifts and escalators are not cut out.</p>
+    </div>
+    <ul class="bars" aria-label="Concourse slab area">
+      <li><span data-de="R12, gezeichnet">R12, drawn</span><span class="t"><span style="width:90.8%"></span></span><b>2,281 m²</b></li>
+      <li class="hi"><span data-de="Definition">Definition</span><span class="t"><span style="width:100%"></span></span><b>2,511 m²</b></li>
+    </ul>
+    <p class="cap" data-de="Verteilerebene: 230 m² oder rund 10 % zu viel. Zu schließen, indem die Öffnungen aus den R12-Grundrissen geschnitten werden.">Concourse: 230 m², about 10%, too much. To close it, cut the openings from the R12 floor outlines.</p>
+  </div>
+</section>
+
+<section class="band" id="who">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Wer was">Who did what</p><h2 data-de="Gesteuert und geprüft, <em>nicht</em> selbst geschrieben">Directed and checked, <em>not</em> hand-scripted</h2></div>
+      <p data-de="So beschreibe ich diese Arbeit auch im Gespräch.">This is also how I describe the work in an interview.</p>
+    </div>
+    <div class="who">
+      <div class="card keep"><h3><span data-de="Ich">Me</span><small>Zyean</small></h3><ul>
+        <li data-de="Stationsentwurf und das R12-Modell">The station design and the R12 model</li>
+        <li data-de="Welche Werte als Regler offenliegen">Which values are exposed as sliders</li>
+        <li data-de="Die 14 Regeln und ihre Grenzen">The 14 rules and their limits</li>
+        <li data-de="Jede Änderung geprüft, Entscheidungen getroffen">Checked every change, made the decisions</li></ul></div>
+      <div class="card"><h3>ChatGPT Astra<small>GPT-6.2</small></h3><ul>
+        <li data-de="Review der Definition v1">Reviewed definition v1</li>
+        <li data-de="Schrieb die Korrekturen für v2">Wrote the fixes for v2</li></ul></div>
+      <div class="card"><h3>Claude<small>Rhino MCP</small></h3><ul>
+        <li data-de="Baute das Canvas und die C#-Skripte ein">Built the canvas and fitted the C# scripts</li>
+        <li data-de="Setzte Astras Korrekturen ein und testete sie in Rhino">Fitted Astra's fixes and tested them in Rhino</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="files">
+  <div class="wrap">
+    <div class="head"><div><p class="mono" data-de="Dateien">Files</p><h2 data-de="Zum <em>Öffnen</em>">To <em>open</em></h2></div>
+      <p data-de="Ein Prüfer kann die Definition öffnen, einen Regler ändern und die Prüfungen reagieren sehen. Das Rhino-Modell (142 MB) liegt über der Dateigrenze von GitHub (100 MB) und wird auf Anfrage geteilt.">A reviewer can open the definition, move a slider and watch the checks respond. The Rhino model (142 MB) is over GitHub's 100 MB file limit and is shared on request.</p></div>
+    <div class="files">
+      <a href="files/Pause_in_a_Motion_R12_PARAMETRIC.gh" data-de="Grasshopper-Definition (.gh, 79 KB)">Grasshopper definition (.gh, 79 KB)</a>
+      <a href="img/canvas.webp" data-de="Ganzes Canvas (Bild)">Whole canvas (image)</a>
+      <a href="https://github.com/abnzyean" data-de="Repository auf GitHub">Repository on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap chap one">
+    <div><p class="mono" data-de="Weitere Fälle">More cases</p>
+      <ol>
+        <li><a href="../daad-5-1/"><span>02</span><b data-de="Ein Python-Skript gegen ein SketchUp-Modell">One Python script against a SketchUp model</b><i class="mono" data-de="86–92 % je Ansicht">86–92% per view</i></a></li>
+        <li><a href="../htp-thesis-20/"><span>03</span><b data-de="Code-Review der Thesis-Türme">Code review of the thesis towers</b><i class="mono" data-de="21 Befunde">21 findings</i></a></li>
+        <li><a href="../teaching-and-tools/"><span>04</span><b data-de="Lehre und Werkzeuge">Teaching and tools</b><i class="mono" data-de="5 Kurseinheiten">5 classes</i></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Abdullah Al Numan Xyean · <a href="mailto:abnzyean@yahoo.com">abnzyean@yahoo.com</a> · <a href="https://www.linkedin.com/in/architect-zyean/">LinkedIn</a></div></footer>
+
+<script type="application/json" id="gateData">
+{"objects":1851,
+ "checks":[
+  {"en":"Boarding gap","de":"Spalt beim Einsteigen","m":47,"d":"Train body to platform slab 87 mm; the coping projects 40 mm.","dd":"Wagenkasten bis Bahnsteig 87 mm; die Kante kragt 40 mm aus."},
+  {"en":"Boarding step","de":"Stufe beim Einsteigen","m":0.8,"d":"Platform 0.2 mm above the train floor; model tolerance 1 mm.","dd":"Bahnsteig 0,2 mm über dem Wagenboden; Modelltoleranz 1 mm."},
+  {"en":"Concourse below deck","de":"Verteiler unter dem Deck","m":2155,"d":"Slab 4,782–5,182 mm, deck 7,337–7,837 mm.","dd":"Decke 4.782–5.182 mm, Deck 7.337–7.837 mm."},
+  {"en":"Rail on bed","de":"Schiene auf dem Bett","m":356.5,"d":"Rail +510.5 mm, plate +356.5 mm.","dd":"Schiene +510,5 mm, Platte +356,5 mm."},
+  {"en":"Bed on deck","de":"Bett auf dem Deck","m":950,"d":"","dd":""},
+  {"en":"Ribbon gap","de":"Fuge im Dach","m":3249,"d":"Fold pitch minus two leaf widths: 3,549 mm, against a 300 mm minimum.","dd":"Faltabstand minus zwei Blattbreiten: 3.549 mm, bei 300 mm Minimum."},
+  {"en":"Door fit","de":"Türen passen","m":1940,"d":"Reserve in car body length after the doors.","dd":"Reserve in der Wagenlänge nach den Türen."}],
+ "counts":[
+  {"en":"Roof leaves","de":"Dachblätter","f":"2n − 1","v":13},
+  {"en":"Legs","de":"Beine","f":"2n","v":14},
+  {"en":"Roof glass","de":"Dachglas","f":"11 gaps × 4","v":44},
+  {"en":"Rails","de":"Schienen","f":"4","v":4},
+  {"en":"Track beds","de":"Gleisbetten","f":"2","v":2},
+  {"en":"Deck","de":"Deck","f":"1","v":1},
+  {"en":"Cars","de":"Wagen","f":"Cars","v":4}]}
+</script>
+<script src="../../assets/work.js"></script>
+</body>
+</html>

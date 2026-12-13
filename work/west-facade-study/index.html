@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>West façade shading study — Abdullah Al Numan Xyean</title>
+<meta name="description" content="Computational case study: how balcony depth changes the shaded share of west glazing, tested in Grasshopper. Role, inputs, rule, variants, decision and limits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/case.css">
+</head>
+<body>
+
+<div class="sample" id="sample" data-de="<b>Vorlage mit Beispielwerten.</b> Ersetzen Sie alle Zahlen in case-data.js durch Ihre Grasshopper-Ergebnisse, bevor Sie veröffentlichen."><b>Template with sample values.</b> Replace every number in case-data.js with your Grasshopper results before publishing.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">XYEAN<b>/</b>ARCH</a>
+    <nav aria-label="Site">
+      <a href="../" data-de="Arbeiten">Work</a>
+      <a href="/#apply" data-de="Bewerbung">Application</a>
+      <a href="/#cv" data-de="Lebenslauf">CV</a>
+      <a href="/#contact" data-de="Kontakt">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 1. The question, your role and the facts: all above the fold -->
+<section class="q wrap" id="question">
+  <a class="back mono" href="../" data-de="← Alle Arbeiten">← All work</a>
+  <p class="mono" data-de="Computational-Studie · Grasshopper · 2026">Computational study · Grasshopper · 2026</p>
+  <h1 data-de="Wie tief muss ein Balkon sein, um die <em>Westverglasung</em> um 16 Uhr zu verschatten?">How deep must a balcony be to shade the <em>west glazing</em> at 16:00?</h1>
+  <dl class="facts">
+    <div><dt data-de="Projekt">Project</dt><dd>S.P.L. Europa, Jolshiri, Dhaka</dd></div>
+    <div><dt data-de="Meine Rolle">My role</dt><dd class="role" data-de="Studie allein erstellt: Definition, Varianten, Auswertung. Im Projekt: Architektur (SpaceVerse).">Study built alone: definition, variants, evaluation. On the project: architect (SpaceVerse).</dd></div>
+    <div><dt data-de="Werkzeuge">Tools</dt><dd>Rhino · Grasshopper · Ladybug</dd></div>
+    <div><dt data-de="Ergebnis">Result</dt><dd id="factResult">—</dd></div>
+  </dl>
+  <nav class="toc" aria-label="On this page">
+    <a href="#zoom" data-de="Ort">Site</a><a href="#process" data-de="Ablauf">Process</a><a href="#variants" data-de="Varianten">Variants</a>
+    <a href="#assembly" data-de="Aufbau">Assembly</a><a href="#plan" data-de="Grundriss">Plan</a><a href="#site" data-de="Baustelle">Drawing vs site</a>
+    <a href="#decision" data-de="Entscheidung">Decision</a><a href="#files" data-de="Dateien">Files</a>
+  </nav>
+</section>
+
+<!-- 2. Macro to micro: scrolling zooms from the site to one bay, then lowers the sun -->
+<section class="zoom" id="zoom" aria-label="From site to one bay">
+  <div class="ztrack" id="ztrack">
+    <div class="zstage">
+      <div class="zfig" id="zfig">
+        <svg class="z z1" id="z1" viewBox="0 0 1000 620" role="img" aria-label="Site plan with the building marked"></svg>
+        <svg class="z z2" id="z2" viewBox="0 0 1000 620" role="img" aria-label="West elevation with one bay marked"></svg>
+        <div class="z z3" id="z3">
+          <svg id="zsec" role="img" aria-label="Section through one bay with the sun angle"></svg>
+          <div class="zread" aria-live="polite"><b id="zpct">—</b><span id="ztime">—</span></div>
+        </div>
+      </div>
+      <ol class="zcaps" id="zcaps">
+        <li><b data-de="Ort">Site</b><span data-de="Jolshiri, Dhaka. Das Gebäude steht an einer Straße nach Westen.">Jolshiri, Dhaka. The building faces a street to the west.</span></li>
+        <li><b data-de="Westansicht">West elevation</b><span data-de="Neun Geschosse, jedes Wohnzimmer verglast nach Westen.">Nine floors, every living room glazed to the west.</span></li>
+        <li><b data-de="Ein Feld im Schnitt">One bay, in section</b><span data-de="Der Balkon darüber ist das einzige Verschattungselement.">The balcony above is the only shading element.</span></li>
+        <li><b data-de="Die Sonne sinkt">The sun drops</b><span data-de="Von 14 bis 17 Uhr fällt der verschattete Anteil.">From 14:00 to 17:00 the shaded share falls.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Numbered process: one artifact and one caption per stage -->
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Ablauf">Process</p><h2 data-de="Vier Schritte, <em>ein</em> Parameter">Four steps, <em>one</em> parameter</h2></div>
+      <p data-de="Jeder Schritt zeigt ein Artefakt aus der Studie. Ersetzen Sie die Zeichnungen durch Ausschnitte Ihrer eigenen Dateien.">Each step shows one artifact from the study. Replace the drawings with crops of your own files.</p>
+    </div>
+    <div class="proc">
+      <div class="pfig" id="pfig" aria-live="polite">
+        <div><svg id="f1" viewBox="0 0 420 320" role="img" aria-label="Sun profile angles on the west façade"></svg></div>
+        <div><svg id="f2" viewBox="0 0 420 320" role="img" aria-label="The rule as a diagram of inputs, operation and output"></svg></div>
+        <div><svg id="f3" viewBox="0 0 420 320" role="img" aria-label="Three variants side by side"></svg></div>
+        <div><svg id="f4" role="img" aria-label="Section of the chosen option"></svg></div>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step"><span class="n">01</span><h3 data-de="Eingaben">Inputs</h3>
+          <p data-de="Feldbreite, Brüstungs- und Sturzhöhe aus der Ausführungsplanung. Sonnenprofilwinkel für den 21. April aus Ladybug, für 14, 16 und 17 Uhr.">Bay width, sill and head heights from the working drawings. Sun profile angles for 21 April from Ladybug, at 14:00, 16:00 and 17:00.</p></li>
+        <li class="step"><span class="n">02</span><h3 data-de="Regel">Rule</h3>
+          <p data-de="Der Schatten der Balkonkante fällt d · tan(α) unter die Unterkante der Decke. Abzüglich des Abstands zum Sturz ergibt das den verschatteten Anteil der Verglasung.">The balcony edge casts a shadow d · tan(α) below the slab soffit. Minus the gap to the window head, that gives the shaded share of the glazing.</p>
+          <p class="cap" data-de="Ersetzen Sie das Diagramm durch einen Ausschnitt Ihrer Definition: drei Eingaben, die Operation, die Ausgabe.">Replace the diagram with a crop of your definition: three inputs, the operation, the output.</p></li>
+        <li class="step"><span class="n">03</span><h3 data-de="Tests">Tests</h3>
+          <p data-de="Drei Tiefen aus derselben Kameraposition und mit derselben Sonne, damit nur die Geometrie sich ändert.">Three depths from the same view and the same sun, so only the geometry changes.</p></li>
+        <li class="step"><span class="n">04</span><h3 data-de="Entscheidung">Decision</h3>
+          <p id="stepDecision">—</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Variant viewer: chips, sun time, a live slider, and the three options in a line-up -->
+<section class="band" id="variants">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Varianten">Variants</p><h2 data-de="Tiefe gegen <em>Schatten</em>">Depth against <em>shade</em></h2></div>
+      <p data-de="Wählen Sie eine Variante oder ziehen Sie den Regler. Zeichnung, Zahl und Tabelle rechnen mit derselben Regel.">Pick an option or drag the slider. The drawing, the number and the table use the same rule.</p>
+    </div>
+    <div class="vgrid">
+      <div class="vfig"><svg id="vsec" role="img" aria-label="Section through the bay at the chosen depth and time"></svg></div>
+      <div class="ctl">
+        <div><span class="lbl" id="vlab" data-de="Variante">Option</span><div class="chips" id="vchips" role="radiogroup" aria-labelledby="vlab"></div></div>
+        <div><span class="lbl" id="tlab" data-de="Uhrzeit">Sun time</span><div class="chips" id="tchips" role="radiogroup" aria-labelledby="tlab"></div></div>
+        <div><label class="lbl" for="depth"><span data-de="Balkontiefe d">Balcony depth d</span>: <output id="dout">—</output></label>
+          <input type="range" id="depth" min="0.3" max="2.2" step="0.05"></div>
+        <div class="big"><b id="vpct">—</b><span id="vtxt">—</span></div>
+      </div>
+    </div>
+    <div class="lineup" id="lineup"></div>
+    <div class="tbl"><table id="vtab"></table></div>
+    <p class="cap" data-de="Geometrischer Test im Schnitt, keine Tageslicht- oder Energiesimulation über das Jahr.">Geometric test in section, not an annual daylight or energy simulation.</p>
+  </div>
+</section>
+
+<!-- 5. Exploded assembly: scrolling pulls the bay apart into its layers -->
+<section class="band" id="assembly">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Aufbau">Assembly</p><h2 data-de="Ein Feld, <em>Schicht</em> für Schicht">One bay, <em>layer</em> by layer</h2></div>
+      <p data-de="Beim Scrollen löst sich das Feld in seine Bauteile. Die Balkonplatte übernimmt die gewählte Tiefe.">Scroll to pull the bay apart. The balcony slab takes the depth you chose above.</p>
+    </div>
+  </div>
+  <div class="atrack" id="atrack">
+    <div class="astage wrap">
+      <div class="afig"><svg id="axo" role="img" aria-label="Exploded axonometric of one façade bay"></svg></div>
+      <div>
+        <ol class="legend" id="legend"></ol>
+        <label class="lbl" for="explode" data-de="Auseinanderziehen">Explode</label>
+        <input type="range" id="explode" min="0" max="1" step="0.01" value="0">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Plan explorer: pick a zone to see the rule behind it -->
+<section class="band" id="plan">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Grundriss">Plan</p><h2 data-de="Welcher Raum <em>gewinnt</em>">Which room <em>gains</em></h2></div>
+      <p data-de="Wählen Sie einen Bereich. Fläche und Regel stehen daneben; der Balkon folgt der gewählten Tiefe.">Pick a zone. Its area and rule appear beside it; the balcony follows the chosen depth.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pfig2"><svg id="plansvg" role="img" aria-label="Apartment plan with selectable zones"></svg></div>
+      <div><div class="zones" id="zones" role="radiogroup" aria-label="Zones"></div><div class="panel" id="zpanel" aria-live="polite"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Drawing against site: drag to compare -->
+<section class="band" id="site">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Zeichnung und Baustelle">Drawing and site</p><h2 data-de="Dieselbe <em>Kante</em>, gezeichnet und gebaut">The same <em>edge</em>, drawn and built</h2></div>
+      <p data-de="Ziehen Sie den Regler. Links die Detailzeichnung, rechts das Baustellenfoto derselben Stelle.">Drag the slider. The detail drawing is on the left, a site photo of the same junction on the right.</p>
+    </div>
+    <div class="wipe" id="wipe">
+      <svg id="wdraw" viewBox="0 0 1600 900" role="img" aria-label="Balcony edge detail drawing"></svg>
+      <svg class="over" id="wphoto" viewBox="0 0 1600 900" role="img" aria-label="Site photo placeholder"></svg>
+      <div class="rule"></div>
+      <span class="tag" style="left:12px" data-de="Zeichnung">Drawing</span><span class="tag" style="right:12px" data-de="Baustelle">Site</span>
+    </div>
+    <label class="lbl" for="cut" style="margin-top:12px" data-de="Vergleichen">Compare</label>
+    <input type="range" id="cut" min="0" max="100" value="50">
+    <p class="cap" data-de="Ersetzen Sie die rechte Grafik durch ein freigegebenes Foto: &lt;image href=&quot;site.webp&quot;&gt;. Nennen Sie Datum und Fotograf.">Replace the right-hand graphic with an authorised photo: &lt;image href="site.webp"&gt;. Give the date and the photographer.</p>
+  </div>
+</section>
+
+<!-- 8. Decision, rejected option and limits -->
+<section class="band" id="decision">
+  <div class="wrap">
+    <div class="head"><div><p class="mono" data-de="Entscheidung">Decision</p><h2 data-de="Was gewählt wurde, und <em>warum</em>">What was chosen, and <em>why</em></h2></div></div>
+    <div class="cols">
+      <div class="card keep"><h3 id="keepH">—</h3><p id="keepP">—</p></div>
+      <div class="card"><h3 id="rejH">—</h3><p id="rejP">—</p></div>
+      <div class="card"><h3 data-de="Grenzen">Limits</h3>
+        <p data-de="Ein Schnitt, ein Datum, drei Uhrzeiten. Seitliche Verschattung, Nachbargebäude und Reflexion fehlen. Nächster Schritt: vertikale Lamellen in Ladybug über das ganze Jahr prüfen.">One section, one date, three times. Side shading, neighbouring buildings and reflection are left out. Next step: test vertical fins in Ladybug over the whole year.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Files a reviewer can open -->
+<section class="band" id="files">
+  <div class="wrap">
+    <div class="head"><div><p class="mono" data-de="Dateien">Files</p><h2 data-de="Zum <em>Öffnen</em>">To <em>open</em></h2></div>
+      <p data-de="Legen Sie die Dateien in diesen Ordner. Ein Prüfer soll die Definition öffnen und einen Wert ändern können.">Put the files in this folder. A reviewer should be able to open the definition and change one value.</p></div>
+    <div class="files">
+      <a href="files/west-facade.gh" data-de="Grasshopper-Definition (.gh)">Grasshopper definition (.gh)</a>
+      <a href="files/west-facade-results.csv" data-de="Ergebnisse (.csv)">Results (.csv)</a>
+      <a href="files/west-facade-sheet.pdf" data-de="Blatt A3 (.pdf)">A3 sheet (.pdf)</a>
+      <a href="https://github.com/abnzyean" data-de="Repository auf GitHub">Repository on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Chapter list of other cases -->
+<section class="band" id="more">
+  <div class="wrap chap">
+    <div><p class="mono" data-de="Weitere Fälle">More cases</p><ol id="chap"></ol></div>
+    <div class="prev" id="prev" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Abdullah Al Numan Xyean · <a href="mailto:abnzyean@yahoo.com">abnzyean@yahoo.com</a> · <a href="https://www.linkedin.com/in/architect-zyean/">LinkedIn</a></div></footer>
+
+<script src="case-data.js"></script>
+<script src="../../assets/case.js"></script>
+</body>
+</html>

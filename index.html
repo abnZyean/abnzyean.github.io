@@ -190,6 +190,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .lp td small{display:block;color:var(--ink-2);font-size:12px}
 .lp tfoot td{font-family:var(--mono);font-size:11px;color:var(--ink-2);background:var(--paper-2);text-align:left;padding-left:12px}
 
+/* computational cases */
+.cc a.card{text-decoration:none}
+.cc .card .img{aspect-ratio:16/9}
+.cc-more{margin-top:24px}
+
 /* project viewer */
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--scrim);color:#ece8de}
 dialog::backdrop{background:var(--scrim)}
@@ -214,9 +219,279 @@ dialog::backdrop{background:var(--scrim)}
 .pv-info p.role{border-left:2px solid #f97316;padding-left:12px;color:#ece8de}
 .pv-info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;border-top:1px solid #2c2d31;padding-top:14px;font-size:14px}
 .pv-info dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#a6a39b;padding-top:2px}
+
+/* ================= REEL LAYER (scroll-driven) =================
+   Every effect reads one CSS variable, --p (0 → 1), that the script sets per section
+   from its scroll position. Without JS, or with "reduce motion", the page is a normal
+   static page: nothing is pinned and every image is visible. */
+:root{ --ease:cubic-bezier(.2,.7,.2,1); --dark:#0f1012; --on-dark:#f1ede4 }
+.mono{font-family:var(--mono)}
+html{scroll-behavior:auto}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:var(--accent);z-index:30;pointer-events:none}
+
+/* header floats over the hero, then settles */
+header.bar{transition:background .35s var(--ease),border-color .35s var(--ease),color .35s}
+header.bar.over{background:transparent;backdrop-filter:none;border-color:transparent;color:var(--on-dark)}
+header.bar.over .mark,header.bar.over nav a.l{color:color-mix(in srgb,var(--on-dark) 82%,transparent)}
+header.bar.over .lang,header.bar.over .menu{border-color:var(--on-dark);color:var(--on-dark)}
+header.bar.over .lang button{color:var(--on-dark)}
+header.bar.over .lang button[aria-pressed="true"]{background:var(--on-dark);color:var(--dark)}
+.js header.bar{position:fixed;left:0;right:0}
+
+.btn.ghost{border-color:currentColor}
+[data-open]{cursor:pointer;font:inherit}
+
+/* ---------- hero ---------- */
+.rh{position:relative;background:var(--dark);color:var(--on-dark)}
+.rh-stage{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.rh-frame{position:absolute;inset:0;overflow:hidden}
+.rh-img{width:100%;height:100%;object-fit:cover}
+.rh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,.05) 35%,rgba(10,10,12,.15) 60%,rgba(10,10,12,.85) 100%)}
+.rh-copy{position:relative;padding-top:120px;padding-bottom:34px;width:100%}
+.rh .eyebrow{color:color-mix(in srgb,var(--on-dark) 72%,transparent)}
+.rh h1{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(46px,9.4vw,148px);line-height:.88;margin:14px 0 18px;max-width:12ch}
+.rh h1 em{font-style:italic;color:#f3b38a}
+.rh-lede{max-width:560px;font-size:clamp(16px,1.6vw,19px);color:color-mix(in srgb,var(--on-dark) 86%,transparent)}
+.rh .cta{margin-top:22px}
+.rh .btn{border-color:var(--on-dark);color:var(--on-dark)}
+.rh .btn.solid{background:var(--on-dark);color:var(--dark)}
+.rh-cue{position:absolute;right:22px;bottom:26px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;color:color-mix(in srgb,var(--on-dark) 70%,transparent)}
+.rh-cue i{width:1px;height:46px;background:linear-gradient(currentColor,transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.rh-tb{position:relative;padding-bottom:28px;width:100%}
+.rh .tb{background:color-mix(in srgb,var(--paper) 96%,transparent);color:var(--ink);margin-top:0}
+
+/* ---------- statement ---------- */
+.st{padding:96px 0;background:var(--paper)}
+.st-text{font-family:var(--serif);font-size:clamp(28px,4.4vw,60px);line-height:1.08;letter-spacing:-.01em;max-width:22ch;margin-top:14px}
+.st .w{transition:opacity .25s linear}
+
+/* ---------- walkthrough ---------- */
+.wk{padding:0;border:0;background:var(--dark);color:var(--on-dark)}
+.wk-stage{position:relative}
+.wk-f{margin:0}
+.wk-f img{width:100%;height:auto}
+.wk-plan{background:#f4f2ec}
+.wk-ui{padding:28px 16px 40px}
+.wk-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,58px);line-height:1;margin:10px 0 8px}
+.wk .eyebrow,.wk-meta{color:color-mix(in srgb,var(--on-dark) 70%,transparent);font-size:12px}
+.wk-cap{display:none}
+.wk .btn{border-color:var(--on-dark);color:var(--on-dark);background:none;margin-top:16px}
+
+/* ---------- horizontal featured ---------- */
+.hz{padding:72px 0 56px}
+.hz-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 18px;-webkit-overflow-scrolling:touch}
+.hz-card{flex:0 0 min(82vw,420px);scroll-snap-align:start;border:1px solid var(--line);background:var(--paper);text-align:left;color:inherit;padding:0;display:flex;flex-direction:column}
+.hz-card:hover{border-color:var(--ink)}
+.hz-card .im{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+.hz-card .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.06) translateX(calc(var(--hx,0) * -3%));transition:transform .2s linear}
+.hz-card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hz-card .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);display:flex;justify-content:space-between;gap:8px}
+.hz-card h3{font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.hz-card .role{font-size:14px;color:var(--ink-2);border-left:2px solid var(--accent);padding-left:10px}
+.hz-card .ft{margin-top:auto;font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.hz-end{flex:0 0 min(70vw,300px);scroll-snap-align:start;display:flex;align-items:flex-end;padding:22px;border:1px solid var(--ink);text-decoration:none;font-family:var(--serif);font-size:34px;line-height:1.05;background:var(--paper-2)}
+
+/* ---------- thesis zoom ---------- */
+.zm{padding:0;background:#071219;color:var(--on-dark);border:0}
+.zm-stage{position:relative}
+.zm-a,.zm-b{width:100%;height:auto}
+.zm-copy{padding:28px 16px 44px}
+.zm h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,64px);line-height:1;margin:10px 0 12px}
+.zm h2 em{color:#5fe1ea}
+.zm .eyebrow{color:#8fb7c4}
+.zm-d{max-width:520px;font-size:16px;color:#d4e4e9;margin-bottom:14px}
+.zm .btn{border-color:var(--on-dark);color:var(--on-dark);background:none}
+.zm-t2{margin-top:22px}
+
+/* ---------- computational stepper ---------- */
+.cs-media{position:relative;background:#1d1e21;aspect-ratio:16/8.4;overflow:hidden}
+.cs-i{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cs-i+.cs-i{display:none}
+.cs-pin{display:none}
+.cs-side{padding:28px 16px 0;max-width:1180px;margin:0 auto}
+.cs-steps{list-style:none;border-top:1px solid var(--ink)}
+.cs-s a{display:grid;grid-template-columns:42px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.cs-s a:hover b{color:var(--accent)}
+.cs-n{font-size:12px;color:var(--accent);padding-top:3px}
+.cs-s small{display:block;font-size:11px;letter-spacing:.06em;color:var(--ink-2);text-transform:uppercase}
+.cs-s b{display:block;font-size:19px;line-height:1.2;margin:4px 0 6px;letter-spacing:-.01em}
+.cs-s span[lang]{font-size:14.5px;color:var(--ink-2)}
+.cs-s em{display:block;font-style:normal;font-size:11.5px;margin-top:8px;color:var(--ink)}
+
+/* ---------- reveal on enter ---------- */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ================= MOTION (only with JS and without reduce-motion) ================= */
+.motion .rh{height:190svh}
+.motion .rh-stage{position:sticky;top:0;height:100svh}
+.motion .rh-frame{
+  inset:calc(var(--p) * 7vh) calc(var(--p) * 6vw) calc(var(--p) * 26vh);
+  border-radius:calc(var(--p) * 18px);
+  transition:none}
+.motion .rh-img{transform:scale(calc(1.16 - var(--p) * .16)) translateY(calc(var(--p) * -2%))}
+.motion .rh-copy{transform:translateY(calc(var(--p) * -60px));opacity:calc(1 - var(--p) * 2.4)}
+.motion .rh-cue{opacity:calc(1 - var(--p) * 5)}
+.motion .rh-tb{position:absolute;left:0;right:0;bottom:0;opacity:clamp(0, calc((var(--p) - .45) * 3), 1);transform:translateY(calc((1 - var(--p)) * 40px))}
+.motion .rh-tb .tb{pointer-events:auto}
+
+.motion .st{height:170vh;padding:0}
+.motion .st-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+
+.motion .wk{height:calc(var(--n,6) * 85vh + 100vh)}
+.motion .wk-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.motion .wk-frames{position:absolute;inset:0}
+.motion .wk-f{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.motion .wk-f:first-child{opacity:1}
+.motion .wk-f img{width:100%;height:100%;object-fit:cover}
+.motion .wk-plan img{object-fit:contain;padding:8vh 6vw}
+.motion .wk-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.5),rgba(10,10,12,0) 30%,rgba(10,10,12,0) 60%,rgba(10,10,12,.75));pointer-events:none}
+.motion .wk-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding-top:84px;padding-bottom:28px}
+.motion .wk-cap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wk-n{font-size:12px;letter-spacing:.08em}
+.wk-label{position:relative;flex:1;min-width:220px;height:1.6em}
+.wk-label b{position:absolute;left:0;top:0;font-weight:500;font-size:clamp(16px,1.8vw,21px);opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease);white-space:nowrap}
+.wk-label b.on{opacity:1;transform:none}
+.wk-ticks{display:flex;gap:6px}
+.wk-ticks i{width:26px;height:2px;background:color-mix(in srgb,var(--on-dark) 30%,transparent);position:relative;overflow:hidden}
+.wk-ticks i::after{content:"";position:absolute;inset:0;background:var(--on-dark);transform-origin:0 50%;transform:scaleX(var(--t,0))}
+.motion .wk .btn{align-self:flex-start;margin-top:0}
+.motion .wk-foot{display:flex}
+
+.motion .hz{height:var(--hzh,300vh);padding:0}
+.motion .hz-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:56px}
+.motion .hz-track{overflow:visible;scroll-snap-type:none;padding-left:max(16px,calc((100vw - 1180px)/2 + 32px));transform:translateX(calc(var(--hzx,0px) * -1));will-change:transform}
+.motion .hz-card{flex-basis:min(36vw,460px)}
+
+.motion .zm{height:260vh}
+.motion .zm-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.motion .zm-a,.motion .zm-b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.motion .zm-a{transform-origin:46% 52%;transform:scale(calc(1 + var(--p) * 1.1));opacity:clamp(0, calc(1 - (var(--p) - .42) * 4), 1)}
+.motion .zm-b{transform:scale(calc(1.25 - var(--p) * .25));opacity:clamp(0, calc((var(--p) - .45) * 4), 1)}
+.motion .zm-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,17,.85),rgba(4,12,17,.25) 55%,rgba(4,12,17,0));pointer-events:none}
+.motion .zm-copy{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+.motion .zm-t{position:absolute;max-width:540px;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.motion .zm-t1{opacity:clamp(0, calc(1 - (var(--p) - .3) * 6), 1);transform:translateY(calc(var(--p) * -40px))}
+.motion .zm-t2{opacity:clamp(0, calc((var(--p) - .6) * 6), 1);transform:translateY(calc((1 - var(--p)) * 40px));margin:0}
+
+@media(min-width:900px){
+  .motion .cs{height:300vh;padding:0}
+  .motion .cs-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:40px;padding:70px max(32px,calc((100vw - 1180px)/2 + 32px)) 30px}
+  .motion .cs-media{aspect-ratio:auto;height:min(72vh,640px);border-radius:14px}
+  .motion .cs-i{display:block;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+  .motion .cs-i.on{opacity:1;transform:none}
+  .motion .cs-side{padding:0;margin:0}
+  .motion .cs-s{opacity:.38;transition:opacity .5s var(--ease)}
+  .motion .cs-s.on{opacity:1}
+  .motion .cs-pin{display:flex;position:absolute;top:14%;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:clamp(0, calc((var(--p) - .05) * 8), 1)}
+  .cs-pin i{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent);animation:pulse 2.4s infinite}
+  .cs-pin b{font-weight:500;background:rgba(0,0,0,.6);padding:4px 8px}
+  .cs-pin-a{left:6%} .cs-pin-b{left:56%}
+}
+@keyframes pulse{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--accent) 0%,transparent)}}
+
+@media(max-width:720px){
+  .motion .rh-frame{inset:calc(var(--p) * 6vh) calc(var(--p) * 4vw) calc(var(--p) * 44vh)}
+  .motion .rh-tb .tb{font-size:13px}
+  .motion .hz{height:auto}
+  .motion .hz-stage{position:static;height:auto;padding:64px 0 40px}
+  .motion .hz-track{transform:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-left:16px}
+  .motion .hz-card{flex-basis:82vw}
+  .wk-label b{white-space:normal}
+  .wk-label{height:2.8em}
+}
+@media (prefers-reduced-motion: reduce){ .rh-cue i,.cs-pin i{animation:none} }
+[data-scroll]{--p:0}
+section,[id]{scroll-margin-top:60px}
+.st-text{font-size:clamp(26px,3.3vw,48px);max-width:30ch}
+.motion .wk-ui{justify-content:flex-start}
+.motion .wk-cap{margin-top:auto}
+.motion .wk .btn.wk-open{margin-top:18px}
+.motion .wk-ui{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.wk-meta{font-family:var(--mono)}
+.wk-plan{background:#1a1b1e}
+.motion .zm-a{transform:scale(calc(1 + var(--p) * .55));opacity:clamp(0, calc(1 - (var(--p) - .35) * 4), 1)}
+.motion .zm-b{opacity:clamp(0, calc((var(--p) - .4) * 4), 1)}
+.motion .zm-t1{opacity:clamp(0, calc(1 - (var(--p) - .25) * 6), 1)}
+.motion .zm-t2{opacity:clamp(0, calc((var(--p) - .5) * 6), 1)}
+.cs-media{aspect-ratio:2/1}
+.cs-i{object-fit:cover;object-position:50% 0}
+@media(min-width:900px){
+  .motion .cs-stage{grid-template-columns:1.55fr 1fr}
+  .motion .cs-media{height:auto;aspect-ratio:2/1}
+}
+@media(min-width:900px){ .motion .wk-plan img{padding:12vh 5vw 12vh 34vw;object-position:center} }
+.motion .zm-t2 .zm-d{color:#eef7f9}
+.motion .zm-copy{text-shadow:0 1px 16px rgba(0,0,0,.7)}
+/* ---------- AI-computational workflow band ---------- */
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.rh .btn.accent{background:#f97316;border-color:#f97316;color:#111}
+.ai{background:#0d0f12;color:var(--on-dark);border:0;padding:84px 0 72px;position:relative;overflow:clip}
+.ai::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(249,115,22,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(249,115,22,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.ai-in{position:relative}
+.ai .eyebrow{color:#f9a46b}
+.ai-h{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.6vw,96px);line-height:.98;letter-spacing:-.01em;margin:14px 0 16px}
+.ai-h i{font-style:normal;transition:color .5s var(--ease),opacity .5s var(--ease)}
+.ai-h em{font-style:italic;color:#f97316}
+.ai-sub{max-width:620px;color:#bdb9b0;font-size:16.5px}
+.ai-flow{list-style:none;display:grid;gap:0;margin-top:34px;position:relative;grid-template-columns:1fr;border-top:1px solid #2c2e33}
+.ai-flow li{position:relative;padding:18px 0 18px 30px;border-bottom:1px solid #2c2e33;color:#bdb9b0;font-size:14.5px;transition:color .5s var(--ease)}
+.ai-flow li small{display:block;color:#7d7a73;font-size:11px}
+.ai-flow li b{display:block;color:var(--on-dark);font-size:20px;margin:2px 0 4px;letter-spacing:-.01em}
+.ai-flow li em{display:block;font-style:normal;font-size:11px;letter-spacing:.04em;color:#f9a46b;margin-top:8px}
+.ai-dot{position:absolute;left:0;top:24px;width:12px;height:12px;border-radius:50%;border:2px solid #f97316;background:#0d0f12;transition:background .4s,box-shadow .4s}
+.ai-flow li.on .ai-dot{background:#f97316;box-shadow:0 0 0 6px rgba(249,115,22,.22)}
+.ai-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2c2e33;margin-top:34px;border:1px solid #2c2e33}
+.ai-nums div{background:#0d0f12;padding:16px 14px;font-size:13.5px;color:#bdb9b0}
+.ai-nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,54px);line-height:1;color:var(--on-dark);margin-bottom:6px}
+@media(min-width:900px){
+  .ai-flow{grid-template-columns:repeat(4,minmax(0,1fr));border-top:0;gap:28px}
+  .ai-flow::before{content:"";position:absolute;left:6px;right:0;top:6px;height:2px;background:#2c2e33}
+  .ai-flow::after{content:"";position:absolute;left:6px;right:0;top:6px;height:2px;background:#f97316;transform-origin:0 50%;transform:scaleX(var(--line,1))}
+  .ai-flow li{padding:30px 0 0;border:0}
+  .ai-dot{top:0;z-index:1}
+  .ai-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.motion .ai{height:230vh;padding:0}
+.motion .ai-stage{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:76px 0 28px}
+.motion .ai-h i{opacity:.22}
+.motion .ai-h i.on{opacity:1}
+.motion .ai-flow li{opacity:.4}
+.motion .ai-flow li.on{opacity:1}
+.motion .ai-flow{--line:0}
+@media(max-width:899px){ .motion .ai{height:auto} .motion .ai-stage{position:static;padding:72px 0 56px} .motion .ai-h i,.motion .ai-flow li{opacity:1} }
+@media(min-width:900px) and (max-height:760px){ .ai-h{font-size:clamp(36px,5vw,64px)} .ai-flow{margin-top:22px} .ai-nums{margin-top:22px} }
+.cs-loop{background:#1d1e21;padding:6%}
+.cs-media.no-pins .cs-pin{opacity:0!important}
+.motion .cs{height:400vh}
+@media(min-width:900px){
+  .motion .cs .sub{display:none}
+  .motion .cs-s a{padding:12px 0}
+  .motion .cs-s b{font-size:17px}
+  .motion .cs-s:not(.on) span[lang]{font-size:0}
+  .motion .cs-s:not(.on) span[lang] small,.motion .cs-s:not(.on) span[lang] b{font-size:revert}
+  .motion .cs-s:not(.on) span[lang] small{font-size:11px}
+  .motion .cs-s:not(.on) span[lang] b{font-size:17px;margin-bottom:0}
+  .motion .cs-s:not(.on) span[lang] em{display:none}
+}
+/* signature project tag in the hero */
+.rh-frame picture{display:block;width:100%;height:100%}
+.rh-sig{position:absolute;right:max(16px,calc((100vw - 1180px)/2 + 32px));top:96px;max-width:300px;text-decoration:none;color:var(--on-dark);background:rgba(12,12,14,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:12px 14px;font-size:13px;line-height:1.4;display:flex;flex-direction:column;gap:2px}
+.rh-sig small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#f9a46b}
+.rh-sig b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+.rh-sig:hover{border-color:#f97316}
+.motion .rh-sig{opacity:calc(1 - var(--p) * 3)}
+@media(max-width:720px){.rh-sig{top:auto;bottom:auto;position:relative;right:auto;margin:84px 16px 0;align-self:flex-start} .rh-copy{padding-top:24px}}
+.wk-role{max-width:520px;font-size:14px;margin-top:10px;color:color-mix(in srgb,var(--on-dark) 85%,transparent);border-left:2px solid #f97316;padding-left:10px}
+.rh-shade{background:linear-gradient(90deg,rgba(8,8,10,.72) 0%,rgba(8,8,10,.35) 45%,rgba(8,8,10,0) 70%),linear-gradient(180deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,.05) 35%,rgba(10,10,12,.2) 60%,rgba(10,10,12,.88) 100%)}
+@media(max-width:720px){ .rh-shade{background:linear-gradient(180deg,rgba(8,8,10,.55),rgba(8,8,10,.62) 40%,rgba(8,8,10,.9))} .rh-cue{display:none} }
+.motion .wk-head{align-self:flex-start;max-width:600px;background:rgba(10,10,12,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 18px;border:1px solid rgba(255,255,255,.12);text-shadow:none}
+.motion .wk-cap{background:rgba(10,10,12,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 14px;align-self:stretch}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="wrap">
@@ -224,6 +499,7 @@ dialog::backdrop{background:var(--scrim)}
     <nav>
       <a class="l" href="#apply"><span lang="en">Application</span><span lang="de">Bewerbung</span></a>
       <a class="l" href="#work"><span lang="en">Work</span><span lang="de">Projekte</span></a>
+      <a class="l" href="#ai"><span lang="en">AI workflows</span><span lang="de">KI-Workflows</span></a>
       <a class="l" href="#skills"><span lang="en">Skills</span><span lang="de">Kompetenzen</span></a>
       <a class="l" href="#cv"><span lang="en">CV</span><span lang="de">Lebenslauf</span></a>
       <a class="l" href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a>
@@ -238,6 +514,7 @@ dialog::backdrop{background:var(--scrim)}
     <div class="wrap">
       <a href="#apply"><span lang="en">Application</span><span lang="de">Bewerbung</span></a>
       <a href="#work"><span lang="en">Work</span><span lang="de">Projekte</span></a>
+      <a href="#ai"><span lang="en">AI workflows</span><span lang="de">KI-Workflows</span></a>
       <a href="#skills"><span lang="en">Skills</span><span lang="de">Kompetenzen</span></a>
       <a href="#cv"><span lang="en">CV</span><span lang="de">Lebenslauf</span></a>
       <a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a>
@@ -246,42 +523,189 @@ dialog::backdrop{background:var(--scrim)}
 </header>
 
 <main id="top">
-<div class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow"><span lang="en">Architecture · job or internship · Germany from 2027</span><span lang="de">Architektur · Stelle oder Praktikum · Deutschland ab 2027</span></p>
-        <h1>Abdullah Al Numan <em>Xyean</em></h1>
-        <p class="lede">
-          <span lang="en">Architecture graduate (B.Arch, Khulna University) with 7+ years of practice in design, construction drawings and site supervision, and founder of the Dhaka studio SpaceVerse Now enrolled in the M.A. Architecture [DIA] at Hochschule Anhalt. I am looking for a position or an internship in an architecture office in Germany — anywhere in the country from 2027, remote from now.</span>
-          <span lang="de">Architekturabschluss (B.Arch, Khulna University) mit über 7 Jahren Praxis in Entwurf, Ausführungsplanung und Bauüberwachung; Gründer des Büros SpaceVerse in Dhaka. Derzeit eingeschrieben im Master Architecture [DIA] an der Hochschule Anhalt. Ich suche eine Stelle oder ein Praktikum in einem Architekturbüro in Deutschland – deutschlandweit ab 2027, remote ab sofort.</span>
-        </p>
-        <div class="cta">
-          <a class="btn solid" href="#apply"><span lang="en">Application at a glance</span><span lang="de">Bewerbung auf einen Blick</span></a>
-          <a class="btn" href="lebenslauf.pdf" target="_blank" rel="noopener"><span lang="en">Lebenslauf (German CV)</span><span lang="de">Lebenslauf (PDF)</span></a>
-          <a class="btn" href="arbeitsproben.pdf" target="_blank" rel="noopener"><span lang="en">Work samples (PDF)</span><span lang="de">Arbeitsproben (PDF)</span></a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <img src="images/zyean.webp" width="900" height="900" alt="Portrait of Abdullah Al Numan Xyean">
-        <figcaption><span>Abdullah Al Numan Xyean</span><span lang="en">B.Arch · M.A. student</span><span lang="de">B.Arch · M.A.-Student</span></figcaption>
-      </figure>
+<!-- ===== REEL HERO: full-bleed render that frames itself as you scroll ===== -->
+<div class="rh" id="hero" data-scroll="hero">
+  <div class="rh-stage">
+    <div class="rh-frame">
+      <picture>
+        <source media="(max-width: 720px)" srcset="images/silicon-heights/04.webp" width="1400" height="1400">
+        <img class="rh-img" src="images/silicon-heights/00.webp" width="1600" height="900" alt="Silicon Heights, Mymensingh: the curved glass podium at the street corner — SpaceVerse" fetchpriority="high">
+      </picture>
+      <div class="rh-shade"></div>
     </div>
-
-    <div class="tb" aria-label="Summary">
-      <div><small><span lang="en">Seeking</span><span lang="de">Gesucht</span></small><span lang="en">Job or internship, architecture office</span><span lang="de">Stelle oder Praktikum im Architekturbüro</span></div>
-      <div><small><span lang="en">Available</span><span lang="de">Verfügbar</span></small><span lang="en">Germany-wide 2027 · remote now</span><span lang="de">Deutschlandweit 2027 · remote sofort</span></div>
-      <div><small><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></small><span lang="en">7+ years · HOAI stages 2, 4, 5, 8</span><span lang="de">7+ Jahre · LP 2, 4, 5, 8</span></div>
-      <div><small><span lang="en">Education</span><span lang="de">Studium</span></small><span lang="en">B.Arch (5 yrs) · M.A. Hochschule Anhalt</span><span lang="de">B.Arch (5 J.) · M.A. Hochschule Anhalt</span></div>
-      <div><small>Software</small><span>AutoCAD · Revit · Rhino · D5</span></div>
-      <div><small><span lang="en">Languages</span><span lang="de">Sprachen</span></small><span lang="en">German A1 (Goethe) → B2 · English C1</span><span lang="de">Deutsch A1 (Goethe) → B2 · Englisch C1</span></div>
+    <div class="rh-copy wrap">
+      <p class="eyebrow"><span lang="en">Architecture · AI-computational design · Germany from 2027</span><span lang="de">Architektur · KI-gestütztes Computational Design · Deutschland ab 2027</span></p>
+      <h1>Abdullah Al Numan <em>Xyean</em></h1>
+      <p class="rh-lede">
+        <span lang="en">Design, construction drawings and site supervision — 7+ years of practice — plus Rhino and Grasshopper workflows built with AI and checked in the model. Now M.A. Architecture [DIA] at Hochschule Anhalt.</span>
+        <span lang="de">Entwurf, Ausführungsplanung und Bauüberwachung – über 7 Jahre Praxis – dazu Rhino- und Grasshopper-Workflows, mit KI gebaut und im Modell geprüft. Jetzt Master Architecture [DIA] an der Hochschule Anhalt.</span>
+      </p>
+      <div class="cta">
+        <a class="btn solid" href="#apply"><span lang="en">Application at a glance</span><span lang="de">Bewerbung auf einen Blick</span></a>
+        <a class="btn accent" href="#ai"><span lang="en">AI-computational workflows ↓</span><span lang="de">KI-Computational-Workflows ↓</span></a>
+      </div>
+    </div>
+    <a class="rh-sig" href="#walk">
+      <small class="mono"><span lang="en">Signature project</span><span lang="de">Signaturprojekt</span></small>
+      <b>Silicon Heights, Mymensingh</b>
+      <span lang="en">19-storey mixed-use tower · 37,220 m² · in construction</span><span lang="de">19-geschossiges Wohn- und Geschäftshaus · 37.220 m² · im Bau</span>
+    </a>
+    <div class="rh-cue" aria-hidden="true"><span lang="en">Scroll</span><span lang="de">Scrollen</span><i></i></div>
+    <div class="rh-tb wrap">
+      <div class="tb" aria-label="Summary">
+        <div><small><span lang="en">Seeking</span><span lang="de">Gesucht</span></small><span lang="en">Job or internship, architecture office</span><span lang="de">Stelle oder Praktikum im Architekturbüro</span></div>
+        <div><small><span lang="en">Available</span><span lang="de">Verfügbar</span></small><span lang="en">Germany-wide 2027 · remote now</span><span lang="de">Deutschlandweit 2027 · remote sofort</span></div>
+        <div><small><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></small><span lang="en">7+ years · HOAI stages 2, 4, 5, 8</span><span lang="de">7+ Jahre · LP 2, 4, 5, 8</span></div>
+        <div><small><span lang="en">Education</span><span lang="de">Studium</span></small><span lang="en">B.Arch (5 yrs) · M.A. Hochschule Anhalt</span><span lang="de">B.Arch (5 J.) · M.A. Hochschule Anhalt</span></div>
+        <div><small><span lang="en">Tools</span><span lang="de">Werkzeuge</span></small><span>Rhino · Grasshopper · Claude via Rhino MCP · AutoCAD · Revit · D5</span></div>
+        <div><small><span lang="en">Languages</span><span lang="de">Sprachen</span></small><span lang="en">German A1 (Goethe) → B2 · English C1</span><span lang="de">Deutsch A1 (Goethe) → B2 · Englisch C1</span></div>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- ===== AI-COMPUTATIONAL WORKFLOW: pinned pipeline that lights up as you scroll ===== -->
+<section class="ai" id="ai" data-scroll="ai" aria-label="AI-computational workflow">
+  <div class="ai-stage">
+    <div class="wrap ai-in">
+      <p class="eyebrow"><span lang="en">AI-computational workflow · how I work</span><span lang="de">KI-gestützter Computational-Workflow · meine Arbeitsweise</span></p>
+      <h2 class="ai-h">
+        <span lang="en"><i data-k="0">I decide,</i> <i data-k="1">AI writes,</i> <i data-k="2"><em>Rhino</em> checks.</i></span>
+        <span lang="de"><i data-k="0">Ich entscheide,</i> <i data-k="1">KI schreibt,</i> <i data-k="2"><em>Rhino</em> prüft.</i></span>
+      </h2>
+      <p class="ai-sub">
+        <span lang="en">In my computational cases, AI tools wrote the code. I say so openly, because the checking is the real part of the work.</span>
+        <span lang="de">In meinen Computational-Fällen haben KI-Werkzeuge den Code geschrieben. Das sage ich offen, weil die Prüfung der eigentliche Teil der Arbeit ist.</span>
+      </p>
+      <ol class="ai-flow">
+        <li data-k="0"><span class="ai-dot"></span><small class="mono">01</small>
+          <b><span lang="en">I set</span><span lang="de">Ich lege fest</span></b>
+          <span lang="en">the design, the source model, the rules to check and the decisions.</span><span lang="de">Entwurf, Quellmodell, die zu prüfenden Regeln und die Entscheidungen.</span>
+          <em class="mono">Rhino · SketchUp · <span lang="en">hand model</span><span lang="de">Handmodell</span></em></li>
+        <li data-k="1"><span class="ai-dot"></span><small class="mono">02</small>
+          <b><span lang="en">AI writes</span><span lang="de">KI schreibt</span></b>
+          <span lang="en">Claude through Rhino MCP builds and tests; ChatGPT Astra reviews the code and proposes fixes.</span><span lang="de">Claude über Rhino MCP baut und testet; ChatGPT Astra prüft den Code und schlägt Korrekturen vor.</span>
+          <em class="mono">Claude · Rhino MCP · ChatGPT</em></li>
+        <li data-k="2"><span class="ai-dot"></span><small class="mono">03</small>
+          <b><span lang="en">Rhino checks</span><span lang="de">Rhino prüft</span></b>
+          <span lang="en">Every change runs in the real model and is reported as numbers: clearances, counts, deviations.</span><span lang="de">Jede Änderung läuft im echten Modell und wird als Zahl berichtet: Abstände, Anzahlen, Abweichungen.</span>
+          <em class="mono">Grasshopper · C# · Python</em></li>
+        <li data-k="3"><span class="ai-dot"></span><small class="mono">04</small>
+          <b><span lang="en">It stays traceable</span><span lang="de">Alles bleibt nachvollziehbar</span></b>
+          <span lang="en">Prompts, reviews and change logs sit beside the files.</span><span lang="de">Prompts, Reviews und Änderungsprotokolle liegen bei den Dateien.</span>
+          <em class="mono"><span lang="en">prompts · reviews · logs</span><span lang="de">Prompts · Reviews · Protokolle</span></em></li>
+      </ol>
+      <div class="ai-nums">
+        <div><b><span class="cnt" data-to="14">14</span>/14</b><span lang="en">checks pass before the metro station is written to Rhino</span><span lang="de">Prüfungen bestehen, bevor die Metrostation nach Rhino geschrieben wird</span></div>
+        <div><b>86–92<span lang="en">%</span><span lang="de"> %</span></b><span lang="en">of each view within 0.3 m of my SketchUp model (DAAD 5-1)</span><span lang="de">jeder Ansicht innerhalb von 0,3 m meines SketchUp-Modells (DAAD 5-1)</span></div>
+        <div><b><span class="cnt" data-to="21">21</span></b><span lang="en">code-review findings on the thesis towers, all addressed</span><span lang="de">Befunde im Code-Review der Thesis-Türme, alle behandelt</span></div>
+        <div><b><span class="cnt" data-to="5">5</span></b><span lang="en">classes in my Rhino AI course, in Bangla and English</span><span lang="de">Einheiten in meinem Rhino-AI-Kurs, auf Bangla und Englisch</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="computational" class="cs" data-scroll="steps">
+  <div class="cs-stage">
+    <div class="cs-media">
+      <img class="cs-i" src="work/metro-r12/img/rhino-grasshopper.webp" width="1916" height="1028" alt="Rhino viewport of the metro station beside its Grasshopper definition" loading="lazy">
+      <img class="cs-i" src="work/daad-5-1/img/rhino-grasshopper.webp" width="1512" height="738" alt="Rhino viewport of the rebuilt tower and podium beside the Grasshopper definition" loading="lazy">
+      <img class="cs-i" src="work/htp-thesis-20/img/rhino-grasshopper.webp" width="1910" height="1002" alt="Rhino viewport of the thesis towers beside the Grasshopper definition" loading="lazy">
+      <svg class="cs-i cs-loop" viewBox="0 0 320 200" role="img" aria-label="The course method as a loop of six steps">
+        <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" fill="#ece8de">
+          <circle cx="160" cy="100" r="64" fill="none" stroke="#3a3b40" stroke-width="10"/>
+          <path d="M160 36 A64 64 0 1 1 104 69" fill="none" stroke="#f97316" stroke-width="3"/>
+          <circle cx="160" cy="36" r="5"/><text x="160" y="22"><tspan lang="en">Sketch</tspan><tspan lang="de">Skizze</tspan></text>
+          <circle cx="215" cy="68" r="5"/><text x="250" y="66">Prompt</text>
+          <circle cx="215" cy="132" r="5"/><text x="252" y="140">Inspect</text>
+          <circle cx="160" cy="164" r="5"/><text x="160" y="186">Parametrise</text>
+          <circle cx="105" cy="132" r="5"/><text x="72" y="140">Refine</text>
+          <circle cx="105" cy="68" r="5" fill="#f97316"/><text x="76" y="66">Bake</text>
+        </g></svg>
+      <span class="cs-pin cs-pin-a" aria-hidden="true"><i></i><b>Rhino</b></span>
+      <span class="cs-pin cs-pin-b" aria-hidden="true"><i></i><b>Grasshopper</b></span>
+    </div>
+    <div class="cs-side">
+      <div class="sh"><span class="no">01</span><h2><span lang="en">AI-computational case studies</span><span lang="de">KI-gestützte Fallstudien</span></h2></div>
+      <p class="sub">
+        <span lang="en">Three Grasshopper case studies, each with its checks, its numbers and who did what, plus how I teach this way of working. Claude (through Rhino MCP) and ChatGPT wrote and reviewed the scripts; I set the design and the rules and checked every result in Rhino.</span>
+        <span lang="de">Drei Grasshopper-Fallstudien, jeweils mit Prüfungen, Zahlen und klarer Aufgabenteilung – dazu, wie ich diese Arbeitsweise unterrichte. Claude (über Rhino MCP) und ChatGPT haben die Skripte geschrieben und geprüft; Entwurf und Regeln kamen von mir, und jedes Ergebnis habe ich in Rhino kontrolliert.</span>
+      </p>
+      <ol class="cs-steps">
+        <li class="cs-s"><a href="work/metro-r12/">
+          <span class="mono cs-n">01</span>
+          <span lang="en"><small class="mono">Grasshopper · C# · Studio V</small><b>Pause in Motion: a station that checks itself</b>Fourteen clearance and count checks must pass before the definition writes the station to Rhino.<em class="mono">216 objects · 42 sliders · 8 C# scripts</em></span>
+          <span lang="de"><small class="mono">Grasshopper · C# · Studio V</small><b>Pause in Motion: eine Station, die sich selbst prüft</b>Vierzehn Abstands- und Zählprüfungen müssen bestehen, bevor die Definition die Station nach Rhino schreibt.<em class="mono">216 Objekte · 42 Regler · 8 C#-Skripte</em></span>
+        </a></li>
+        <li class="cs-s"><a href="work/daad-5-1/">
+          <span class="mono cs-n">02</span>
+          <span lang="en"><small class="mono">Grasshopper · Python · Studio IX</small><b>DAAD 5-1: one script against a SketchUp model</b>Tower and podium rebuilt from my SketchUp model as one Python component, with the fit measured view by view.<em class="mono">86–92% of each view within 0.3 m</em></span>
+          <span lang="de"><small class="mono">Grasshopper · Python · Studio IX</small><b>DAAD 5-1: ein Skript gegen ein SketchUp-Modell</b>Turm und Sockel aus meinem SketchUp-Modell als eine Python-Komponente nachgebaut, die Passung Ansicht für Ansicht gemessen.<em class="mono">86–92 % jeder Ansicht innerhalb von 0,3 m</em></span>
+        </a></li>
+        <li class="cs-s"><a href="work/htp-thesis-20/">
+          <span class="mono cs-n">03</span>
+          <span lang="en"><small class="mono">Grasshopper · Python · B.Arch thesis</small><b>Thesis towers under code review</b>The definition of my thesis towers, reviewed by ChatGPT and checked in Rhino: 21 findings, all addressed.<em class="mono">154 glass panels · 1,898 mullions · 0 errors</em></span>
+          <span lang="de"><small class="mono">Grasshopper · Python · Abschlussarbeit</small><b>Thesis-Türme im Code-Review</b>Die Definition meiner Thesis-Türme, von ChatGPT geprüft und in Rhino kontrolliert: 21 Befunde, alle behandelt.<em class="mono">154 Glasfelder · 1.898 Pfosten · 0 Fehler</em></span>
+        </a></li>
+        <li class="cs-s"><a href="work/teaching-and-tools/">
+          <span class="mono cs-n">04</span>
+          <span lang="en"><small class="mono">Teaching · C# plug-in · MCP</small><b>Teaching and tools</b>A 5-class Rhino AI course in Bangla and English; my own Rhino plug-in; two MCP connectors tested.<em class="mono">Sketch → Prompt → Inspect → Parametrise → Refine → Bake</em></span>
+          <span lang="de"><small class="mono">Lehre · C#-Plug-in · MCP</small><b>Lehre und Werkzeuge</b>Rhino-AI-Kurs in 5 Einheiten, Bangla und Englisch; eigenes Rhino-Plug-in; zwei MCP-Verbindungen im Test.<em class="mono">Skizze → Prompt → Inspect → Parametrise → Refine → Bake</em></span>
+        </a></li>
+      </ol>
+      <div class="cta cc-more"><a class="btn" href="work/"><span lang="en">All computational work, teaching and tools →</span><span lang="de">Alle Computational-Arbeiten, Lehre und Werkzeuge →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- WALK_MARK --><!-- ===== WALKTHROUGH: the signature project, frame by frame ===== -->
+<section class="wk" id="walk" data-scroll="walk" aria-label="Signature project walkthrough: Silicon Heights">
+  <div class="wk-stage">
+    <div class="wk-frames">
+      <figure class="wk-f"><img src="images/silicon-heights/04.webp" width="1400" height="1400" style="object-position:50% 30%" alt="Silicon Heights: the full tower above the street" loading="lazy"></figure>
+      <figure class="wk-f"><img src="images/silicon-heights/01.webp" width="1400" height="1400" style="object-position:50% 62%" alt="Tower and curved glass podium at the street corner" loading="lazy"></figure>
+      <figure class="wk-f"><img src="images/silicon-heights/02.webp" width="1400" height="850" alt="Street elevation at dusk among the neighbouring buildings" loading="lazy"></figure>
+      <figure class="wk-f"><img src="images/silicon-heights/03.webp" width="1400" height="934" alt="Entrance canopy and glass facade, seen from below" loading="lazy"></figure>
+      <figure class="wk-f"><img src="images/silicon-heights/05.webp" width="1400" height="910" alt="Double-height glazed entrance to the shopping floors" loading="lazy"></figure>
+      <figure class="wk-f"><img src="images/silicon-heights/06.webp" width="1400" height="910" alt="Main entrance with the Silicon Heights sign" loading="lazy"></figure>
+    </div>
+    <div class="wk-ui wrap">
+      <div class="wk-head">
+        <p class="eyebrow"><span lang="en">Signature project · walkthrough</span><span lang="de">Signaturprojekt · Rundgang</span></p>
+        <h2 class="wk-title"></h2>
+        <p class="wk-meta mono"></p>
+        <p class="wk-role"></p>
+      </div>
+      <div class="wk-cap">
+        <span class="wk-n mono">01 / 06</span>
+        <span class="wk-label">
+          <b data-k="0"><span lang="en">Nineteen storeys above C K Ghosh Road</span><span lang="de">Neunzehn Geschosse über der C K Ghosh Road</span></b>
+          <b data-k="1"><span lang="en">Curved glass podium at the street corner</span><span lang="de">Gekrümmter Glassockel an der Straßenecke</span></b>
+          <b data-k="2"><span lang="en">Slender blocks instead of one slab</span><span lang="de">Schlanke Baukörper statt einer Scheibe</span></b>
+          <b data-k="3"><span lang="en">Deep overhang shading the shopfronts</span><span lang="de">Tiefer Überstand verschattet die Läden</span></b>
+          <b data-k="4"><span lang="en">Shopping below, residences above</span><span lang="de">Unten Einkaufen, oben Wohnen</span></b>
+          <b data-k="5"><span lang="en">Main entrance</span><span lang="de">Haupteingang</span></b>
+        </span>
+        <span class="wk-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <button type="button" class="btn ghost wk-open" data-open="silicon-heights"><span lang="en">Open full gallery</span><span lang="de">Ganze Galerie öffnen</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATEMENT: words light up as you scroll ===== -->
+<div class="st" data-scroll="words">
+  <div class="st-stage wrap">
+    <p class="st-k eyebrow"><span lang="en">In short</span><span lang="de">Kurz gesagt</span></p>
+    <p class="st-text" lang="en">I founded SpaceVerse in Dhaka in 2022 and have led work from concept through approval drawings to construction detailing. In Germany I want to learn how offices plan and build — and contribute my drawing, site and 3D experience from the first day.</p>
+    <p class="st-text" lang="de">2022 habe ich in Dhaka das Büro SpaceVerse gegründet und Projekte vom Entwurf über die Genehmigungsplanung bis zur Ausführungsplanung geleitet. In Deutschland möchte ich lernen, wie Büros planen und bauen – und meine Erfahrung in Planung, Baustelle und 3D vom ersten Tag an einbringen.</p>
+  </div>
+</div>
+
+
 <section id="apply">
   <div class="wrap">
-    <div class="sh"><span class="no">01</span><h2><span lang="en">Application at a glance</span><span lang="de">Bewerbung auf einen Blick</span></h2></div>
+    <div class="sh"><span class="no">02</span><h2><span lang="en">Application at a glance</span><span lang="de">Bewerbung auf einen Blick</span></h2></div>
     <p class="sub">
       <span lang="en">What German offices usually ask first: what I am looking for, when I can start, my residence status and my documents.</span>
       <span lang="de">Was Büros meist zuerst wissen möchten: was ich suche, ab wann ich verfügbar bin, mein Aufenthaltsstatus und meine Unterlagen.</span>
@@ -330,9 +754,40 @@ dialog::backdrop{background:var(--scrim)}
   </div>
 </section>
 
+<!-- ===== FEATURED: horizontal reel driven by vertical scroll ===== -->
+<section class="hz" id="featured" data-scroll="hz">
+  <div class="hz-stage">
+    <div class="hz-head wrap">
+      <div class="sh"><span class="no">03</span><h2><span lang="en">Built work, my part in it</span><span lang="de">Gebaute Projekte und mein Anteil</span></h2></div>
+      <p class="sub"><span lang="en">Four more projects where my role is documented — from design concept to site supervision.</span><span lang="de">Vier weitere Projekte mit belegter Rolle – vom Entwurfskonzept bis zur Bauüberwachung.</span></p>
+    </div>
+    <div class="hz-track" id="hz-track"></div>
+  </div>
+</section>
+
+<!-- ===== THESIS: zoom from the model into the plan ===== -->
+<section class="zm" id="thesis" data-scroll="zoom">
+  <div class="zm-stage">
+    <img class="zm-a" src="images/high-tech-park/00.webp" width="1600" height="887" alt="Model of the High Tech Park thesis" loading="lazy">
+    <img class="zm-b" src="images/high-tech-park/01.webp" width="1600" height="887" alt="Site plan of the High Tech Park thesis" loading="lazy">
+    <div class="zm-copy wrap">
+      <div class="zm-t zm-t1">
+        <p class="eyebrow"><span lang="en">B.Arch thesis · Studio X</span><span lang="de">Abschlussarbeit · Studio X</span></p>
+        <h2>High Tech Park, <em>Mymensingh</em></h2>
+        <p class="zm-d" data-field="d"></p>
+      </div>
+      <div class="zm-t zm-t2">
+        <p class="eyebrow"><span lang="en">My part</span><span lang="de">Mein Anteil</span></p>
+        <p class="zm-d" data-field="role"></p>
+        <button type="button" class="btn ghost" data-open="high-tech-park"><span lang="en">Open the thesis gallery</span><span lang="de">Galerie der Abschlussarbeit öffnen</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap">
-    <div class="sh"><span class="no">02</span><h2><span lang="en">About</span><span lang="de">Über mich</span></h2></div>
+    <div class="sh"><span class="no">04</span><h2><span lang="en">About</span><span lang="de">Über mich</span></h2></div>
     <div class="about">
       <div>
         <p lang="en">I'm an architect registered in Bangladesh, based in Dhaka. In 2022 I founded SpaceVerse, a practice with in-house building design, interior and landscape teams. I've led work from concept through RAJUK approval drawings to construction detailing.</p>
@@ -358,9 +813,11 @@ dialog::backdrop{background:var(--scrim)}
   </div>
 </section>
 
+
+
 <section id="work">
   <div class="wrap">
-    <div class="sh"><span class="no">03</span><h2><span lang="en">Selected work</span><span lang="de">Ausgewählte Projekte</span></h2></div>
+    <div class="sh"><span class="no">05</span><h2><span lang="en">Selected work</span><span lang="de">Ausgewählte Projekte</span></h2></div>
     <p class="sub">
       <span lang="en">Practice work by SpaceVerse, the studio I founded and lead — visualization, housing, public and religious buildings, healthcare and interiors — plus my thesis and competition entries. Each gallery states what I did on the project. Click a project to open it.</span>
       <span lang="de">Projekte von SpaceVerse, dem Büro, das ich gegründet habe und leite – Visualisierung, Wohnungsbau, öffentliche und sakrale Bauten, Gesundheitsbauten und Innenarchitektur – sowie Abschlussarbeit und Wettbewerbsbeiträge. Jede Galerie nennt meinen Anteil am Projekt. Klicken Sie auf ein Projekt, um es zu öffnen.</span>
@@ -384,7 +841,7 @@ dialog::backdrop{background:var(--scrim)}
 
 <section id="skills">
   <div class="wrap">
-    <div class="sh"><span class="no">04</span><h2><span lang="en">Skills</span><span lang="de">Kompetenzen</span></h2></div>
+    <div class="sh"><span class="no">06</span><h2><span lang="en">Skills</span><span lang="de">Kompetenzen</span></h2></div>
     <div class="cols">
       <div class="col">
         <h3><span lang="en">Planning & site</span><span lang="de">Planung & Baustelle</span></h3>
@@ -422,7 +879,7 @@ dialog::backdrop{background:var(--scrim)}
 
 <section id="cv">
   <div class="wrap">
-    <div class="sh"><span class="no">05</span><h2><span lang="en">Experience & education</span><span lang="de">Werdegang</span></h2></div>
+    <div class="sh"><span class="no">07</span><h2><span lang="en">Experience & education</span><span lang="de">Werdegang</span></h2></div>
     <ul class="tl">
       <li><span class="yr"><span lang="en">WS 2026/27 –</span><span lang="de">ab WS 2026/27</span></span><div>
         <h4><span lang="en">M.A. Architecture [DIA], Hochschule Anhalt</span><span lang="de">Masterstudium Architecture [DIA] (M.A.), Hochschule Anhalt</span></h4>
@@ -603,6 +1060,175 @@ let start = "de";
 try{ start = localStorage.getItem("lang") || ((navigator.language||"").toLowerCase().startsWith("en") ? "en" : "de") }catch(e){}
 setLang(start);
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
+
+/* ================= REEL LAYER =================
+   One rAF loop sets --p (0→1) on each [data-scroll] section from its scroll position.
+   Pinned sections are taller than the screen; their stage is position:sticky.
+   With prefers-reduced-motion the page stays static (no .motion class). */
+(function(){
+  const root = document.documentElement;
+  root.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) root.classList.add("motion");
+  const byId = id => P.findIndex(p => p.id === id);
+  const lang = () => root.dataset.lang || "de";
+  const esc2 = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  /* --- data-driven text --- */
+  const bb = P[byId("silicon-heights")];
+  const htp = P[byId("high-tech-park")];
+  function fillText(){
+    const l = lang();
+    if (bb){ const t = bb[l] || bb.en;
+      document.querySelector(".wk-title").textContent = t.t.replace(/\s*—.*$/, "");
+      document.querySelector(".wk-meta").textContent = [t.loc, t.area, t.year, t.status].filter(Boolean).join(" · ");
+      document.querySelector(".wk-role").textContent = t.role || ""; }
+    if (htp){ const t = htp[l] || htp.en;
+      document.querySelectorAll("#thesis [data-field]").forEach(el => el.textContent = t[el.dataset.field] || ""); }
+  }
+
+  /* --- featured horizontal reel --- */
+  const FEAT = ["ma-matin-library","ma-o-sishu-hospital","gazipur-triplex","divisional-training-centre"];
+  const track = document.getElementById("hz-track");
+  track.innerHTML = FEAT.map(id => byId(id)).filter(i => i >= 0).map(i => { const p = P[i]; return `
+    <button type="button" class="hz-card rv" data-i="${i}">
+      <div class="im"><img src="images/${p.id}/thumb.webp" width="720" height="540" alt="${esc2(p.en.t)}" loading="lazy"></div>
+      <div class="bd">${["en","de"].map(l => { const t = p[l] || p.en; return `
+        <div lang="${l}" style="display:contents">
+          <div class="k"><span>${esc2(l==="de"?p.catDe:p.cat)}</span><span>${esc2(t.loc)}</span></div>
+          <h3>${esc2(t.t)}</h3>
+          ${t.role ? `<p class="role">${esc2(t.role)}</p>` : ""}
+          <div class="ft">${esc2([t.area, t.year, t.status].filter(Boolean).join(" · "))}</div>
+        </div>`; }).join("")}
+      </div>
+    </button>`; }).join("") + `<a class="hz-end" href="#work"><span lang="en">All ${P.length} projects →</span><span lang="de">Alle ${P.length} Projekte →</span></a>`;
+  track.addEventListener("click", e => { const c = e.target.closest(".hz-card"); if (c) open(+c.dataset.i); });
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { const i = byId(b.dataset.open); if (i >= 0) open(i); }));
+
+  /* --- statement: split into words --- */
+  document.querySelectorAll(".st-text").forEach(p => {
+    p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${esc2(w)}</span>`).join(" ");
+  });
+
+  /* --- walkthrough setup --- */
+  const wk = document.getElementById("walk");
+  const frames = [...wk.querySelectorAll(".wk-f")];
+  const labels = [...wk.querySelectorAll(".wk-label b")];
+  const ticks = [...wk.querySelectorAll(".wk-ticks i")];
+  const wkN = wk.querySelector(".wk-n");
+  wk.style.setProperty("--n", frames.length);
+  let lastK = -1;
+
+  /* --- computational stepper --- */
+  const cs = document.getElementById("computational");
+  const csImgs = [...cs.querySelectorAll(".cs-i")], csSteps = [...cs.querySelectorAll(".cs-s")];
+  let lastS = -1;
+  const csMedia = cs.querySelector(".cs-media");
+
+  /* --- AI workflow band --- */
+  const aiSec = document.getElementById("ai");
+  const aiWords = [...aiSec.querySelectorAll(".ai-h i")], aiSteps = [...aiSec.querySelectorAll(".ai-flow li")];
+  const aiFlow = aiSec.querySelector(".ai-flow");
+  let counted = false;
+  function countUp(){
+    if (counted) return; counted = true;
+    aiSec.querySelectorAll(".cnt").forEach(el => {
+      const to = +el.dataset.to, t0 = performance.now();
+      const step = t => { const q = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* --- horizontal sizing --- */
+  const hz = document.getElementById("featured");
+  let hzDist = 0;
+  /* a pinned stage taller than the screen sticks by its bottom edge instead of its top */
+  function fitSticky(){
+    document.querySelectorAll(".ai-stage, .cs-stage").forEach(st => {
+      st.style.top = "0px";
+      if (!root.classList.contains("motion")) return;
+      const over = st.offsetHeight - innerHeight;
+      st.style.top = over > 0 ? (-over) + "px" : "0px";
+    });
+  }
+  function sizeHz(){
+    fitSticky();
+    if (!root.classList.contains("motion") || innerWidth <= 720){ hz.style.removeProperty("--hzh"); hzDist = 0; return; }
+    hzDist = Math.max(0, track.scrollWidth - innerWidth + 40);
+    hz.style.setProperty("--hzh", (innerHeight + hzDist) + "px");
+  }
+
+  const secs = [...document.querySelectorAll("[data-scroll]")];
+  const bar = document.querySelector("header.bar");
+  const prog = document.querySelector(".progress");
+  const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+
+  function frame(){
+    ticking = false;
+    const vh = innerHeight;
+    const docMax = document.documentElement.scrollHeight - vh;
+    prog.style.setProperty("--sp", docMax > 0 ? (scrollY / docMax).toFixed(4) : 0);
+    bar.classList.toggle("over", scrollY < (document.getElementById("hero").offsetHeight - vh * 1.05));
+    if (!root.classList.contains("motion")) return;
+    for (const s of secs){
+      const r = s.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) continue;
+      const kind = s.dataset.scroll;
+      const span = Math.max(1, r.height - vh);
+      let p = kind === "words" ? clamp((vh * .75 - r.top) / (r.height * .8)) : clamp(-r.top / span);
+      s.style.setProperty("--p", p.toFixed(4));
+
+      if (kind === "words"){
+        s.querySelectorAll(`.st-text[lang="${lang()}"] .w`).forEach((w, i, all) => {
+          w.style.opacity = (.16 + .84 * clamp(p * all.length * 1.15 - i)).toFixed(3);
+        });
+      } else if (kind === "walk"){
+        const n = frames.length, pos = p * (n - 1);
+        frames.forEach((f, k) => {
+          const o = k === 0 ? 1 : clamp((pos - (k - .55)) / .35);
+          const local = clamp((pos - k + 1) / 2);
+          f.style.opacity = o.toFixed(3);
+          f.style.transform = `scale(${(1.1 - local * .1).toFixed(4)})`;
+        });
+        const k = Math.round(pos);
+        if (k !== lastK){ lastK = k; labels.forEach((b, i) => b.classList.toggle("on", i === k));
+          wkN.textContent = String(k + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"); }
+        ticks.forEach((t, i) => t.style.setProperty("--t", clamp(pos - i + 1).toFixed(3)));
+      } else if (kind === "hz"){
+        s.style.setProperty("--hzx", (p * hzDist).toFixed(1) + "px");
+        track.querySelectorAll(".hz-card").forEach(c => {
+          const cr = c.getBoundingClientRect();
+          c.style.setProperty("--hx", clamp((cr.left + cr.width / 2) / innerWidth * 2 - 1, -1, 1).toFixed(3));
+        });
+      } else if (kind === "steps"){
+        const k = Math.min(csImgs.length - 1, Math.floor(p * csImgs.length * .999));
+        if (k !== lastS){ lastS = k; csImgs.forEach((im, i) => im.classList.toggle("on", i === k)); csSteps.forEach((st, i) => st.classList.toggle("on", i === k));
+          csMedia.classList.toggle("no-pins", csImgs[k].tagName.toLowerCase() === "svg"); }
+      } else if (kind === "ai"){
+        const k = Math.min(3, Math.floor(p * 1.35 * 4));
+        aiWords.forEach(w => w.classList.toggle("on", +w.dataset.k <= Math.min(2, k)));
+        aiSteps.forEach(li => li.classList.toggle("on", +li.dataset.k <= k));
+        aiFlow.style.setProperty("--line", clamp(p * 1.35).toFixed(3));
+        if (p > .55) countUp();
+      }
+    }
+  }
+  let ticking = false;
+  const req = () => { if (!ticking){ ticking = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", req, {passive:true});
+  addEventListener("resize", () => { sizeHz(); req(); });
+
+  /* reveal-on-enter for the static sections */
+  document.querySelectorAll("main section .sh, main section .sub, .apply > *, .about > *, .cols > .col, .tl li, .acad, #grid, .contact h2, .contact .cta, .lpw").forEach(el => el.classList.add("rv"));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+  /* re-fill text when the language changes */
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { fillText(); lastK = -1; req(); }));
+  fillText();
+  addEventListener("load", () => { sizeHz(); req(); });
+  sizeHz(); req();
+})();
 </script>
 </body>
 </html>

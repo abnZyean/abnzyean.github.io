@@ -1,0 +1,915 @@
+You are reviewing Grasshopper Python 3 code that I generated. Please do a careful, independent CODE REVIEW. Do not rewrite the files; report findings.
+
+CONTEXT
+- Rhino 9 / Rhino 8, Grasshopper 1, "Python 3 Script" components (RhinoCode), SCRIPT MODE: each input is a global variable; outputs are globals read back by name. MarshInputs and MarshOutputs are ON, so Python lists assigned to outputs become Grasshopper lists. Inputs on the LAYERS + BAKE component that receive geometry use List access; all others are Item access. Units: metres; document absolute tolerance 0.01.
+- Model: thesis "High Tech Park, Mymensingh" (2026_THESIS_20_rev3_presentation.3dm). Hybrid definition: TOWERS, WATCHTOWER, FOOTBRIDGES, LANDSCAPE are regenerated from sliders (defaults reproduce the hand model, values measured from the .3dm); LIVE MODEL REFERENCE reads the hand-modelled podium/site layers from the open Rhino document; LAYERS + BAKE hides the original layers that are rebuilt (visibility only) and, when a button is pressed, bakes the generated geometry to HTP_GH::... layers with the original render materials.
+- Slider ranges: floor_h 3-9, slab_t 0.2-2.5, lean_floors 0-8 (int), lean_shift 0-6, shaft_floors 1-16 (int), crown_rise 0-35, tower_w 20-40, tower_d 25-45, mull_module 0.6-4.5, mull_w 0.03-0.4, mull_d 0.05-1, transoms 0-6 (int), twin_gap 40-120, base_plates 0-6; watchtower plinth_h 2-15, shaft_top 60-160, blade_top 80-190, cap_h 0.5-6, disc_low_z 40-150, disc_low_d 8-30, disc_high_d 6-30; fb_bays 2-24, fb_tie_every 1-6, fb_member 0.3-3, fb_depth 0.3-2; tree_plates 0-9, tree_scale 0.2-2, tree_height 0.3-2, tree_twist 0-180, plate_t 0.02-0.5, post_spacing 0-40, post_h 0.2-2.
+- Already verified by me inside Rhino: all components solve with no errors at defaults; all output Breps IsValid; tower spandrel extents match the original model within ~0.2 m per floor; bake writes 2,477 objects with the right materials.
+
+WHAT TO CHECK
+1. Real bugs: RhinoCommon / Grasshopper API misuse, wrong signatures, None handling, exceptions that would surface at some slider values inside the stated ranges.
+2. Geometry correctness: polygon orientation (CCW / outward normals), the offset_poly for rectilinear polygons with concave corners (terrace notches), poly_minus with rectangles that touch or cross the outline, lean geometry (glass/mullions between shifted floors), crown, truss member placement, triangle plates.
+3. Edge cases inside the slider ranges (e.g. lean_floors 0, crown_rise 0, tower_w smaller than a void offset, mull_module larger than a face, fb_bays odd/even with tie_every, tree_plates 1, post_spacing small).
+4. Side effects and safety: anything that could delete or modify the user's original objects or layers; undo behaviour; layer visibility toggling on every solve; scriptcontext.sticky cache correctness (stale data, memory); thread/UI issues of modifying the Rhino document during a Grasshopper solve.
+5. Performance on re-solve (about 2,500 Breps from the towers).
+
+OUTPUT FORMAT
+A numbered list of findings, most severe first. For each: Severity (High / Medium / Low / Nit), file + function, what is wrong, a concrete input that triggers it (if applicable), and the minimal fix (a few lines of code). Then a short list of things you checked that look correct. Be precise; do not invent problems - if unsure, say so and mark it "Uncertain".
+
+===== SHARED HELPERS: common.py (concatenated into every component after its docstring) =====
+# ---------------------------------------------------------------- shared helpers
+import math
+import System
+import Rhino
+import Rhino.Geometry as rg
+
+TOL = 0.01
+ZV = rg.Vector3d(0, 0, 1)
+
+
+def dv(name, default):
+    """input value from Grasshopper (script-mode global) or the default"""
+    v = globals().get(name, None)
+    if v is None:
+        return default
+    if isinstance(default, bool):
+        return bool(v)
+    if isinstance(default, int):
+        return int(round(float(v)))
+    if isinstance(default, float):
+        return float(v)
+    return v
+
+
+def P(x, y, z):
+    return rg.Point3d(float(x), float(y), float(z))
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    if abs(x1 - x0) < 1e-4 or abs(y1 - y0) < 1e-4 or abs(z1 - z0) < 1e-4:
+        return None
+    return rg.Box(rg.BoundingBox(min(x0, x1), min(y0, y1), min(z0, z1),
+                                 max(x0, x1), max(y0, y1), max(z0, z1))).ToBrep()
+
+
+def box_c(cx, cy, w, d, z0, z1):
+    return box(cx - w / 2.0, cx + w / 2.0, cy - d / 2.0, cy + d / 2.0, z0, z1)
+
+
+def box8(pts):
+    lst = System.Collections.Generic.List[rg.Point3d]()
+    for p in pts:
+        lst.Add(p)
+    return rg.Brep.CreateFromBox(lst)
+
+
+def quad(a, b, c, d):
+    return rg.Brep.CreateFromCornerPoints(a, b, c, d, TOL)
+
+
+def tri(a, b, c):
+    return rg.Brep.CreateFromCornerPoints(a, b, c, TOL)
+
+
+def bar(p0, p1, side, nrm, w, d):
+    """box along p0->p1: width w centred along 'side', depth d from the line along 'nrm'"""
+    s = rg.Vector3d(side)
+    s.Unitize()
+    n = rg.Vector3d(nrm)
+    n.Unitize()
+    h = s * (w * 0.5)
+    dn = n * d
+    return box8([p0 - h, p0 + h, p0 + h + dn, p0 - h + dn,
+                 p1 - h, p1 + h, p1 + h + dn, p1 - h + dn])
+
+
+def strut(a, b, size):
+    """square member of side 'size' centred on the line a-b"""
+    p0, p1 = rg.Point3d(a), rg.Point3d(b)
+    ax = p1 - p0
+    if ax.Length < 1e-6:
+        return None
+    side = rg.Vector3d.CrossProduct(ax, ZV)
+    if side.Length < 1e-6:
+        side = rg.Vector3d(1, 0, 0)
+    side.Unitize()
+    nrm = rg.Vector3d.CrossProduct(side, ax)
+    nrm.Unitize()
+    off = nrm * (-size * 0.5)
+    return bar(p0 + off, p1 + off, side, nrm, size, size)
+
+
+def cylinder(x, y, r, z0, z1):
+    c = rg.Circle(rg.Plane(P(x, y, z0), ZV), r)
+    return rg.Cylinder(c, z1 - z0).ToBrep(True, True)
+
+
+def pl_curve(pts3d):
+    pl = rg.Polyline()
+    for p in pts3d:
+        pl.Add(p)
+    pl.Add(pts3d[0])
+    return pl.ToNurbsCurve()
+
+
+def ccw(pts):
+    a = 0.0
+    n = len(pts)
+    for i in range(n):
+        a += pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1]
+    return list(pts) if a > 0 else list(reversed(pts))
+
+
+def area2d(pts):
+    a = 0.0
+    n = len(pts)
+    for i in range(n):
+        a += pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1]
+    return abs(a) * 0.5
+
+
+def rect(x0, x1, y0, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def clean_poly(pts):
+    if len(pts) > 1 and abs(pts[0][0] - pts[-1][0]) < 1e-6 and abs(pts[0][1] - pts[-1][1]) < 1e-6:
+        pts = pts[:-1]
+    out = []
+    n = len(pts)
+    for i in range(n):
+        a0, a1, a2 = pts[i - 1], pts[i], pts[(i + 1) % n]
+        cr = (a1[0] - a0[0]) * (a2[1] - a1[1]) - (a1[1] - a0[1]) * (a2[0] - a1[0])
+        if abs(cr) > 1e-6:
+            out.append(a1)
+    return ccw(out)
+
+
+def poly_minus(outer, holes):
+    """2D polygon minus rectangles -> largest remaining piece, CCW, collinear points removed"""
+    if not holes:
+        return ccw(outer)
+    a = pl_curve([P(x, y, 0) for x, y in outer])
+    lst = System.Collections.Generic.List[rg.Curve]()
+    for h in holes:
+        lst.Add(pl_curve([P(x, y, 0) for x, y in h]))
+    res = rg.Curve.CreateBooleanDifference(a, lst, 0.001)
+    if res is None or len(res) == 0:
+        return ccw(outer)
+    best, best_a = None, -1.0
+    for c in res:
+        amp = rg.AreaMassProperties.Compute(c)
+        ar = amp.Area if amp else 0.0
+        if ar > best_a:
+            best, best_a = c, ar
+    ok, pl = best.TryGetPolyline()
+    if ok:
+        pts = [(p.X, p.Y) for p in pl]
+    else:
+        pts = [(s.PointAtStart.X, s.PointAtStart.Y) for s in best.DuplicateSegments()]
+    return clean_poly(pts)
+
+
+def offset_poly(pts, d):
+    """offset a CCW rectilinear/convex-corner polygon outward by d (sharp corners)"""
+    n = len(pts)
+    lines = []
+    for i in range(n):
+        x0, y0 = pts[i]
+        x1, y1 = pts[(i + 1) % n]
+        ux, uy = x1 - x0, y1 - y0
+        L = math.hypot(ux, uy)
+        ux, uy = ux / L, uy / L
+        nx, ny = uy, -ux                       # outward for CCW
+        lines.append(((x0 + nx * d, y0 + ny * d), (ux, uy)))
+    out = []
+    for i in range(n):
+        (p, u), (q, v) = lines[i - 1], lines[i]
+        den = u[0] * v[1] - u[1] * v[0]
+        if abs(den) < 1e-9:
+            out.append(q)
+            continue
+        t = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / den
+        out.append((p[0] + u[0] * t, p[1] + u[1] * t))
+    return out
+
+
+def extrude_region(outer, holes, z0, z1):
+    """planar region (outer CCW pts + list of hole pts) at z0 extruded to z1"""
+    if z1 - z0 < 1e-4:
+        return None
+    crvs = System.Collections.Generic.List[rg.Curve]()
+    crvs.Add(pl_curve([P(x, y, z0) for x, y in outer]))
+    for h in holes:
+        crvs.Add(pl_curve([P(x, y, z0) for x, y in h]))
+    faces = rg.Brep.CreatePlanarBreps(crvs, 0.001)
+    if not faces:
+        return None
+    face = faces[0].Faces[0]
+    path = rg.LineCurve(P(0, 0, z0), P(0, 0, z1))
+    b = face.CreateExtrusion(path, True)
+    if b and b.IsSolid and b.SolidOrientation == rg.BrepSolidOrientation.Inward:
+        b.Flip()
+    return b
+
+
+def extrude_poly(pts, z0, z1):
+    return extrude_region(pts, [], z0, z1)
+
+
+===== FILE: HTP_GH_towers.py (Python 3 Script component, script mode) =====
+"""
+HTP THESIS 20  |  TOWERS W1 + W2  (parametric)
+High Tech Park, Mymensingh - Grasshopper Python 3 component, Rhino 8/9, metres
+
+Rebuilds the twin west towers that 2026_THESIS_20_rev3_presentation.3dm keeps on
+HTP::TOWER_W1 / HTP::TOWER_W2: base, leaning section (leans east), vertical shaft
+with sky-terrace notches, roof and sloped crown (high side west), core,
+spandrel bands, floor plates, glazing and mullions.
+Defaults reproduce the model (measured from the .3dm, 2026-12-10).
+
+Inputs (all optional)
+  floor_h       floor-to-floor                     6.858
+  slab_t        spandrel band / slab depth         1.22
+  lean_floors   floors in the leaning section      4
+  lean_shift    east shift per leaning floor       3.02
+  shaft_floors  floors in the vertical shaft       8
+  crown_rise    crown height at the west face      20.3
+  tower_w       glass-line width  (X)              28.96
+  tower_d       glass-line depth  (Y)              33.30
+  mull_module   mullion module                     1.5
+  mull_w        mullion face width                 0.12
+  mull_d        mullion depth                      0.30
+  transoms      horizontal divisions per floor     0 (= none)
+  twin_gap      W2 offset from W1 along +Y         78.761
+  terraces      cut the sky-terrace notches        True
+  base_plates   floor plates inside the base       2
+
+Outputs: glass, mullions, spandrels, slabs, core, info
+"""
+
+# [shared helpers from common.py inserted here]
+
+# ---------------------------------------------------------------- component
+
+# ------------------------------------------------------------ measured data (W1)
+GX0 = 32.85          # glass line, west face, first leaning slab
+GY0 = 148.13         # glass line, south face
+L0 = 43.43           # first leaning slab level
+TRANSFER_DROP = 0.49 # the shaft's first slab sits 0.49 lower than the grid
+BAND = 0.30          # spandrel band projection beyond the glass line
+ROOF_T = 0.46        # roof band depth
+# base glass in two tiers (x0, x1, y0, y1, z0, z1); z1 None = first leaning slab
+BASE_TIERS = [(32.74, 61.70, 150.22, 181.43, 0.0, 30.02), (32.74, 61.70, 149.56, 178.74, 30.02, None)]
+BASE_PLATE = (34.90, 61.70, 150.20, 178.80)    # floor plates inside the base
+BASE_PLATE_T = 1.20
+CORE = (48.00, 57.10, 151.40, 163.10, 0.10)    # x0, x1, y0, y1, z0
+CORE_ABOVE_ROOF = 7.17
+# sky-terrace notches per floor index k, rectangles relative to the floor's
+# glass-line SW corner: (u0, u1, v0, v1); -1 = beyond the start, 99 = to the far edge
+VOIDS = {
+    0: [(-1, 13.40, -1, 2.99)],
+    1: [(-1, 99, -1, 2.99)],
+    2: [(7.34, 99, -1, 2.99)],
+    3: [(-1, 15.90, 31.21, 99)],
+    4: [(-1, 18.60, 31.21, 99)],
+    5: [(-1, 26.52, 31.16, 99), (26.52, 99, 21.72, 99)],
+    6: [(19.79, 99, 31.16, 99)],
+    7: [(-1, 3.05, -1, 14.75), (3.05, 99, -1, 2.94)],
+    8: [(9.51, 99, -1, 2.99), (25.91, 99, -1, 13.85)],
+}
+
+
+def build_towers():
+    floor_h = dv('floor_h', 6.858)
+    slab_t = dv('slab_t', 1.22)
+    lean_floors = max(0, dv('lean_floors', 4))
+    lean_shift = dv('lean_shift', 3.02)
+    shaft_floors = max(1, dv('shaft_floors', 8))
+    crown_rise = max(0.0, dv('crown_rise', 20.3))
+    W = dv('tower_w', 28.96)
+    D = dv('tower_d', 33.30)
+    module = max(0.3, dv('mull_module', 1.5))
+    mw = dv('mull_w', 0.12)
+    md = dv('mull_d', 0.30)
+    transoms = max(0, dv('transoms', 0))
+    twin_gap = dv('twin_gap', 78.761)
+    terraces = dv('terraces', True)
+    base_plates = max(0, dv('base_plates', 2))
+
+    glass, mullions, spandrels, slabs, core = [], [], [], [], []
+    N = lean_floors + shaft_floors                       # roof index
+
+    def level(k):
+        return L0 + k * floor_h - (TRANSFER_DROP if (k >= lean_floors and lean_floors > 0) else 0.0)
+
+    def x0(k):
+        return GX0 + lean_shift * min(k, lean_floors)
+
+    def add(lst, g):
+        if g is not None:
+            lst.append(g)
+
+    def outline(k, xo, yo):
+        full = rect(xo, xo + W, yo, yo + D)
+        if not terraces or k not in VOIDS:
+            return ccw(full)
+        holes = []
+        for (u0, u1, v0, v1) in VOIDS[k]:
+            hx0 = xo - 1 if u0 < 0 else xo + u0
+            hx1 = xo + W + 1 if u1 >= 99 else xo + min(u1, W + 1)
+            hy0 = yo - 1 if v0 < 0 else yo + v0
+            hy1 = yo + D + 1 if v1 >= 99 else yo + min(v1, D + 1)
+            if hx1 - hx0 > 0.05 and hy1 - hy0 > 0.05:
+                holes.append(rect(hx0, hx1, hy0, hy1))
+        return poly_minus(full, holes)
+
+    def stations(L):
+        n = int(math.floor((L - 2 * module) / module + 1e-6)) + 1
+        if L < 2 * module or n < 1:
+            return []
+        first = (L - (n - 1) * module) / 2.0
+        return [first + i * module for i in range(n)]
+
+    def facade(pts, zb, zt, dx_top):
+        """glass + mullions + transoms for one floor; pts = CCW glass line at zb,
+        the top edge is the same polygon moved by dx_top in X at zt"""
+        n = len(pts)
+        for i in range(n):
+            ax, ay = pts[i]
+            bx, by = pts[(i + 1) % n]
+            L = math.hypot(bx - ax, by - ay)
+            if L < 0.05:
+                continue
+            ux, uy = (bx - ax) / L, (by - ay) / L
+            out = rg.Vector3d(uy, -ux, 0)                   # outward (CCW)
+            b0, b1 = P(ax, ay, zb), P(bx, by, zb)
+            t0, t1 = P(ax + dx_top, ay, zt), P(bx + dx_top, by, zt)
+            add(glass, quad(b0, b1, t1, t0))
+            U = rg.Vector3d(ux, uy, 0)
+            for s in stations(L):
+                pb = P(ax + ux * s, ay + uy * s, zb)
+                pt = P(ax + ux * s + dx_top, ay + uy * s, zt)
+                add(mullions, bar(pb, pt, U, out, mw, md))
+            for j in range(1, transoms + 1 if transoms > 0 else 0):
+                f = j / float(transoms + 1)
+                z = zb + (zt - zb) * f
+                dx = dx_top * f
+                p0, p1 = P(ax + dx, ay, z), P(bx + dx, by, z)
+                up = rg.Vector3d.CrossProduct(out, U)
+                add(mullions, bar(p0, p1, up, out, mw, md * 0.6))
+
+    def band_and_plate(pts, z0, z1):
+        add(spandrels, extrude_region(offset_poly(pts, BAND), [pts], z0, z1))
+        add(slabs, extrude_poly(pts, z0, z1))
+
+    info = []
+    gfa_total = 0.0
+    for name, dy in (('W1', 0.0), ('W2', twin_gap)):
+        yo = GY0 + dy
+        gfa = 0.0
+        # ---- base (inside the podium)
+        for (bx0, bx1, by0, by1, bz0, bz1) in BASE_TIERS:
+            bz1 = L0 if bz1 is None else min(bz1, L0)
+            bp = ccw(rect(bx0, bx1, by0 + dy, by1 + dy))
+            for i in range(len(bp)):
+                a, b = bp[i], bp[(i + 1) % len(bp)]
+                add(glass, quad(P(a[0], a[1], bz0), P(b[0], b[1], bz0), P(b[0], b[1], bz1), P(a[0], a[1], bz1)))
+        px0, px1, py0, py1 = BASE_PLATE
+        for i in range(1, base_plates + 1):
+            zp = L0 - i * floor_h
+            if zp > 0.5:
+                add(slabs, box(px0, px1, py0 + dy, py1 + dy, zp, zp + BASE_PLATE_T))
+                gfa += (px1 - px0) * (py1 - py0)
+        # ---- leaning floors + shaft floors
+        for k in range(N):
+            zk, zn = level(k), level(k + 1)
+            xo, xn = x0(k), x0(k + 1)
+            pts = outline(k, xo, yo)
+            band_and_plate(pts, zk, zk + slab_t)
+            gfa += area2d(pts)
+            facade(pts, zk + slab_t, zn, xn - xo)
+        # ---- roof + crown
+        zr = level(N)
+        xr = x0(N)
+        full = ccw(rect(xr, xr + W, yo, yo + D))
+        band_and_plate(full, zr, zr + ROOF_T)
+        zc = zr + ROOF_T
+        if crown_rise > 0.2:
+            y0c, y1c = yo, yo + D
+            xa, xb = xr, xr + W
+            top = zc + crown_rise
+            # west face (full height), south and north triangles, sloped roof plate
+            add(glass, quad(P(xa, y0c, zc), P(xa, y1c, zc), P(xa, y1c, top), P(xa, y0c, top)))
+            add(glass, tri(P(xa, y0c, zc), P(xb, y0c, zc), P(xa, y0c, top)))
+            add(glass, tri(P(xa, y1c, zc), P(xb, y1c, zc), P(xa, y1c, top)))
+            rn = rg.Vector3d(crown_rise, 0, W)
+            rn.Unitize()
+            th = rn * 0.30
+            r0, r1, r2, r3 = P(xa, y0c, top), P(xa, y1c, top), P(xb, y1c, zc), P(xb, y0c, zc)
+            add(slabs, box8([r0, r1, r2, r3, r0 + th, r1 + th, r2 + th, r3 + th]))
+            # crown mullions
+            for s in stations(D):
+                add(mullions, bar(P(xa, y0c + s, zc), P(xa, y0c + s, top), rg.Vector3d(0, 1, 0), rg.Vector3d(-1, 0, 0), mw, md))
+            for s in stations(W):
+                zt = top - crown_rise * s / W
+                if zt - zc > 0.3:
+                    add(mullions, bar(P(xa + s, y0c, zc), P(xa + s, y0c, zt), rg.Vector3d(1, 0, 0), rg.Vector3d(0, -1, 0), mw, md))
+                    add(mullions, bar(P(xa + s, y1c, zc), P(xa + s, y1c, zt), rg.Vector3d(1, 0, 0), rg.Vector3d(0, 1, 0), mw, md))
+        # ---- core
+        cx0, cx1, cy0, cy1, cz0 = CORE
+        add(core, box(cx0, cx1, cy0 + dy, cy1 + dy, cz0, zr + CORE_ABOVE_ROOF))
+        gfa_total += gfa
+        info.append('%s: %d floors (lean %d + shaft %d), roof +%.2f, crown top +%.2f, GFA ~%.0f m2'
+                    % (name, N, lean_floors, shaft_floors, zr, zc + crown_rise, gfa))
+    info.insert(0, 'TOWERS W1 + W2 | floor %.3f m, lean %.2f m/floor east (%.2f m total), twin gap %.3f m'
+                % (floor_h, lean_shift, lean_shift * lean_floors, twin_gap))
+    info.append('objects: glass %d, mullions %d, spandrels %d, slabs %d | total tower GFA ~%.0f m2'
+                % (len(glass), len(mullions), len(spandrels), len(slabs), gfa_total))
+    return glass, mullions, spandrels, slabs, core, '\n'.join(info)
+
+
+glass, mullions, spandrels, slabs, core, info = build_towers()
+
+
+===== FILE: HTP_GH_watchtower.py (Python 3 Script component, script mode) =====
+"""
+HTP THESIS 20  |  WATCHTOWER  (parametric)
+Plinth, black-glass shaft with light east/west boards, two white discs, narrow
+blade with light boards, cap. Centre and plan sizes measured from the .3dm.
+
+Inputs: plinth_h 8.0, shaft_top 123.6, blade_top 150.0, cap_h 2.0,
+        disc_low_z 115.5, disc_low_d 16.0, disc_high_d 14.0
+Outputs: mast_dark, mast_light, mast_white, mast_solid, info
+"""
+
+# [shared helpers from common.py inserted here]
+
+# ---------------------------------------------------------------- component
+CX, CY = 215.455, 575.680
+PLINTH = (13.45, 18.82)
+SHAFT = (7.70, 10.00)
+SHAFT_BOARD = (0.15, 9.70)
+BLADE = (2.70, 9.00)
+BLADE_BOARD = (0.15, 8.70)
+CAP = (3.40, 9.40)
+DISC_LOW_T, DISC_HIGH_T = 0.80, 0.60
+
+
+def build_watchtower():
+    plinth_h = dv('plinth_h', 8.0)
+    shaft_top = dv('shaft_top', 123.6)
+    blade_top = max(shaft_top + 0.5, dv('blade_top', 150.0))
+    cap_h = dv('cap_h', 2.0)
+    dlz = dv('disc_low_z', 115.5)
+    dld = dv('disc_low_d', 16.0)
+    dhd = dv('disc_high_d', 14.0)
+
+    dark, light, white, solid = [], [], [], []
+
+    def add(lst, g):
+        if g is not None:
+            lst.append(g)
+
+    add(solid, box_c(CX, CY, PLINTH[0], PLINTH[1], 0.0, plinth_h))
+    add(dark, box_c(CX, CY, SHAFT[0], SHAFT[1], plinth_h, shaft_top))
+    for sgn in (-1, 1):
+        bx = CX + sgn * (SHAFT[0] / 2.0 + SHAFT_BOARD[0] / 2.0)
+        add(light, box_c(bx, CY, SHAFT_BOARD[0], SHAFT_BOARD[1], plinth_h, shaft_top))
+        bx = CX + sgn * (BLADE[0] / 2.0 + BLADE_BOARD[0] / 2.0)
+        add(light, box_c(bx, CY, BLADE_BOARD[0], BLADE_BOARD[1], shaft_top, blade_top))
+    add(white, cylinder(CX, CY, dld / 2.0, dlz, dlz + DISC_LOW_T))
+    add(white, cylinder(CX, CY, dhd / 2.0, shaft_top - DISC_HIGH_T, shaft_top))
+    add(dark, box_c(CX, CY, BLADE[0], BLADE[1], shaft_top, blade_top))
+    add(solid, box_c(CX, CY, CAP[0], CAP[1], blade_top, blade_top + cap_h))
+    info = 'WATCHTOWER | plinth %.1f m, shaft to +%.1f, discs %.0f m @ +%.1f and %.0f m @ +%.1f, top +%.1f' % (
+        plinth_h, shaft_top, dld, dlz, dhd, shaft_top - DISC_HIGH_T, blade_top + cap_h)
+    return dark, light, white, solid, info
+
+
+mast_dark, mast_light, mast_white, mast_solid, info = build_watchtower()
+
+
+===== FILE: HTP_GH_footbridges.py (Python 3 Script component, script mode) =====
+"""
+HTP THESIS 20  |  FOOTBRIDGES FB1 + FB2  (parametric trusses)
+FB1: skewed truss over the south-west court, single-diagonal webs.
+FB2: straight 58 m Warren truss, 5 m wide.
+End points, chord levels and member sizes measured from the .3dm.
+
+Inputs: fb_bays 10, fb_tie_every 2, fb_member 1.0 (member size factor),
+        fb_depth 1.0 (truss depth factor, upper chord moves)
+Outputs: trusses, info
+"""
+
+# [shared helpers from common.py inserted here]
+
+# ---------------------------------------------------------------- component
+BRIDGES = [
+    # name, side A start, side A end, side B start, side B end, z lower chord, z upper chord, member, web type, A bays offset
+    ('FB1', (88.42, 122.94), (122.17, 90.96), (102.26, 122.63), (127.67, 96.76), 6.30, 9.40, 0.28, 'N', -1),
+    ('FB2', (101.00, 238.00), (101.00, 296.00), (106.00, 238.00), (106.00, 296.00), 5.495, 9.185, 0.24, 'W', 0),
+]
+
+
+def build_footbridges():
+    bays = max(2, dv('fb_bays', 10))
+    tie_every = max(1, dv('fb_tie_every', 2))
+    msf = max(0.2, dv('fb_member', 1.0))
+    dsf = max(0.2, dv('fb_depth', 1.0))
+    out = []
+    info = []
+
+    def add(g):
+        if g is not None:
+            out.append(g)
+
+    for name, a0, a1, b0, b1, zl, zu, size, web, a_off in BRIDGES:
+        s = size * msf
+        zu = zl + (zu - zl) * dsf
+        sides = [(a0, a1, max(2, bays + a_off)), (b0, b1, bays)]
+
+        def at(side, t, z):
+            (x0, y0), (x1, y1), _ = side
+            return P(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z)
+
+        for side in sides:
+            n = side[2]
+            add(strut(at(side, 0, zl), at(side, 1, zl), s))           # lower chord
+            add(strut(at(side, 0, zu), at(side, 1, zu), s))           # upper chord
+            add(strut(at(side, 0, zl), at(side, 0, zu), s))           # end posts
+            add(strut(at(side, 1, zl), at(side, 1, zu), s))
+            for i in range(n):
+                t0, t1 = i / float(n), (i + 1) / float(n)
+                if web == 'W' and i % 2 == 1:
+                    add(strut(at(side, t0, zu), at(side, t1, zl), s))
+                else:
+                    add(strut(at(side, t0, zl), at(side, t1, zu), s))
+        # top ties + plan bracing between the two sides
+        nt = max(1, int(round(bays / float(tie_every))))
+        ties = [j / float(nt) for j in range(nt + 1)]
+        for j, t in enumerate(ties):
+            add(strut(at(sides[0], t, zu), at(sides[1], t, zu), s))
+            if j > 0:
+                tp = ties[j - 1]
+                if j % 2:
+                    add(strut(at(sides[0], tp, zu), at(sides[1], t, zu), s))
+                else:
+                    add(strut(at(sides[1], tp, zu), at(sides[0], t, zu), s))
+        span = max(at(sides[0], 0, 0).DistanceTo(at(sides[0], 1, 0)), at(sides[1], 0, 0).DistanceTo(at(sides[1], 1, 0)))
+        info.append('%s: span %.1f m, depth %.2f m, %d bays, %s webs, member %.2f m' % (
+            name, span, zu - zl, bays, 'Warren' if web == 'W' else 'single-diagonal', s))
+    info.append('members: %d' % len(out))
+    return out, 'FOOTBRIDGES | ' + ' | '.join(info)
+
+
+trusses, info = build_footbridges()
+
+
+===== FILE: HTP_GH_landscape.py (Python 3 Script component, script mode) =====
+"""
+HTP THESIS 20  |  LANDSCAPE: paper-plate trees + boundary posts  (parametric)
+Each tree = light timber stick + stacked triangular silver paper plates.
+Rule measured on all 43 trees: plates from 23 % to 87 % of the stick height,
+plate size tapers 100 % -> 30 %, each plate turns 60 deg (alternating triangle).
+Boundary posts: 0.35 m square white posts along the east boundary.
+
+Inputs: tree_plates 0 (0 = as modelled, else force a count), tree_scale 1.0 (plate size),
+        tree_height 1.0 (stick height factor), tree_twist 60.0 (deg per plate),
+        plate_t 0.12, post_spacing 0.0 (0 = as modelled, else even spacing in m), post_h 0.90
+Outputs: sticks, plates, posts, info
+"""
+
+# [shared helpers from common.py inserted here]
+
+# ---------------------------------------------------------------- component
+# name, x, y, base z, stick height, first plate side, plates, first plate angle (deg)
+TREES = [
+    ('PT01', 110.30, 74.60, 0.00, 14.0, 10.0, 5, 0),
+    ('PT02', 100.30, 98.20, 0.00, 17.0, 10.0, 5, 0),
+    ('PT03', 98.20, 145.40, 0.00, 14.0, 9.0, 5, 120),
+    ('PT04', 184.30, 97.00, 0.00, 14.0, 10.0, 5, 0),
+    ('PT05', 179.10, 138.60, 0.00, 15.0, 11.0, 5, 0),
+    ('PT06', 209.80, 119.10, 0.00, 19.0, 11.0, 5, 0),
+    ('PT07', 231.70, 132.70, 0.00, 19.0, 11.0, 5, 0),
+    ('PT08', 230.80, 177.40, 0.00, 19.0, 10.0, 5, 0),
+    ('PT09', 314.30, 91.40, 0.00, 9.0, 18.0, 4, 120),
+    ('PT10', 323.00, 215.90, 0.00, 10.0, 17.0, 4, 0),
+    ('PT11', 351.60, 214.30, 0.00, 9.0, 15.0, 4, 120),
+    ('PT12', 362.90, 223.10, 0.00, 11.0, 12.0, 5, 120),
+    ('PT13', 366.00, 229.60, 0.00, 10.0, 12.0, 5, 120),
+    ('PT14', 91.80, 290.30, 0.00, 12.0, 10.0, 5, 0),
+    ('PT15', 122.10, 274.90, 3.05, 14.0, 10.0, 5, 0),
+    ('PT16', 119.80, 319.00, 0.00, 17.0, 11.0, 5, 0),
+    ('PT17', 141.90, 274.00, 3.05, 12.0, 12.0, 5, 120),
+    ('PT18', 149.90, 293.20, 0.00, 17.0, 10.0, 5, -0),
+    ('PT19', 172.70, 238.60, 0.00, 10.0, 10.0, 5, 0),
+    ('PT20', 195.80, 245.50, 0.00, 13.0, 12.0, 5, 120),
+    ('PT21', 169.50, 346.10, 0.00, 19.0, 13.0, 5, 0),
+    ('PT22', 219.30, 345.00, 0.00, 17.0, 11.0, 5, 0),
+    ('PT23', 228.70, 274.10, 0.00, 17.0, 12.0, 5, 120),
+    ('PT24', 245.70, 290.70, 0.00, 20.0, 12.0, 5, -120),
+    ('PT25', 248.70, 364.00, 0.00, 18.0, 12.0, 5, 120),
+    ('PT26', 317.00, 341.40, 0.00, 18.0, 12.0, 5, 120),
+    ('PT27', 376.57, 305.17, 0.00, 10.0, 15.0, 4, 86),
+    ('PT28', 378.48, 314.17, 0.00, 9.0, 14.0, 4, -34),
+    ('PT29', 391.70, 391.80, 0.00, 15.0, 8.0, 5, 0),
+    ('PT30', 75.80, 494.80, 0.00, 13.0, 10.0, 5, 0),
+    ('PT31', 157.60, 430.60, 0.00, 11.0, 14.0, 4, 0),
+    ('PT32', 160.80, 438.20, 0.00, 10.0, 12.0, 5, -120),
+    ('PT33', 186.70, 460.30, 0.00, 13.0, 11.0, 5, 0),
+    ('PT34', 181.20, 500.30, 0.00, 10.0, 11.0, 5, 0),
+    ('PT35', 181.30, 532.80, 0.00, 11.0, 10.0, 5, 0),
+    ('PT36', 242.50, 545.50, 0.00, 12.0, 13.0, 5, 0),
+    ('PT37', 269.40, 503.50, 0.00, 12.0, 11.0, 5, 0),
+    ('PT38', 392.00, 488.00, 0.00, 10.0, 15.0, 4, 120),
+    ('PT39', 54.30, 687.30, 0.00, 10.0, 10.0, 5, 0),
+    ('PT40', 54.50, 702.10, 0.00, 10.0, 10.0, 5, 0),
+    ('PT41', 151.00, 665.60, 0.00, 16.0, 12.0, 5, 120),
+    ('PT42', 177.20, 633.90, 0.00, 17.0, 11.0, 5, -0),
+    ('PT43', 176.30, 612.70, 0.00, 13.0, 12.0, 5, 120),
+]
+STICK = 0.42
+PLATE_Z0, PLATE_Z1 = 0.23, 0.87
+PLATE_TOP = 0.30
+POST = 0.35
+POST_Z0 = 0.04
+POSTS = [(324.00, 117.49), (324.64, 140.98), (326.59, 156.51), (338.61, 175.53), (350.11, 193.70), (361.33, 211.45),
+         (366.94, 220.32), (370.30, 233.80), (372.69, 246.06), (376.80, 267.17), (378.71, 276.98), (380.62, 286.80),
+         (376.84, 308.01), (386.74, 318.21), (389.80, 333.91), (392.86, 349.62), (397.83, 375.14), (396.63, 393.57),
+         (395.34, 410.02), (394.13, 425.47), (393.36, 435.44), (393.84, 446.37), (395.42, 458.27), (397.58, 474.63),
+         (406.22, 548.11), (407.43, 559.55), (411.67, 599.83)]
+# centre line of the 0.6 m east boundary strip (HTP::SITE::BOUNDARY15), south -> north
+BOUNDARY = [(323.0, 81.0), (325.0, 154.0), (368.0, 222.0), (398.0, 376.0), (393.0, 440.0), (402.0, 508.0), (414.0, 622.0)]
+
+
+def triangle_plate(cx, cy, z, side, ang_deg, t):
+    r = side / math.sqrt(3.0)
+    pts = []
+    for j in range(3):
+        a = math.radians(ang_deg + 120.0 * j)
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return extrude_poly(ccw(pts), z, z + t)
+
+
+def build_landscape():
+    force_n = max(0, dv('tree_plates', 0))
+    s_scale = max(0.05, dv('tree_scale', 1.0))
+    h_scale = max(0.05, dv('tree_height', 1.0))
+    twist = dv('tree_twist', 60.0)
+    plate_t = max(0.01, dv('plate_t', 0.12))
+    spacing = max(0.0, dv('post_spacing', 0.0))
+    post_h = max(0.05, dv('post_h', 0.90))
+
+    sticks, plates, posts = [], [], []
+    for (nm, x, y, z0, H, side, n, a0) in TREES:
+        H = H * h_scale
+        n = force_n if force_n > 0 else n
+        st = box_c(x, y, STICK, STICK, z0, z0 + H)
+        if st:
+            sticks.append(st)
+        for i in range(n):
+            f = i / float(n - 1) if n > 1 else 0.0
+            z = z0 + H * (PLATE_Z0 + (PLATE_Z1 - PLATE_Z0) * f)
+            s = side * s_scale * (1.0 - (1.0 - PLATE_TOP) * f)
+            g = triangle_plate(x, y, z, s, a0 + twist * i, plate_t)
+            if g:
+                plates.append(g)
+    if spacing > 0.5:
+        crv = rg.Polyline([P(x, y, 0) for x, y in BOUNDARY]).ToNurbsCurve()
+        ts = crv.DivideByLength(spacing, True)
+        pts = [crv.PointAt(t) for t in ts] if ts else []
+        pts = [(p.X, p.Y) for p in pts]
+    else:
+        pts = POSTS
+    for (x, y) in pts:
+        g = box_c(x, y, POST, POST, POST_Z0, POST_Z0 + post_h)
+        if g:
+            posts.append(g)
+    info = 'LANDSCAPE | %d trees, %d plates, %d boundary posts (%s)' % (
+        len(sticks), len(plates), len(posts), 'as modelled' if spacing <= 0.5 else 'every %.1f m' % spacing)
+    return sticks, plates, posts, info
+
+
+sticks, plates, posts, info = build_landscape()
+
+
+===== FILE: HTP_GH_context.py (Python 3 Script component, script mode) =====
+"""
+HTP THESIS 20  |  LIVE MODEL REFERENCE  (the hand-modelled parts, read from Rhino)
+Reads the bespoke geometry straight from the layers of the open .3dm, so edits
+made in Rhino flow into Grasshopper without being rebuilt.
+  podium       HTP::PODIUM and all sublayers
+  site         HTP::SITE (paving, parking, markings, decks, boundary strip)
+  bridge_mass  HTP::BRIDGE (SketchUp mass; the trusses come from FOOTBRIDGES)
+  block        the imported 13-storey block (Slabs, Exterior walls, Glazing ...)
+The parts rebuilt by the other components (towers, watchtower, trusses, trees,
+posts) are excluded. Results are cached until the layer's object count changes.
+
+Inputs: read_podium_site True, read_block False
+Outputs: podium, site, bridge_mass, block, info
+"""
+
+# [shared helpers from common.py inserted here]
+
+# ---------------------------------------------------------------- component
+import scriptcontext as sc
+
+GROUPS = [
+    ('podium', ['HTP::PODIUM']),
+    ('site', ['HTP::SITE']),
+    ('bridge_mass', ['HTP::BRIDGE']),
+    ('block', ['Slabs', 'Exterior walls', 'Interior partitions', 'Columns', 'Glazing', 'Railings', 'Roof',
+               'Ground plinth', 'Ground columns', 'Roof parapet', 'Lift and stair roof enclosure']),
+]
+EXCLUDE = ['HTP::SITE::TREES', 'HTP::SITE::BOUNDARY15::POSTS', 'HTP::BRIDGE::FOOTBRIDGES']
+
+
+def _under(path, roots):
+    for r in roots:
+        if path == r or path.startswith(r + '::'):
+            return True
+    return False
+
+
+def read_group(doc, roots):
+    paths = {}
+    for lay in doc.Layers:
+        if lay.IsDeleted:
+            continue
+        fp = lay.FullPath
+        if _under(fp, roots) and not _under(fp, EXCLUDE):
+            paths[lay.Index] = fp
+    key = ('HTP_GH_ref', doc.RuntimeSerialNumber, tuple(sorted(paths.values())))
+    count = 0
+    objs = []
+    for idx in paths:
+        found = doc.Objects.FindByLayer(doc.Layers[idx])
+        if found:
+            objs.extend(found)
+    count = len(objs)
+    cached = sc.sticky.get(key)
+    if cached and cached[0] == count:
+        return cached[1], cached[2]
+    geos = []
+    bb = rg.BoundingBox.Empty
+    for o in objs:
+        g = o.Geometry
+        if g is None:
+            continue
+        if isinstance(g, (rg.Brep, rg.Extrusion, rg.Mesh, rg.SubD, rg.Surface)):
+            g2 = g.Duplicate()
+            geos.append(g2)
+            bb.Union(g2.GetBoundingBox(False))
+    sc.sticky[key] = (count, geos, bb)
+    return geos, bb
+
+
+def build_context():
+    want_ps = dv('read_podium_site', True)
+    want_block = dv('read_block', False)
+    doc = Rhino.RhinoDoc.ActiveDoc
+    out = {'podium': [], 'site': [], 'bridge_mass': [], 'block': []}
+    info = ['LIVE REFERENCE | %s' % (doc.Name if doc else 'no document')]
+    if doc is None:
+        return [], [], [], [], '\n'.join(info)
+    for name, roots in GROUPS:
+        on = want_block if name == 'block' else want_ps
+        if not on:
+            info.append('%s: off' % name)
+            continue
+        geos, bb = read_group(doc, roots)
+        out[name] = geos
+        if geos and bb.IsValid:
+            info.append('%s: %d objects, x %.0f..%.0f, y %.0f..%.0f, top +%.1f' % (
+                name, len(geos), bb.Min.X, bb.Max.X, bb.Min.Y, bb.Max.Y, bb.Max.Z))
+        else:
+            info.append('%s: 0 objects' % name)
+    return out['podium'], out['site'], out['bridge_mass'], out['block'], '\n'.join(info)
+
+
+podium, site, bridge_mass, block, info = build_context()
+
+
+===== FILE: HTP_GH_bake.py (Python 3 Script component, script mode) =====
+"""
+HTP THESIS 20  |  LAYERS + BAKE
+hide_originals  True  -> turns off the model layers that this definition rebuilds
+                         (layer visibility only; nothing is deleted). False turns them back on.
+bake            button -> writes the generated geometry to  HTP_GH::<PART>::<LAYER>,
+                         using the same render materials as the original layers.
+                         Re-baking replaces what is on the HTP_GH layers (one undo step).
+Inputs (list): glass, mullions, spandrels, slabs, core, mast_dark, mast_light, mast_white,
+               mast_solid, trusses, sticks, plates, posts
+Inputs (item): hide_originals, bake
+Output: info
+"""
+
+# [shared helpers from common.py inserted here]
+
+# ---------------------------------------------------------------- component
+ORIGINALS = ['HTP::TOWER_W1', 'HTP::TOWER_W2', 'HTP::WATCHTOWER', 'HTP::BRIDGE::FOOTBRIDGES',
+             'HTP::SITE::TREES', 'HTP::SITE::BOUNDARY15::POSTS']
+ROOT = 'HTP_GH'
+# input name, target layer under ROOT, layer whose colour + material it copies
+TARGETS = [
+    ('glass', 'TOWERS::GLASS', 'HTP::TOWER_W1'),
+    ('mullions', 'TOWERS::MULLIONS', 'HTP::TOWER_W1::MULLIONS'),
+    ('spandrels', 'TOWERS::SPANDRELS', 'HTP::TOWER_W1::SPANDRELS'),
+    ('slabs', 'TOWERS::SLABS', 'HTP::TOWER_W1'),
+    ('core', 'TOWERS::CORE', 'HTP::TOWER_W1'),
+    ('mast_dark', 'WATCHTOWER::SHAFT', 'HTP::WATCHTOWER::SHAFT15'),
+    ('mast_light', 'WATCHTOWER::LIGHT_SIDES', 'HTP::WATCHTOWER::SHAFT15::LIGHT_SIDES'),
+    ('mast_white', 'WATCHTOWER::DISCS', 'HTP::WATCHTOWER::RING'),
+    ('mast_solid', 'WATCHTOWER::PLINTH_CAP', 'HTP::WATCHTOWER::SOLID'),
+    ('trusses', 'FOOTBRIDGES', 'HTP::BRIDGE::FOOTBRIDGES'),
+    ('sticks', 'LANDSCAPE::TIMBER_STICKS', 'HTP::SITE::TREES::TIMBER_STICKS'),
+    ('plates', 'LANDSCAPE::PAPER_PLATES', 'HTP::SITE::TREES::PAPER_PLATES'),
+    ('posts', 'LANDSCAPE::BOUNDARY_POSTS', 'HTP::SITE::BOUNDARY15::POSTS'),
+]
+
+
+def ensure_layer(doc, path, src_path):
+    idx = doc.Layers.FindByFullPath(path, -1)
+    if idx >= 0:
+        return idx
+    parts = path.split('::')
+    parent_id = System.Guid.Empty
+    cur = ''
+    for i, nm in enumerate(parts):
+        cur = nm if i == 0 else cur + '::' + nm
+        j = doc.Layers.FindByFullPath(cur, -1)
+        if j < 0:
+            lay = Rhino.DocObjects.Layer()
+            lay.Name = nm
+            if parent_id != System.Guid.Empty:
+                lay.ParentLayerId = parent_id
+            if i == len(parts) - 1:
+                s = doc.Layers.FindByFullPath(src_path, -1)
+                if s >= 0:
+                    src = doc.Layers[s]
+                    lay.Color = src.Color
+                    lay.RenderMaterialIndex = src.RenderMaterialIndex
+            j = doc.Layers.Add(lay)
+        parent_id = doc.Layers[j].Id
+    return doc.Layers.FindByFullPath(path, -1)
+
+
+def set_originals_visible(doc, visible):
+    changed = 0
+    for p in ORIGINALS:
+        idx = doc.Layers.FindByFullPath(p, -1)
+        if idx < 0:
+            continue
+        lay = doc.Layers[idx]
+        if lay.IsVisible != visible:
+            lay.IsVisible = visible
+            lay.SetPersistentVisibility(visible)
+            doc.Layers.Modify(lay, idx, True)
+            changed += 1
+    return changed
+
+
+def run():
+    doc = Rhino.RhinoDoc.ActiveDoc
+    if doc is None:
+        return 'no active Rhino document'
+    hide = dv('hide_originals', True)
+    info = []
+    ch = set_originals_visible(doc, not hide)
+    info.append('original layers %s%s' % ('hidden' if hide else 'shown', ' (changed %d)' % ch if ch else ''))
+    counts = []
+    for name, _, _ in TARGETS:
+        v = globals().get(name)
+        counts.append('%s %d' % (name, len(v) if v else 0))
+    info.append('incoming: ' + ', '.join(counts))
+    if dv('bake', False):
+        rec = doc.BeginUndoRecord('HTP_GH bake')
+        n = 0
+        try:
+            for name, sub, src in TARGETS:
+                geos = globals().get(name) or []
+                li = ensure_layer(doc, ROOT + '::' + sub, src)
+                old = doc.Objects.FindByLayer(doc.Layers[li])
+                for o in old or []:
+                    doc.Objects.Delete(o, True)
+                att = Rhino.DocObjects.ObjectAttributes()
+                att.LayerIndex = li
+                for g in geos:
+                    if g is None:
+                        continue
+                    if hasattr(g, 'Value'):
+                        g = g.Value
+                    if isinstance(g, rg.Brep):
+                        doc.Objects.AddBrep(g, att)
+                    else:
+                        doc.Objects.Add(g, att)
+                    n += 1
+        finally:
+            doc.EndUndoRecord(rec)
+        doc.Views.Redraw()
+        info.append('BAKED %d objects to %s::...' % (n, ROOT))
+    return '\n'.join(info)
+
+
+info = run()
