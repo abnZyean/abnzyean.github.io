@@ -13,9 +13,13 @@ const T = (en, de) => (lang === 'de' && de) ? de : en;
 const nf = (n, d = 1) => Number(n).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: d });
 const renders = [];
 
+/* ---------- attributes: [data-de-alt], [data-de-aria-label], [data-de-title] ---------- */
+function swapAttrs(l){['alt','aria-label','title'].forEach(a=>document.querySelectorAll('[data-de-'+a+']').forEach(el=>{if(!el.hasAttribute('data-en-'+a))el.setAttribute('data-en-'+a,el.getAttribute(a)||'');el.setAttribute(a,el.getAttribute((l==='de'?'data-de-':'data-en-')+a))}))}
+
 /* ---------- language: every [data-de] element swaps its HTML ---------- */
 function setLang(l) {
   lang = l; document.documentElement.lang = l;
+  swapAttrs(l);
   $$('[data-de]').forEach(el => { if (el.dataset.en == null) el.dataset.en = el.innerHTML; el.innerHTML = l === 'de' ? el.dataset.de : el.dataset.en; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   try { localStorage.setItem('lang', l); } catch (e) { }
@@ -26,7 +30,7 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.data
 /* ---------- lightbox for drawings and sheets ---------- */
 const lb = document.createElement('dialog');
 lb.className = 'lb';
-lb.innerHTML = '<div class="sc"><button type="button" class="btn x">Close</button><img alt=""></div>';
+lb.innerHTML = '<div class="sc"><button type="button" class="btn x" data-de="Schließen">Close</button><img alt=""></div>';
 document.body.append(lb);
 lb.querySelector('.x').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
@@ -77,7 +81,7 @@ if (rd) {
   const show = i => {
     cur = i; const st = steps[i]; if (!st) return;
     steps.forEach((s, j) => s.classList.toggle('on', j === i));
-    if (lab) lab.textContent = st.dataset.label || '';
+    if (lab) lab.textContent = T(st.dataset.label, st.dataset.labelDe) || '';
     if (reduce) return;
     const fw = frame.clientWidth, fh = frame.clientHeight, k = fw / W;
     const y0 = +st.dataset.y0, y1 = +st.dataset.y1, bh = (y1 - y0) * k;
@@ -106,7 +110,7 @@ if (G && $('#gate')) {
       <span class="bar" aria-hidden="true"><span style="width:${(logw(c.m) * 100).toFixed(1)}%"></span></span>
       <span class="d">${esc(T(c.d, c.dd))}</span></button></li>`).join('');
     $('#chkN').innerHTML = G.counts.map((c, i) => `<li><button type="button" aria-pressed="${failed.has('n' + i)}" data-k="n${i}">
-      <i aria-hidden="true"></i><span class="nm">${esc(T(c.en, c.de))}</span><span class="v">${esc(c.f)} = ${nf(c.v)}</span></button></li>`).join('');
+      <i aria-hidden="true"></i><span class="nm">${esc(T(c.en, c.de))}</span><span class="v">${esc(T(c.f, c.fd))} = ${nf(c.v)}</span></button></li>`).join('');
   };
   const svg = () => {
     const A = 'var(--accent)', I = 'var(--ink)', L = 'var(--line)';
@@ -203,7 +207,7 @@ if (LN && $('#leansvg')) {
     for (let i = 0; i < LN.shaft; i++) { o += fl(x, y, x, y - h * k, false); y -= h * k; }
     o += `<path d="M${x} ${y} L${x + w * k} ${y} L${x + w * k} ${y - w * k * Math.tan(LN.crown * Math.PI / 180)} Z" fill="var(--ink)"/>`;
     if (s > 0) { o += `<path d="M${lx0} ${ly0} A 34 34 0 0 0 ${lx0 - 34 * Math.cos(ang * Math.PI / 180)} ${ly0 - 34 * Math.sin(ang * Math.PI / 180)}" fill="none" stroke="var(--accent)" stroke-width="2"/><line x1="${lx0}" y1="${ly0}" x2="${lx0 - 60}" y2="${ly0}" stroke="var(--accent)" stroke-dasharray="3 3"/>`; }
-    o += `<text x="10" y="${H0 - 8}" font-size="10" fill="var(--ink-2)">W</text><text x="${W0 - 18}" y="${H0 - 8}" font-size="10" fill="var(--ink-2)">E</text>`;
+    o += `<text x="10" y="${H0 - 8}" font-size="10" fill="var(--ink-2)">W</text><text x="${W0 - 18}" y="${H0 - 8}" font-size="10" fill="var(--ink-2)">${T('E', 'O')}</text>`;
     const svg = $('#leansvg'); svg.setAttribute('viewBox', `0 0 ${W0.toFixed(0)} ${H0.toFixed(0)}`); svg.innerHTML = o;
     $('#leanOut').textContent = nf(s, 3) + ' m';
     $('#leanAng').textContent = nf(ang, 2) + '°';
@@ -223,7 +227,7 @@ if (F && $('#ftab')) {
     chips($('#ffilter'), [{ id: 'all', label: T('All', 'Alle'), n: F.rows.length }, { id: 'High', label: T('High', 'Hoch'), n: n('High') }, { id: 'Medium', label: T('Medium', 'Mittel'), n: n('Medium') }, { id: 'Low', label: T('Low', 'Niedrig'), n: n('Low') }], cur);
     const H = [T('#', 'Nr.'), T('Rating', 'Stufe'), T('Where', 'Ort'), T('Finding', 'Befund'), T('Verdict', 'Bewertung'), T('Fix in v2', 'Korrektur in v2')];
     $('#ftab').innerHTML = `<thead><tr>${H.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` + F.rows.map(r =>
-      `<tr ${cur !== 'all' && r.s !== cur ? 'hidden' : ''}><td data-l="${esc(H[0])}">${r.n}</td><td data-l="${esc(H[1])}"><span class="sev ${r.s === 'High' ? 'h' : ''}">${esc(T(r.s, { High: 'Hoch', Medium: 'Mittel', Low: 'Niedrig' }[r.s]))}</span></td><td data-l="${esc(H[2])}">${esc(r.w)}</td><td data-l="${esc(H[3])}">${esc(r.f)}</td><td data-l="${esc(H[4])}"><span class="verd ${r.v.startsWith('Confirmed') ? 'c' : ''}">${esc(r.v)}</span></td><td data-l="${esc(H[5])}">${esc(r.x)}</td></tr>`).join('') + '</tbody>';
+      `<tr ${cur !== 'all' && r.s !== cur ? 'hidden' : ''}><td data-l="${esc(H[0])}">${r.n}</td><td data-l="${esc(H[1])}"><span class="sev ${r.s === 'High' ? 'h' : ''}">${esc(T(r.s, { High: 'Hoch', Medium: 'Mittel', Low: 'Niedrig' }[r.s]))}</span></td><td data-l="${esc(H[2])}">${esc(T(r.w, r.wd))}</td><td data-l="${esc(H[3])}">${esc(T(r.f, r.fd))}</td><td data-l="${esc(H[4])}"><span class="verd ${r.v.startsWith('Confirmed') ? 'c' : ''}">${esc(T(r.v, r.vd))}</span></td><td data-l="${esc(H[5])}">${esc(T(r.x, r.xd))}</td></tr>`).join('') + '</tbody>';
     const shown = cur === 'all' ? F.rows.length : n(cur);
     $('#fcount').textContent = T(`Showing ${shown} of ${F.rows.length}. ${F.rows.filter(r => r.v.startsWith('Confirmed')).length} were confirmed by a check in Rhino or in the code; all 21 are fixed, warned or reported in v2.`, `${shown} von ${F.rows.length} angezeigt. ${F.rows.filter(r => r.v.startsWith('Confirmed')).length} wurden durch eine Prüfung in Rhino oder im Code bestätigt; alle 21 sind in v2 korrigiert, gewarnt oder gemeldet.`);
   };

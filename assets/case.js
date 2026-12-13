@@ -119,15 +119,15 @@ function sunDiagram() {
     o += `<line x1="${fx}" y1="${fy}" x2="${x}" y2="${y}" stroke="${acc}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="9" fill="${acc}"/>`;
     o += `<text x="${x + 14}" y="${y + 4}" font-size="12" fill="${ink}">${s.label} · ${s.alt}°</text>`;
   }
-  o += `<text x="${fx + 6}" y="300" font-size="11" fill="${ink2}">${T('west façade', 'Westfassade')} · ${esc(C.date)}</text>`;
+  o += `<text x="${fx + 6}" y="300" font-size="11" fill="${ink2}">${T('west façade', 'Westfassade')} · ${esc(T(C.date, C.dateDe))}</text>`;
   return o;
 }
 function ruleDiagram() {
   const box = (x, y, w, t, s, hot) => `<rect x="${x}" y="${y}" width="${w}" height="44" fill="${hot ? acc : pap}" stroke="${ink}"/><text x="${x + 10}" y="${y + 19}" font-size="12" fill="${hot ? '#fff' : ink}">${t}</text><text x="${x + 10}" y="${y + 35}" font-size="10" fill="${hot ? '#fff' : ink2}">${s}</text>`;
   const wire = (x1, y1, x2, y2) => { const c = (x2 - x1) / 2; return `<path d="M${x1} ${y1} C ${x1 + c} ${y1}, ${x2 - c} ${y2}, ${x2} ${y2}" fill="none" stroke="${ink}"/>`; };
   let o = '';
-  o += box(10, 30, 112, 'd', T('balcony depth', 'Balkontiefe')) + box(10, 110, 112, 'α', T('sun angle', 'Sonnenwinkel')) + box(10, 210, 112, 'gap, h', T('head, glazing', 'Sturz, Glas'));
-  o += box(170, 70, 116, 'd · tan α', T('shadow drop', 'Schattentiefe')) + box(170, 170, 116, '(drop−gap)/h', T('kept 0 to 1', '0 bis 1'));
+  o += box(10, 30, 112, 'd', T('balcony depth', 'Balkontiefe')) + box(10, 110, 112, 'α', T('sun angle', 'Sonnenwinkel')) + box(10, 210, 112, T('gap, h', 'a, h'), T('head, glazing', 'Sturz, Glas'));
+  o += box(170, 70, 116, T('d · tan α', 's = d · tan α'), T('shadow drop', 'Schattentiefe')) + box(170, 170, 116, T('(drop−gap)/h', '(s − a)/h'), T('kept 0 to 1', '0 bis 1'));
   o += box(390, 170, 104, T('shaded', 'Schatten'), T('share of glass', 'Anteil Glas'), true);
   o += wire(122, 52, 170, 86) + wire(122, 132, 170, 98) + wire(122, 232, 170, 198) + wire(286, 192, 390, 192);
   o += `<path d="M286 92 C 336 92, 336 142, 228 142 S 130 186, 170 186" fill="none" stroke="${ink}"/>`; // drop feeds the next step
@@ -149,7 +149,7 @@ const LAYERS = () => [
   { id: 'glass', name: 'Glazing', de: 'Verglasung', note: T(`${m(glaz, 1)} high`, `${m(glaz, 1)} hoch`), boxes: [[0.3, D - 0.12, B.slab + B.sill, W - 0.6, 0.06, glaz]], glass: true },
   { id: 'cols', name: 'Columns', de: 'Stützen', note: '300 × 300 mm', boxes: [[0, D - 0.3, B.slab, 0.3, 0.3, soffit], [W - 0.3, D - 0.3, B.slab, 0.3, 0.3, soffit]] },
   { id: 'upper', name: 'Slab and balcony', de: 'Decke und Balkon', note: `d = ${m(S.d)}`, boxes: [[0, 0, B.slab + soffit, W, D + S.d, B.slab]] },
-  { id: 'rail', name: 'Railing', de: 'Geländer', note: '1.00 m', boxes: [[0, D + S.d - 0.05, 2 * B.slab + soffit, W, 0.05, 1]] }
+  { id: 'rail', name: 'Railing', de: 'Geländer', note: m(1, 2), boxes: [[0, D + S.d - 0.05, 2 * B.slab + soffit, W, 0.05, 1]] }
 ];
 function boxPolys(b, dz) {
   const [x, y, z0, dx, dy, dh] = b, z = z0 + dz, x1 = x + dx, y1 = y + dy, z1 = z + dh;
@@ -349,9 +349,13 @@ on('#cut', 'input', e => $('#wipe').style.setProperty('--cut', e.target.value + 
 on('#chap', 'pointerover', e => { const a = e.target.closest('[data-k]'); if (a) $('#prev').innerHTML = thumb(a.dataset.k, true); });
 on('#chap', 'focusin', e => { const a = e.target.closest('[data-k]'); if (a) $('#prev').innerHTML = thumb(a.dataset.k, true); });
 
+/* ---------- attributes: [data-de-alt], [data-de-aria-label], [data-de-title] ---------- */
+function swapAttrs(l){['alt','aria-label','title'].forEach(a=>document.querySelectorAll('[data-de-'+a+']').forEach(el=>{if(!el.hasAttribute('data-en-'+a))el.setAttribute('data-en-'+a,el.getAttribute(a)||'');el.setAttribute(a,el.getAttribute((l==='de'?'data-de-':'data-en-')+a))}))}
+
 /* ---------- language ---------- */
 function setLang(l) {
   S.lang = l; document.documentElement.lang = l;
+  swapAttrs(l);
   $$('[data-de]').forEach(el => { if (el.dataset.en == null) el.dataset.en = el.innerHTML; el.innerHTML = l === 'de' ? el.dataset.de : el.dataset.en; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   try { localStorage.setItem('lang', l); } catch (e) { }

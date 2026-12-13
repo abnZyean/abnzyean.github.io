@@ -16,6 +16,9 @@ Hosted free on GitHub Pages from the `main` branch root.
   the design and the rules and checked the results. Never write "I scripted". `#computational` on the home page links to them.
 - Every visible string exists in BOTH English and German: `<span lang="en">…</span><span lang="de">…</span>`.
   German must be natural, professional German (Sie-form), not word-for-word translation.
+  The DE view must be German throughout (Xyean, 13 Dec 2026), also alt/aria-label/title (German twin in `data-de-alt`,
+  `data-de-aria-label`, `data-de-title`, switched by `swapAttrs()`), page titles, meta descriptions and German number format.
+  Only proper names (projects, institutions, tools, the thesis title) stay as they are.
 - Practice projects live in `data.js`, synced from the spaceverseltd.com source (`src/constants.ts` + `src/content-de.ts` in repo
   abnZyean/spaceverse-website; all 21 projects, titles/locations/briefs as there; `lead` = its `architectLead`). Re-sync with
   the script pattern in git history (commit "Sync all 21 Spaceverse projects"): EN/DE text and images come from the source,

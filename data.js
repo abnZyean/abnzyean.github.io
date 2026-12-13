@@ -1,7 +1,7 @@
 /* Practice projects originally generated from spaceverseltd.com (src/constants.ts + src/content-de.ts), then edited by hand.
    Academic and competition projects: images cropped from Xyean's A3 portfolio boards.
    Fields per language: t (title), loc, d (short), b (long), client, area (m²), scope, year (period), status, role
-   (what Xyean personally did — shown first in the gallery panel when set). Top-level: id, cat, catDe, by (credit line), imgs. */
+   (what Xyean personally did — shown first in the gallery panel when set). Top-level: id, cat, catDe, by (credit line), byDe (German credit line, if different), imgs. */
 window.PRACTICE_PROJECTS = [
  {
   "id": "silicon-heights",
@@ -461,7 +461,7 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Bosonto Bauri — Principal’s Duplex",
+   "t": "Bosonto Bauri – Duplex-Wohnhaus des Schulleiters",
    "loc": "Rajendrapur, Gazipur",
    "d": "Ein zweigeschossiges Wohnhaus in Rajendrapur, Gazipur, mit Sichtziegeln, begrünten Terrassen und einem zum Garten geöffneten Wohnraum über zwei Geschosse.",
    "b": "Bosonto Bauri ist das zweigeschossige Wohnhaus eines Schulleiters in Rajendrapur, Gazipur. Sichtziegelwände und Betonrahmen verbinden sich mit großen Glasflächen, die aus den Wohnräumen den Blick in den Garten öffnen. Ein zweigeschossiger Wohnraum und eine offene Treppe verbinden die beiden Wohnebenen. Ziegelgitter, bepflanzte Ränder und schattige Terrassen vermitteln zwischen Haus und Umgebung. Die Galerie zeigt Außen- und Innenraumvisualisierungen sowie die Grundrisse von Erdgeschoss, Obergeschoss und Dach.",
@@ -531,7 +531,7 @@ window.PRACTICE_PROJECTS = [
    "loc": "Gazipur",
    "d": "Eine moderne Triplex-Villa – ein dreigeschossiges Einfamilienhaus mit geometrischen Baukörpern und privaten grünen Terrassen.",
    "b": "Eine private Villa mit ca. 604 m² (6.500 sq ft), gegliedert in drei ineinandergreifende Baukörper, die zurückspringen und auf jeder Ebene eine private grüne Terrasse freigeben. Zur Straße wirkt das Haus als geschlossene Geometrie und öffnet sich zum Garten hin; so sind die Wohnräume der Familie vor der Straße geschützt, ohne vom Licht abgeschnitten zu sein. Freiraum und Architektur wurden gemeinsam entworfen, sodass die Bepflanzung jeden Versatz der Baukörper unterstreicht.",
-   "client": "Dostogir Family",
+   "client": "Familie Dostogir",
    "year": "seit 2025",
    "area": "600 m²",
    "scope": "Architektur und Freiraumgestaltung",
@@ -595,7 +595,7 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Dr. Abdul Khaleque Residence",
+   "t": "Wohnhaus Dr. Abdul Khaleque",
    "loc": "Mymensingh, Bangladesch",
    "d": "Ein privates Wohnhaus aus Sichtmauerwerk in rotem Backstein mit durchbrochenen Ziegelschirmen und vorkragenden Ziegeldetails.",
    "b": "Ein privates Wohnhaus in Mymensingh aus unverputztem rotem Backstein, bei dem der Mauerverband selbst den Entwurf trägt. Vorkragende und gestaffelte Steine bilden tiefe, schattenwerfende Schirme und durchbrochene Felder, die das Tageslicht filtern und Luft durchlassen; im Obergeschoss liegt eine Terrasse mit gemauerter Brüstung. Das Material bleibt sichtbar, statt überputzt zu werden.",
@@ -661,11 +661,11 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Commandant’s Office, CMTD",
+   "t": "Büro des Kommandanten, CMTD",
    "loc": "CMTD, Dhaka Cantonment",
    "d": "Ein Büro für den Kommandanten mit formellem Empfang, Besprechungsbereich und vertraulichem Raum auf einer Ebene – gegliedert durch Holzlamellenwände statt Mauern.",
    "b": "Ein Büro mit ca. 799 m² (8.600 sq ft) für den Kommandanten des CMTD, einer Einrichtung der Bangladesh Army in Dhaka Cantonment (Militärbezirk in Dhaka). Sie ist so geplant, dass ein einziger Raum drei ganz unterschiedliche Arten von Begegnung aufnehmen kann, ohne dass jemand den Raum wechseln muss. Der Schreibtisch steht vor einer holzvertäfelten Ehrenwand mit den Namen der früheren Kommandanten – der Amtssitz, gestützt von seiner eigenen Geschichte –, daneben beleuchtete Vitrinen-Einbaumöbel mit Orden und Auszeichnungen der Einheit. Holzlamellen-Screens gliedern dann die Fläche, statt sie abzumauern: Jenseits davon liegt eine Lounge für informelle Besprechungen, sichtbar verbunden, aber akustisch und räumlich getrennt, mit dem Wappen der Institution auf Eiche als Blickpunkt. Ein verglaster Innenraum geht noch weiter und bietet einen wirklich privaten Rahmen für vertrauliche Gespräche; dort hängen gerahmte Tuschelandschaften unter einer Stromschienenbeleuchtung, sodass die Ausstellung wechseln kann. Die Materialpalette ist bewusst warm und ruhig – Eichenfurnier, heller großformatiger Naturstein, graue Polsterung, betonfarbene Paneele –, damit die Formalität aus Ordnung und Symmetrie entsteht und nicht aus schweren Oberflächen. Pendelleuchten in Chevron-Form sind die einzige geometrische Geste: Sie ziehen sich über die Decke und binden Schreibtisch- und Loungebereich zu einer Komposition, und eine Bepflanzung entlang der Fensterfront mildert den großen, hart ausgestatteten Raum.",
-   "client": "CMTD, Bangladesh Army",
+   "client": "CMTD, Bangladeschische Armee",
    "year": "",
    "area": "800 m²",
    "scope": "Innenarchitektur für eine militärische Einrichtung",
@@ -728,8 +728,8 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "BISC (Nirjhor) Common Area Interior",
-   "loc": "Nirjhor Residential Area, Dhaka Cantonment",
+   "t": "BISC (Nirjhor) – Innenausbau der Gemeinschaftsflächen",
+   "loc": "Wohngebiet Nirjhor, Dhaka Cantonment",
    "d": "Gemeinsame Verkehrs- und Ausstellungsflächen einer Schule, organisiert um ein durchgehendes blaues Bodenband und wechselbare Ausstellungswände.",
    "b": "Rund 799 m² (8.600 sq ft) gemeinsam genutzte Flächen der Bangladesh International School & College (BISC) im Militärbezirk Dhaka Cantonment – Eingangshalle, Haupttreppe, Flure und die Ehrentafel (Board of Honour) – werden als ein zusammenhängender Raum behandelt statt als Restfläche zwischen Klassenzimmern. Ein einziges Band im Blau der Schule zieht sich im Zickzack über den hellen Boden, von den Eingangsstufen bis zum hintersten Flur, und übernimmt die Orientierung ohne ein einziges Schild: Wer dem Blau folgt, kommt an. Ein großer Teil der Aufgabe ist das Ausstellen. An der Ehrentafel stehen hinterleuchtete Pokalvitrinen beiderseits einer holzvertäfelten Wand mit Porträtrahmen für Schirmherrn und Vorsitzenden; daneben stehen die Tafeln der vier Schulhäuser – benannt nach den Märtyrern der Sprachbewegung – hinter einer Reihe von Wimpeln. Die Haupttreppe wird von geschosshohen, schräg von der Wand abgestellten Paneelen begleitet, sodass der Aufstieg zur wechselnden Galerie wird; die anschließende Ausstellungswand hat eine Stromschienenbeleuchtung, damit die Schule ihre Ausstellung ändern kann, ohne die Einbauten anzufassen. Die Bepflanzung prägt die Atmosphäre, statt nur zu schmücken: Ranken wachsen an netzverkleideten Stützen und Pflanztrögen empor, mildern den großen, harten Raum und bringen auf Augenhöhe etwas Lebendiges in die Flure. Holz, warmes lineares Licht und eine zurückhaltende betonfarbene Hülle halten den Hintergrund ruhig, damit die Farbe den Arbeiten der Schülerinnen und Schüler gehört.",
    "client": "Bangladesh International School & College (BISC)",
@@ -862,7 +862,7 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Banasree Interior",
+   "t": "Innenausbau Banasree",
    "loc": "Dhaka, Bangladesch",
    "d": "Warme, minimalistische Wohninnenräume mit Möbeln nach Maß und optimal genutztem Raum.",
    "b": "Eine Wohnung mit ca. 223 m² (2.400 sq ft), neu geordnet mit maßgefertigten Einbaumöbeln statt zusätzlicher Trennwände. Stauraum, Sitzplätze und Präsentationsflächen sind in die Wandtiefe eingebaut; so bleibt die Achse vom Wohn- zum Essbereich frei, und eine mittelgroße Wohnung wirkt deutlich größer. Wärme entsteht durch Holz und Textilien vor einer zurückhaltenden, neutralen Hülle: Die Farbpalette bleibt ruhig, das Interesse liegt in der Detaillierung.",
@@ -1017,7 +1017,8 @@ window.PRACTICE_PROJECTS = [
    "status": "Im Bau",
    "role": "Architektur für Nippon Koei Bangladesh Ltd. (Planungs- und Bauüberwachungsberatung für LGED): Unterstützung der Projektleitung, Bauüberwachung, Detailplanung. Feb. 2024 – Feb. 2025."
   },
-  "by": "Nippon Koei Bangladesh Ltd. for LGED"
+  "by": "Nippon Koei Bangladesh Ltd. for LGED",
+  "byDe": "Nippon Koei Bangladesh Ltd. für LGED"
  },
  {
   "id": "dapunia-bazar-mosque",
@@ -1053,11 +1054,11 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Dapunia Bazar Mosque",
+   "t": "Moschee Dapunia Bazar",
    "loc": "Mymensingh, Bangladesch",
    "d": "Ein spiritueller Ort im Gleichgewicht zwischen traditionellem Mauerwerk und moderner Tragstruktur.",
    "b": "Eine Moschee mit ca. 743 m² (8.000 sq ft) für die Gemeinde von Dapunia Bazar, in Ziegel gebaut und so detailliert, dass sie sich in den umgebenden Basar einfügt, statt sich abzuheben. Durchbrochene Ziegelwände (Jali) filtern das grelle Tageslicht in den Gebetssaal und lassen warme Luft oben entweichen; so bleibt der Raum den ganzen Tag ohne Klimatisierung nutzbar. Die Konstruktion ist bewusst schlicht gehalten – das Ornament liegt im Mauerwerksverband und im Licht, das er wirft.",
-   "client": "Dapunia Bazar Mosque Committee",
+   "client": "Moscheekomitee Dapunia Bazar",
    "year": "",
    "area": "740 m²",
    "scope": "Sakralbau und Innenarchitektur",
@@ -1131,7 +1132,8 @@ window.PRACTICE_PROJECTS = [
    "status": "Im Bau",
    "role": "Architektur für Spaceverse, in Arbeitsgemeinschaft mit MAIN Arch.: Unterstützung der Projektleitung, Bauüberwachung, Detailplanung. Seit Feb. 2025."
   },
-  "by": "SpaceVerse · JV with MAIN Arch."
+  "by": "SpaceVerse · JV with MAIN Arch.",
+  "byDe": "SpaceVerse · ARGE mit MAIN Arch."
  },
  {
   "id": "ma-matin-library",
@@ -1239,11 +1241,11 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Markazus Sunan Mosque-Madrasha Complex, Gazipur",
+   "t": "Moschee- und Madrasa-Komplex Markazus Sunan, Gazipur",
    "loc": "Gazipur, Bangladesch",
    "d": "Ein architektonischer Eingriff mit Fokus auf natürliche Belüftung und rhythmische Lichtmuster in einem religiösen Umfeld.",
    "b": "Ein Moschee- und Madrasa-Komplex (Madrasa: islamische Lehranstalt) mit ca. 883 m² (9.500 sq ft), in dem Gebet und Unterricht ein Grundstück teilen, ohne miteinander zu konkurrieren. Öffnungen und Innenhof wurden zuerst auf natürliche Belüftung hin angeordnet; so bleiben die Säle auch in Gazipurs heißer Jahreszeit mit minimaler Klimatisierung nutzbar. Rhythmische Öffnungen werfen über den Tag wandernde Lichtmuster in den Innenraum und geben einer schlichten Materialpalette Tiefe.",
-   "client": "Markazus Sunan Committee",
+   "client": "Komitee Markazus Sunan",
    "year": "",
    "area": "880 m²",
    "scope": "Sakralbau",
@@ -1306,7 +1308,7 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Asset Eskaton Tower Visualisation",
+   "t": "Asset Eskaton Tower – Visualisierung",
    "loc": "Dhaka, Bangladesch",
    "d": "Hochwertige Architekturvisualisierung für markante Bauten der Stadt.",
    "b": "Ein vollständiges Visualisierungspaket für den Eskaton Tower von ASSET Developments & Holdings mit Ansichten von Zufahrt, Eingang, Foyer und Gartenebene, jeweils bei Tag und am Abend. Die Serie begleitet das Projekt durch Vermarktung und Genehmigung; deshalb bleiben Licht und Materialdarstellung in allen Bildern einheitlich, statt für jede Aufnahme einzeln abgestimmt zu werden. Jede Ansicht ist aus einer Blickachse gewählt, die Besucher tatsächlich haben – keine idealisierte Kameraposition.",
@@ -1373,7 +1375,7 @@ window.PRACTICE_PROJECTS = [
    "role": ""
   },
   "de": {
-   "t": "Sare Springfield Visualisation",
+   "t": "Sare Springfield – Visualisierung",
    "loc": "Dhaka, Bangladesch",
    "d": "Stimmungsvolle Architekturvisualisierung für hochwertige Dachterrassen im Wohnungsbau.",
    "b": "Eine stimmungsvolle Visualisierungsserie für das hochwertige Wohnprojekt von Sare Springfield, konzentriert auf die Gemeinschaftsflächen, die Kaufentscheidungen beeinflussen – Foyer, Küche, Wohnbereich und Dachterrasse. Abend- und Dämmerungsbilder hatten Vorrang, um zu zeigen, wie die Dachterrasse wirkt, wenn die Lichter der Stadt angehen. Die Serie funktioniert als abgestimmtes Vermarktungspaket, nicht als Sammlung einzelner Renderings.",
@@ -1408,7 +1410,7 @@ window.PRACTICE_PROJECTS = [
    "loc": "Mymensingh, Bangladesch",
    "d": "Abschlussarbeit: ein gemischt genutzter Campus für Gründerzentren und Forschung, für die Abschlussausstellung 2026 als vollständiges Rhino-Modell neu aufgebaut.",
    "b": "Bangladesch errichtet in jedem Distrikt Hi-Tech-Parks; die Arbeit fragt, welcher Ort das sein sollte. Statt des üblichen Büropark-Schemas entsteht ein vernetzter Campus, auf dem ICT-Geschäftszonen, Mehrmieterbauten, Schulungszentren und Mitarbeiterwohnungen auf einer durchgehenden öffentlichen Plaza-Ebene liegen, damit Arbeiten und Wohnen nicht länger getrennt sind. Der Entwurf wendet die bangladeschische Bauordnung auf den gemischt genutzten Komplex an und setzt LEED-Voraussetzungen als Entwurfsziele. Dargestellt mit Grundrissen auf zwei Ebenen, einem Ausstellungsweg und einem physischen Modell; das Modell wurde für die Abschlussausstellung 2026 in Rhino neu aufgebaut.",
-   "client": "Architecture Discipline, Khulna University",
+   "client": "Fachbereich Architektur, Khulna University",
    "year": "2019 · Ausstellung 2026",
    "area": "",
    "scope": "Abschlussarbeit (Studio X)",
@@ -1451,7 +1453,8 @@ window.PRACTICE_PROJECTS = [
     "w": 1400,
     "h": 1226
    }
-  ]
+  ],
+  "byDe": "B.Arch-Abschlussarbeit · Khulna University"
  },
  {
   "id": "pause-in-motion",
@@ -1555,7 +1558,8 @@ window.PRACTICE_PROJECTS = [
     "w": 1400,
     "h": 337
    }
-  ]
+  ],
+  "byDe": "Wettbewerb · Institute of Architects Bangladesh"
  },
  {
   "id": "ieb-convention-centre",
@@ -1607,7 +1611,8 @@ window.PRACTICE_PROJECTS = [
     "w": 497,
     "h": 982
    }
-  ]
+  ],
+  "byDe": "Wettbewerb · Institute of Architects Bangladesh"
  },
  {
   "id": "public-library-competition",
@@ -1659,7 +1664,8 @@ window.PRACTICE_PROJECTS = [
     "w": 1400,
     "h": 317
    }
-  ]
+  ],
+  "byDe": "Wettbewerbsbeitrag"
  },
  {
   "id": "affordable-housing-dolpur",
@@ -1716,6 +1722,7 @@ window.PRACTICE_PROJECTS = [
     "w": 1400,
     "h": 247
    }
-  ]
+  ],
+  "byDe": "Wettbewerb · Build Bangladesh"
  }
 ];

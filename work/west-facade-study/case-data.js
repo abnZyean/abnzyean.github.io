@@ -12,6 +12,7 @@ window.CASE = {
   /* Sun profile angle in the section of the west façade, degrees (SAMPLE).
      Take these from Ladybug for your site, date and times. */
   date: '21 April',
+  dateDe: '21. April',
   sun: [
     { key: '1400', label: '14:00', alt: 52 },
     { key: '1600', label: '16:00', alt: 31 },

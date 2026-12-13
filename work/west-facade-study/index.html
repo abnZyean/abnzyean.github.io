@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>West façade shading study — Abdullah Al Numan Xyean</title>
-<meta name="description" content="Computational case study: how balcony depth changes the shaded share of west glazing, tested in Grasshopper. Role, inputs, rule, variants, decision and limits.">
+<title data-de="Verschattungsstudie Westfassade — Abdullah Al Numan Xyean">West façade shading study — Abdullah Al Numan Xyean</title>
+<meta name="description" content="Computational-Studie: wie die Balkontiefe den verschatteten Anteil der Westverglasung verändert, in Grasshopper getestet. Rolle, Eingaben, Regel, Varianten, Entscheidung und Grenzen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -17,13 +17,13 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/">XYEAN<b>/</b>ARCH</a>
-    <nav aria-label="Site">
+    <nav aria-label="Site" data-de-aria-label="Website">
       <a href="../" data-de="Arbeiten">Work</a>
       <a href="/#apply" data-de="Bewerbung">Application</a>
       <a href="/#cv" data-de="Lebenslauf">CV</a>
       <a href="/#contact" data-de="Kontakt">Contact</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
+    <div class="lang" role="group" aria-label="Language" data-de-aria-label="Sprache">
       <button type="button" data-lang="de" aria-pressed="false">DE</button>
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
     </div>
@@ -42,7 +42,7 @@
     <div><dt data-de="Werkzeuge">Tools</dt><dd>Rhino · Grasshopper · Ladybug</dd></div>
     <div><dt data-de="Ergebnis">Result</dt><dd id="factResult">—</dd></div>
   </dl>
-  <nav class="toc" aria-label="On this page">
+  <nav class="toc" aria-label="On this page" data-de-aria-label="Auf dieser Seite">
     <a href="#zoom" data-de="Ort">Site</a><a href="#process" data-de="Ablauf">Process</a><a href="#variants" data-de="Varianten">Variants</a>
     <a href="#assembly" data-de="Aufbau">Assembly</a><a href="#plan" data-de="Grundriss">Plan</a><a href="#site" data-de="Baustelle">Drawing vs site</a>
     <a href="#decision" data-de="Entscheidung">Decision</a><a href="#files" data-de="Dateien">Files</a>
@@ -50,14 +50,14 @@
 </section>
 
 <!-- 2. Macro to micro: scrolling zooms from the site to one bay, then lowers the sun -->
-<section class="zoom" id="zoom" aria-label="From site to one bay">
+<section class="zoom" id="zoom" aria-label="From site to one bay" data-de-aria-label="Vom Ort zum einzelnen Feld">
   <div class="ztrack" id="ztrack">
     <div class="zstage">
       <div class="zfig" id="zfig">
-        <svg class="z z1" id="z1" viewBox="0 0 1000 620" role="img" aria-label="Site plan with the building marked"></svg>
-        <svg class="z z2" id="z2" viewBox="0 0 1000 620" role="img" aria-label="West elevation with one bay marked"></svg>
+        <svg class="z z1" id="z1" viewBox="0 0 1000 620" role="img" aria-label="Site plan with the building marked" data-de-aria-label="Lageplan mit markiertem Gebäude"></svg>
+        <svg class="z z2" id="z2" viewBox="0 0 1000 620" role="img" aria-label="West elevation with one bay marked" data-de-aria-label="Westansicht mit markiertem Feld"></svg>
         <div class="z z3" id="z3">
-          <svg id="zsec" role="img" aria-label="Section through one bay with the sun angle"></svg>
+          <svg id="zsec" role="img" aria-label="Section through one bay with the sun angle" data-de-aria-label="Schnitt durch ein Feld mit Sonnenwinkel"></svg>
           <div class="zread" aria-live="polite"><b id="zpct">—</b><span id="ztime">—</span></div>
         </div>
       </div>
@@ -80,10 +80,10 @@
     </div>
     <div class="proc">
       <div class="pfig" id="pfig" aria-live="polite">
-        <div><svg id="f1" viewBox="0 0 420 320" role="img" aria-label="Sun profile angles on the west façade"></svg></div>
-        <div><svg id="f2" viewBox="0 0 420 320" role="img" aria-label="The rule as a diagram of inputs, operation and output"></svg></div>
-        <div><svg id="f3" viewBox="0 0 420 320" role="img" aria-label="Three variants side by side"></svg></div>
-        <div><svg id="f4" role="img" aria-label="Section of the chosen option"></svg></div>
+        <div><svg id="f1" viewBox="0 0 420 320" role="img" aria-label="Sun profile angles on the west façade" data-de-aria-label="Sonnenprofilwinkel an der Westfassade"></svg></div>
+        <div><svg id="f2" viewBox="0 0 420 320" role="img" aria-label="The rule as a diagram of inputs, operation and output" data-de-aria-label="Die Regel als Diagramm aus Eingaben, Operation und Ausgabe"></svg></div>
+        <div><svg id="f3" viewBox="0 0 420 320" role="img" aria-label="Three variants side by side" data-de-aria-label="Drei Varianten nebeneinander"></svg></div>
+        <div><svg id="f4" role="img" aria-label="Section of the chosen option" data-de-aria-label="Schnitt der gewählten Variante"></svg></div>
       </div>
       <ol class="steps" id="steps">
         <li class="step"><span class="n">01</span><h3 data-de="Eingaben">Inputs</h3>
@@ -108,7 +108,7 @@
       <p data-de="Wählen Sie eine Variante oder ziehen Sie den Regler. Zeichnung, Zahl und Tabelle rechnen mit derselben Regel.">Pick an option or drag the slider. The drawing, the number and the table use the same rule.</p>
     </div>
     <div class="vgrid">
-      <div class="vfig"><svg id="vsec" role="img" aria-label="Section through the bay at the chosen depth and time"></svg></div>
+      <div class="vfig"><svg id="vsec" role="img" aria-label="Section through the bay at the chosen depth and time" data-de-aria-label="Schnitt durch das Feld bei gewählter Tiefe und Uhrzeit"></svg></div>
       <div class="ctl">
         <div><span class="lbl" id="vlab" data-de="Variante">Option</span><div class="chips" id="vchips" role="radiogroup" aria-labelledby="vlab"></div></div>
         <div><span class="lbl" id="tlab" data-de="Uhrzeit">Sun time</span><div class="chips" id="tchips" role="radiogroup" aria-labelledby="tlab"></div></div>
@@ -133,7 +133,7 @@
   </div>
   <div class="atrack" id="atrack">
     <div class="astage wrap">
-      <div class="afig"><svg id="axo" role="img" aria-label="Exploded axonometric of one façade bay"></svg></div>
+      <div class="afig"><svg id="axo" role="img" aria-label="Exploded axonometric of one façade bay" data-de-aria-label="Explosionsaxonometrie eines Fassadenfelds"></svg></div>
       <div>
         <ol class="legend" id="legend"></ol>
         <label class="lbl" for="explode" data-de="Auseinanderziehen">Explode</label>
@@ -151,8 +151,8 @@
       <p data-de="Wählen Sie einen Bereich. Fläche und Regel stehen daneben; der Balkon folgt der gewählten Tiefe.">Pick a zone. Its area and rule appear beside it; the balcony follows the chosen depth.</p>
     </div>
     <div class="pgrid">
-      <div class="pfig2"><svg id="plansvg" role="img" aria-label="Apartment plan with selectable zones"></svg></div>
-      <div><div class="zones" id="zones" role="radiogroup" aria-label="Zones"></div><div class="panel" id="zpanel" aria-live="polite"></div></div>
+      <div class="pfig2"><svg id="plansvg" role="img" aria-label="Apartment plan with selectable zones" data-de-aria-label="Wohnungsgrundriss mit wählbaren Bereichen"></svg></div>
+      <div><div class="zones" id="zones" role="radiogroup" aria-label="Zones" data-de-aria-label="Bereiche"></div><div class="panel" id="zpanel" aria-live="polite"></div></div>
     </div>
   </div>
 </section>
@@ -165,8 +165,8 @@
       <p data-de="Ziehen Sie den Regler. Links die Detailzeichnung, rechts das Baustellenfoto derselben Stelle.">Drag the slider. The detail drawing is on the left, a site photo of the same junction on the right.</p>
     </div>
     <div class="wipe" id="wipe">
-      <svg id="wdraw" viewBox="0 0 1600 900" role="img" aria-label="Balcony edge detail drawing"></svg>
-      <svg class="over" id="wphoto" viewBox="0 0 1600 900" role="img" aria-label="Site photo placeholder"></svg>
+      <svg id="wdraw" viewBox="0 0 1600 900" role="img" aria-label="Balcony edge detail drawing" data-de-aria-label="Detailzeichnung der Balkonkante"></svg>
+      <svg class="over" id="wphoto" viewBox="0 0 1600 900" role="img" aria-label="Site photo placeholder" data-de-aria-label="Platzhalter für das Baustellenfoto"></svg>
       <div class="rule"></div>
       <span class="tag" style="left:12px" data-de="Zeichnung">Drawing</span><span class="tag" style="right:12px" data-de="Baustelle">Site</span>
     </div>
