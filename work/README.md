@@ -6,7 +6,7 @@ Static case pages linked from `#computational` on the home page. No build step: 
 | --- | --- |
 | `work/index.html` | Work index: the three cases, teaching and tools, the façade study, links to the project galleries, "How I work with AI" |
 | `work/metro-r12/` | Pause in Motion (Studio V): canvas walkthrough, the 14-check bake gate, tests, limits, who did what |
-| `work/daad-5-1/` | DAAD 5-1: source / rebuild / deviation viewer, fit per view, lean slider |
+| `work/daad-5-1/` | Virtual Game Development Centre (folder name kept from the scheme "DAAD 5-1"): source / rebuild / deviation viewer, fit per view, lean slider |
 | `work/htp-thesis-20/` | B.Arch thesis towers: hand model vs definition, the 21 review findings |
 | `work/teaching-and-tools/` | Rhino AI course, plug-in versions, MCP comparison |
 | `work/west-facade-study/` | Façade study template. **All numbers are SAMPLE values** until the Ladybug study has run (`case-data.js`, `sample: false`) |

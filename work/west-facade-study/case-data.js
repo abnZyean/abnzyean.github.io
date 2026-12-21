@@ -59,8 +59,8 @@ window.CASE = {
   /* Related cases for the chapter list at the end of the page. */
   more: [
     { href: '../metro-r12/', name: 'Metro station R12 that checks itself', de: 'Metrostation R12, die sich selbst prüft', kind: 'axo' },
-    { href: '../daad-5-1/', name: 'DAAD 5-1, rebuilt from SketchUp', de: 'DAAD 5-1, nachgebaut aus SketchUp', kind: 'grid' },
-    { href: '../htp-thesis-20/', name: 'Thesis towers, under code review', de: 'Thesis-Türme, im Code-Review', kind: 'plan' },
+    { href: '../daad-5-1/', name: 'Virtual Game Development Centre, rebuilt from SketchUp', de: 'Virtual Game Development Centre, nachgebaut aus SketchUp', kind: 'grid' },
+    { href: '../htp-thesis-20/', name: 'High Tech Park: the towers under code review', de: 'High Tech Park: die Türme im Code-Review', kind: 'plan' },
     { href: '../teaching-and-tools/', name: 'Teaching and tools', de: 'Lehre und Werkzeuge', kind: 'grid' }
   ]
 };

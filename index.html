@@ -495,6 +495,15 @@ section,[id]{scroll-margin-top:60px}
 @media(max-width:720px){ .rh-shade{background:linear-gradient(180deg,rgba(8,8,10,.55),rgba(8,8,10,.62) 40%,rgba(8,8,10,.9))} .rh-cue{display:none} }
 .motion .wk-head{align-self:flex-start;max-width:600px;background:rgba(10,10,12,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 18px;border:1px solid rgba(255,255,255,.12);text-shadow:none}
 .motion .wk-cap{background:rgba(10,10,12,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 14px;align-self:stretch}
+/* before/after strips in the case stepper (Dec 2026, "Tool ➡ Result") */
+figure.cs-ba{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;margin:0;align-items:stretch;background:#1d1e21}
+.ba-p{position:relative;overflow:visible;min-height:0}
+.ba-p img{width:100%;height:100%;display:block}
+.ba-t{position:absolute;left:8px;top:8px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(20,20,22,.72);padding:4px 7px;border-left:3px solid var(--accent);white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.cs-ba>.ba-p+.ba-p::before{content:"➡";position:absolute;left:0;top:50%;transform:translate(-50%,-50%);z-index:2;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:grid;place-items:center;font-style:normal}
+@media (max-width:560px){ .ba-t{font-size:9px;left:4px;top:4px;padding:3px 5px} .cs-ba>.ba-p+.ba-p::before{width:20px;height:20px;font-size:10px} }
+
+@media(min-width:900px){ .motion .cs-ba{display:grid} }
 </style>
 </head>
 <body>
@@ -604,8 +613,8 @@ section,[id]{scroll-margin-top:60px}
       </ol>
       <div class="ai-nums">
         <div><b><span class="cnt" data-to="14">14</span>/14</b><span lang="en">checks pass before the metro station is written to Rhino</span><span lang="de">Prüfungen bestehen, bevor die Metrostation nach Rhino geschrieben wird</span></div>
-        <div><b>86–92<span lang="en">%</span><span lang="de"> %</span></b><span lang="en">of each view within 0.3 m of my SketchUp model (DAAD 5-1)</span><span lang="de">jeder Ansicht innerhalb von 0,3 m meines SketchUp-Modells (DAAD 5-1)</span></div>
-        <div><b><span class="cnt" data-to="21">21</span></b><span lang="en">code-review findings on the thesis towers, all addressed</span><span lang="de">Befunde im Code-Review der Thesis-Türme, alle behandelt</span></div>
+        <div><b>86–92<span lang="en">%</span><span lang="de"> %</span></b><span lang="en">of each view within 0.3 m of my SketchUp model (Virtual Game Development Centre)</span><span lang="de">jeder Ansicht innerhalb von 0,3 m meines SketchUp-Modells (Virtual Game Development Centre)</span></div>
+        <div><b><span class="cnt" data-to="21">21</span></b><span lang="en">code-review findings on the High Tech Park towers, all addressed</span><span lang="de">Befunde im Code-Review der Türme des High Tech Park, alle behandelt</span></div>
         <div><b><span class="cnt" data-to="5">5</span></b><span lang="en">classes in my Rhino AI course, in Bangla and English</span><span lang="de">Einheiten in meinem Rhino-AI-Kurs, auf Bangla und Englisch</span></div>
       </div>
     </div>
@@ -615,9 +624,10 @@ section,[id]{scroll-margin-top:60px}
 <section id="computational" class="cs" data-scroll="steps">
   <div class="cs-stage">
     <div class="cs-media">
-      <img class="cs-i" src="work/metro-r12/img/rhino-grasshopper.webp" width="1916" height="1028" alt="Rhino viewport of the metro station beside its Grasshopper definition" data-de-alt="Rhino-Viewport der Metrostation neben ihrer Grasshopper-Definition" loading="lazy">
-      <img class="cs-i" src="work/daad-5-1/img/rhino-grasshopper.webp" width="1512" height="738" alt="Rhino viewport of the rebuilt tower and podium beside the Grasshopper definition" data-de-alt="Rhino-Viewport des nachgebauten Turms mit Sockel neben der Grasshopper-Definition" loading="lazy">
-      <img class="cs-i" src="work/htp-thesis-20/img/rhino-grasshopper.webp" width="1910" height="1002" alt="Rhino viewport of the thesis towers beside the Grasshopper definition" data-de-alt="Rhino-Viewport der Thesis-Türme neben der Grasshopper-Definition" loading="lazy">
+      <figure class="cs-i cs-ba" style="--n:2" aria-label="Before and after: the Grasshopper definition and the metro station it builds" data-de-aria-label="Vorher und nachher: die Grasshopper-Definition und die Metrostation, die sie erzeugt"><div class="ba-p"><img src="work/metro-r12/img/canvas.webp" width="1578" height="5406" alt="Grasshopper canvas of the station definition" data-de-alt="Grasshopper-Canvas der Stationsdefinition" loading="lazy" style="object-fit:cover;object-position:50% 0"><span class="ba-t mono"><span lang="en">Grasshopper + C#</span><span lang="de">Grasshopper + C#</span></span></div><div class="ba-p"><img src="work/metro-r12/img/station.webp" width="1280" height="720" alt="The metro station baked to Rhino" data-de-alt="Die nach Rhino geschriebene Metrostation" loading="lazy" style="object-fit:cover;object-position:50% 50%"><span class="ba-t mono"><span lang="en">Rhino · 14/14 checks</span><span lang="de">Rhino · 14/14 Prüfungen</span></span></div></figure>
+      <figure class="cs-i cs-ba" style="--n:3" aria-label="Before and after: my SketchUp model, the Python rebuild and the deviation map" data-de-aria-label="Vorher und nachher: mein SketchUp-Modell, der Python-Nachbau und die Abweichungskarte"><div class="ba-p"><img src="work/daad-5-1/img/north-source.webp" width="700" height="499" alt="North view of my SketchUp model" data-de-alt="Nordansicht meines SketchUp-Modells" loading="lazy" style="object-fit:contain;object-position:50% 50%;background:#fff"><span class="ba-t mono"><span lang="en">SketchUp</span><span lang="de">SketchUp</span></span></div><div class="ba-p"><img src="work/daad-5-1/img/north-rebuild.webp" width="700" height="499" alt="North view of the Python rebuild" data-de-alt="Nordansicht des Python-Nachbaus" loading="lazy" style="object-fit:contain;object-position:50% 50%;background:#fff"><span class="ba-t mono"><span lang="en">Python rebuild</span><span lang="de">Python-Nachbau</span></span></div><div class="ba-p"><img src="work/daad-5-1/img/north-deviation.webp" width="700" height="499" alt="North view coloured by deviation" data-de-alt="Nordansicht, nach Abweichung eingefärbt" loading="lazy" style="object-fit:contain;object-position:50% 50%;background:#fff"><span class="ba-t mono"><span lang="en">Deviation</span><span lang="de">Abweichung</span></span></div></figure>
+      <figure class="cs-i cs-ba" style="--n:2" aria-label="Before and after: the hand-built thesis model and the Grasshopper rebuild" data-de-aria-label="Vorher und nachher: das handgebaute Thesis-Modell und der Grasshopper-Nachbau"><div class="ba-p"><img src="work/htp-thesis-20/img/hand-model.webp" width="1400" height="856" alt="Hand-built High Tech Park model in Rhino" data-de-alt="Handgebautes Modell des High Tech Park in Rhino" loading="lazy" style="object-fit:cover;object-position:50% 50%"><span class="ba-t mono"><span lang="en">Hand-built model</span><span lang="de">Handmodell</span></span></div><div class="ba-p"><img src="work/htp-thesis-20/img/gh-rebuild.webp" width="1400" height="856" alt="The same towers generated by the Grasshopper definition" data-de-alt="Dieselben Türme, erzeugt von der Grasshopper-Definition" loading="lazy" style="object-fit:cover;object-position:50% 50%"><span class="ba-t mono"><span lang="en">Grasshopper + Python</span><span lang="de">Grasshopper + Python</span></span></div></figure>
+      <figure class="cs-i cs-ba" style="--n:3" aria-label="Silicon Heights: tower, podium and entrance" data-de-aria-label="Silicon Heights: Turm, Sockel und Eingang"><div class="ba-p"><img src="images/silicon-heights/04.webp" width="1400" height="1400" alt="Silicon Heights: the full tower above the street" data-de-alt="Silicon Heights: der ganze Turm über der Straße" loading="lazy" style="object-fit:cover;object-position:50% 30%"><span class="ba-t mono"><span lang="en">19 storeys</span><span lang="de">19 Geschosse</span></span></div><div class="ba-p"><img src="images/silicon-heights/00.webp" width="1600" height="900" alt="The curved glass podium at the street corner" data-de-alt="Der gekrümmte Glassockel an der Straßenecke" loading="lazy" style="object-fit:cover;object-position:50% 50%"><span class="ba-t mono"><span lang="en">Podium</span><span lang="de">Sockel</span></span></div><div class="ba-p"><img src="images/silicon-heights/06.webp" width="1400" height="910" alt="Main entrance with the Silicon Heights sign" data-de-alt="Haupteingang mit dem Schriftzug Silicon Heights" loading="lazy" style="object-fit:cover;object-position:50% 50%"><span class="ba-t mono"><span lang="en">In construction</span><span lang="de">Im Bau</span></span></div></figure>
       <svg class="cs-i cs-loop" viewBox="0 0 320 200" role="img" aria-label="The course method as a loop of six steps" data-de-aria-label="Die Kursmethode als Schleife aus sechs Schritten">
         <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" fill="#ece8de">
           <circle cx="160" cy="100" r="64" fill="none" stroke="#3a3b40" stroke-width="10"/>
@@ -635,29 +645,34 @@ section,[id]{scroll-margin-top:60px}
     <div class="cs-side">
       <div class="sh"><span class="no">01</span><h2><span lang="en">AI-computational case studies</span><span lang="de">KI-gestützte Fallstudien</span></h2></div>
       <p class="sub">
-        <span lang="en">Three Grasshopper case studies, each with its checks, its numbers and who did what, plus how I teach this way of working. Claude (through Rhino MCP) and ChatGPT wrote and reviewed the scripts; I set the design and the rules and checked every result in Rhino.</span>
-        <span lang="de">Drei Grasshopper-Fallstudien, jeweils mit Prüfungen, Zahlen und klarer Aufgabenteilung – dazu, wie ich diese Arbeitsweise unterrichte. Claude (über Rhino MCP) und ChatGPT haben die Skripte geschrieben und geprüft; Entwurf und Regeln kamen von mir, und jedes Ergebnis habe ich in Rhino kontrolliert.</span>
+        <span lang="en">Each case reads tool ➡ result: what went in, what came out, and how it was checked. Three Grasshopper case studies, the tower I am building now, and how I teach this way of working. Claude (through Rhino MCP) and ChatGPT wrote and reviewed the scripts; I set the design and the rules and checked every result in Rhino.</span>
+        <span lang="de">Jeder Fall liest sich als Werkzeug ➡ Ergebnis: was hineinging, was herauskam und wie es geprüft wurde. Drei Grasshopper-Fallstudien, der Turm, den ich gerade baue, und wie ich diese Arbeitsweise unterrichte. Claude (über Rhino MCP) und ChatGPT haben die Skripte geschrieben und geprüft; Entwurf und Regeln kamen von mir, und jedes Ergebnis habe ich in Rhino kontrolliert.</span>
       </p>
       <ol class="cs-steps">
         <li class="cs-s"><a href="work/metro-r12/">
           <span class="mono cs-n">01</span>
-          <span lang="en"><small class="mono">Grasshopper · C# · Studio V</small><b>Pause in Motion: a station that checks itself</b>Fourteen clearance and count checks must pass before the definition writes the station to Rhino.<em class="mono">216 objects · 42 sliders · 8 C# scripts</em></span>
-          <span lang="de"><small class="mono">Grasshopper · C# · Studio V</small><b>Pause in Motion: eine Station, die sich selbst prüft</b>Vierzehn Abstands- und Zählprüfungen müssen bestehen, bevor die Definition die Station nach Rhino schreibt.<em class="mono">216 Objekte · 42 Regler · 8 C#-Skripte</em></span>
+          <span lang="en"><small class="mono">Pause in Motion · Studio V</small><b>Grasshopper ➡ a metro station that checks itself</b>Nothing reaches Rhino until all fourteen clearance and count checks pass.<em class="mono">216 objects · 42 sliders · 8 C# scripts</em></span>
+          <span lang="de"><small class="mono">Pause in Motion · Studio V</small><b>Grasshopper ➡ eine Metrostation, die sich selbst prüft</b>Nichts gelangt nach Rhino, bevor alle vierzehn Abstands- und Zählprüfungen bestanden sind.<em class="mono">216 Objekte · 42 Regler · 8 C#-Skripte</em></span>
         </a></li>
         <li class="cs-s"><a href="work/daad-5-1/">
           <span class="mono cs-n">02</span>
-          <span lang="en"><small class="mono">Grasshopper · Python · Studio IX</small><b>DAAD 5-1: one script against a SketchUp model</b>Tower and podium rebuilt from my SketchUp model as one Python component, with the fit measured view by view.<em class="mono">86–92% of each view within 0.3 m</em></span>
-          <span lang="de"><small class="mono">Grasshopper · Python · Studio IX</small><b>DAAD 5-1: ein Skript gegen ein SketchUp-Modell</b>Turm und Sockel aus meinem SketchUp-Modell als eine Python-Komponente nachgebaut, die Passung Ansicht für Ansicht gemessen.<em class="mono">86–92 % jeder Ansicht innerhalb von 0,3 m</em></span>
+          <span lang="en"><small class="mono">Virtual Game Development Centre · Studio IX</small><b>SketchUp ➡ Python: my model rebuilt as one script</b>Can one script rebuild a model made by hand? Tower and podium as a single Python component, the fit measured view by view.<em class="mono">86–92% of each view within 0.3 m</em></span>
+          <span lang="de"><small class="mono">Virtual Game Development Centre · Studio IX</small><b>SketchUp ➡ Python: mein Modell als ein einziges Skript</b>Lässt sich ein von Hand gebautes Modell mit einem Skript nachbauen? Turm und Sockel als eine Python-Komponente, die Passung Ansicht für Ansicht gemessen.<em class="mono">86–92 % jeder Ansicht innerhalb von 0,3 m</em></span>
         </a></li>
         <li class="cs-s"><a href="work/htp-thesis-20/">
           <span class="mono cs-n">03</span>
-          <span lang="en"><small class="mono">Grasshopper · Python · B.Arch thesis</small><b>Thesis towers under code review</b>The definition of my thesis towers, reviewed by ChatGPT and checked in Rhino: 21 findings, all addressed.<em class="mono">154 glass panels · 1,898 mullions · 0 errors</em></span>
-          <span lang="de"><small class="mono">Grasshopper · Python · Abschlussarbeit</small><b>Thesis-Türme im Code-Review</b>Die Definition meiner Thesis-Türme, von ChatGPT geprüft und in Rhino kontrolliert: 21 Befunde, alle behandelt.<em class="mono">154 Glasfelder · 1.898 Pfosten · 0 Fehler</em></span>
+          <span lang="en"><small class="mono">High Tech Park · B.Arch thesis</small><b>Hand model ➡ Grasshopper towers, code-reviewed</b>The AI review of my thesis definition found 21 problems. All 21 were fixed and checked in Rhino.<em class="mono">154 glass panels · 1,898 mullions · 0 errors</em></span>
+          <span lang="de"><small class="mono">High Tech Park · Abschlussarbeit</small><b>Handmodell ➡ Grasshopper-Türme, im Code-Review</b>Das KI-Review meiner Thesis-Definition fand 21 Probleme. Alle 21 wurden behoben und in Rhino geprüft.<em class="mono">154 Glasfelder · 1.898 Pfosten · 0 Fehler</em></span>
+        </a></li>
+        <li class="cs-s"><a href="#walk">
+          <span class="mono cs-n">04</span>
+          <span lang="en"><small class="mono">Silicon Heights · Mymensingh · Spaceverse</small><b>Design ➡ site: a 19-storey tower in construction</b>The building I am taking from concept to site: design concept, detail and construction drawings, 3D visualisation and site supervision.<em class="mono">37,220 m² · mixed use · 2024 –</em></span>
+          <span lang="de"><small class="mono">Silicon Heights · Mymensingh · Spaceverse</small><b>Entwurf ➡ Baustelle: ein Turm mit 19 Geschossen im Bau</b>Das Gebäude, das ich vom Konzept bis zur Baustelle begleite: Entwurfskonzept, Detail- und Ausführungsplanung, 3D-Visualisierung und Bauüberwachung.<em class="mono">37.220 m² · gemischt genutzt · seit 2024</em></span>
         </a></li>
         <li class="cs-s"><a href="work/teaching-and-tools/">
-          <span class="mono cs-n">04</span>
-          <span lang="en"><small class="mono">Teaching · C# plug-in · MCP</small><b>Teaching and tools</b>A 5-class Rhino AI course in Bangla and English; my own Rhino plug-in; two MCP connectors tested.<em class="mono">Sketch → Prompt → Inspect → Parametrise → Refine → Bake</em></span>
-          <span lang="de"><small class="mono">Lehre · C#-Plug-in · MCP</small><b>Lehre und Werkzeuge</b>Rhino-AI-Kurs in 5 Einheiten, Bangla und Englisch; eigenes Rhino-Plug-in; zwei MCP-Verbindungen im Test.<em class="mono">Skizze → Prompt → Inspect → Parametrise → Refine → Bake</em></span>
+          <span class="mono cs-n">05</span>
+          <span lang="en"><small class="mono">Teaching · C# plug-in · MCP</small><b>Prompt ➡ parametric model: a 5-class Rhino AI course</b>Taught in Bangla and English; plus my own Rhino plug-in and two MCP connectors tested.<em class="mono">Sketch → Prompt → Inspect → Parametrise → Refine → Bake</em></span>
+          <span lang="de"><small class="mono">Lehre · C#-Plug-in · MCP</small><b>Prompt ➡ parametrisches Modell: ein Rhino-AI-Kurs in 5 Einheiten</b>Unterrichtet auf Bangla und Englisch; dazu mein eigenes Rhino-Plug-in und zwei getestete MCP-Verbindungen.<em class="mono">Skizze → Prompt → Inspect → Parametrise → Refine → Bake</em></span>
         </a></li>
       </ol>
       <div class="cta cc-more"><a class="btn" href="work/"><span lang="en">All computational work, teaching and tools →</span><span lang="de">Alle Computational-Arbeiten, Lehre und Werkzeuge →</span></a></div>
@@ -1212,7 +1227,7 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
       } else if (kind === "steps"){
         const k = Math.min(csImgs.length - 1, Math.floor(p * csImgs.length * .999));
         if (k !== lastS){ lastS = k; csImgs.forEach((im, i) => im.classList.toggle("on", i === k)); csSteps.forEach((st, i) => st.classList.toggle("on", i === k));
-          csMedia.classList.toggle("no-pins", csImgs[k].tagName.toLowerCase() === "svg"); }
+          csMedia.classList.toggle("no-pins", csImgs[k].tagName.toLowerCase() !== "img"); }
       } else if (kind === "ai"){
         const k = Math.min(3, Math.floor(p * 1.35 * 4));
         aiWords.forEach(w => w.classList.toggle("on", +w.dataset.k <= Math.min(2, k)));
