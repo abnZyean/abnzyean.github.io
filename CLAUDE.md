@@ -30,7 +30,8 @@ Hosted free on GitHub Pages from the `main` branch root.
   from Xyean's A3 portfolio boards (Drive: ACADEMIC / COMPETITION / PROFESSIONAL PORTFOLIO.pdf). Items without images
   (Bamiyan, Berger Award) stay in the "Also shortlisted & exhibited" list in `index.html`.
 - `lebenslauf.pdf` (German, with photo) is generated from `lebenslauf.src.html` the same way; `arbeitsproben.pdf` = cover +
-  Drive PROFESSIONAL, ACADEMIC, COMPETITION PORTFOLIO.pdf merged with pikepdf (12 A3 pages). The cover (page 1) is printed from `arbeitsproben-cover.src.html` with the
+  Drive PROFESSIONAL, ACADEMIC, COMPETITION PORTFOLIO.pdf merged with pikepdf (12 A3 pages). `arbeitsproben-hohe-aufloesung.pdf`
+  is that full file (7 MB); `arbeitsproben.pdf` is the version compressed from it (keep it under 5 MB, many German upload forms stop there). The cover (page 1) is printed from `arbeitsproben-cover.src.html` with the
   same Chrome command (A3 landscape) and swapped in with pikepdf; pages 2–12 stay as they are.
 - The HOAI matrix in `#apply` maps only documented tasks to LP 1–9; change it only from the CV or Xyean's word.
 - `cv.pdf` is generated from `cv.src.html` (public version: no address, phone, DOB, referees' contacts). Regenerate with
@@ -41,6 +42,10 @@ Hosted free on GitHub Pages from the `main` branch root.
   In German text name the discipline (Architektur, Innenarchitektur, Freiraumplanung), never the title for Xyean.
 - Never invent facts: no made-up project sizes, years, clients, awards or employers. If a detail is missing,
   leave it out and list it in the PR description as a question for Xyean.
+- No third-party requests (German privacy law): fonts are self-hosted through `assets/fonts.css`; never link Google Fonts, analytics or
+  embeds. `lang` goes into localStorage only after a click on DE/EN. If that changes, update `datenschutz.html`.
+- `impressum.html` and `datenschutz.html` are linked in every footer. The address and phone come only from Xyean; both pages carry the address.
+- He looks for: Werkstudententätigkeit, Praktikum or Mitarbeit (Dec 2026). Projects still "Im Bau" are never called "gebaut"/"built".
 - Keep it fast: WebP images ≤ 400 KB each, max width 1920 px. Lazy-load everything below the fold.
 - Must work at 360 px phone width with no horizontal scroll, and in dark mode.
 
@@ -89,7 +94,7 @@ Hosted free on GitHub Pages from the `main` branch root.
 
 ## Reel layer (Dec 2026)
 `index.html` now has a scroll-driven "reel" layer (CSS block "REEL LAYER" + script block of the same name at the end):
-pinned hero that frames itself, an "AI-computational workflow" band (#ai: I decide · AI writes · Rhino checks · traceable, with four key numbers from the case pages) directly after the hero, a 4-step case stepper (#computational, incl. teaching and tools), word-by-word statement, Silicon Heights as hero and signature-project walkthrough (6 frames, Xyean's choice 10 Dec 2026), horizontal "built work" strip
+pinned hero that frames itself, an "AI-computational workflow" band (#ai: I decide · AI writes · Rhino checks · traceable, with four key numbers from the case pages) directly after the hero, a 4-step case stepper (#computational, incl. teaching and tools), word-by-word statement, Silicon Heights as hero and signature-project walkthrough (6 frames, Xyean's choice 10 Dec 2026), horizontal "projects under construction" strip
 (ids in `FEAT`), High Tech Park zoom, and a 3-step computational stepper. Every effect reads one CSS variable `--p` (0→1)
 per `[data-scroll]` section. No JS or prefers-reduced-motion = plain static page. All text still EN/DE; featured cards and
 thesis text come from `data.js`. `index-classic.html` is the previous design, kept for comparison; delete it when no longer needed.

@@ -22,10 +22,9 @@ function setLang(l) {
   swapAttrs(l);
   $$('[data-de]').forEach(el => { if (el.dataset.en == null) el.dataset.en = el.innerHTML; el.innerHTML = l === 'de' ? el.dataset.de : el.dataset.en; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-  try { localStorage.setItem('lang', l); } catch (e) { }
   renders.forEach(f => f());
 }
-$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$$('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('lang', b.dataset.lang); } catch (e) { } }));
 
 /* ---------- lightbox for drawings and sheets ---------- */
 const lb = document.createElement('dialog');

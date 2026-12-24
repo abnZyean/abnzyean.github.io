@@ -54,7 +54,7 @@ window.PRACTICE_PROJECTS = [
    "area": "37,220 m²",
    "scope": "Mixed Use Building Design",
    "status": "In construction",
-   "role": "Architect (Spaceverse): design concept, detail design and construction drawings, 3D visualization, site supervision. Sep 2024 – ongoing."
+   "role": "Architect (SpaceVerse): design concept, detail design and construction drawings, 3D visualization, site supervision. Sep 2024 – ongoing."
   },
   "de": {
    "t": "Silicon Heights",
@@ -66,7 +66,7 @@ window.PRACTICE_PROJECTS = [
    "area": "37.220 m²",
    "scope": "Entwurf eines Wohn- und Geschäftshauses",
    "status": "Im Bau",
-   "role": "Architektur (Spaceverse): Entwurfskonzept, Detail- und Ausführungsplanung, 3D-Visualisierung, Bauüberwachung. Seit Sep. 2024."
+   "role": "Architektur (SpaceVerse): Entwurfskonzept, Detail- und Ausführungsplanung, 3D-Visualisierung, Bauüberwachung. Seit Sep. 2024."
   },
   "by": "SpaceVerse",
   "lead": "Ar. Moona Ahmed Ismail, Abdullah Al Numan Xyean"
@@ -524,7 +524,7 @@ window.PRACTICE_PROJECTS = [
    "area": "600 m²",
    "scope": "Architecture & Landscaping",
    "status": "In construction",
-   "role": "Architect (Spaceverse): design concept, detail design, site supervision. Feb 2025 – ongoing."
+   "role": "Architect (SpaceVerse): design concept, detail design, site supervision. Feb 2025 – ongoing."
   },
   "de": {
    "t": "Chayabithi Triplex",
@@ -536,7 +536,7 @@ window.PRACTICE_PROJECTS = [
    "area": "600 m²",
    "scope": "Architektur und Freiraumgestaltung",
    "status": "Im Bau",
-   "role": "Architektur (Spaceverse): Entwurfskonzept, Detailplanung, Bauüberwachung. Seit Feb. 2025."
+   "role": "Architektur (SpaceVerse): Entwurfskonzept, Detailplanung, Bauüberwachung. Seit Feb. 2025."
   },
   "by": "SpaceVerse"
  },
@@ -1118,7 +1118,7 @@ window.PRACTICE_PROJECTS = [
    "area": "4,180 m²",
    "scope": "Healthcare Architecture & Planning",
    "status": "In construction",
-   "role": "Architect on behalf of Spaceverse, in joint venture with MAIN Arch.: assisting the project lead architect, site supervision, detail design. Feb 2025 – ongoing."
+   "role": "Architect on behalf of SpaceVerse, in joint venture with MAIN Arch.: assisting the project lead architect, site supervision, detail design. Feb 2025 – ongoing."
   },
   "de": {
    "t": "MA O Sishu Hospital",
@@ -1130,7 +1130,7 @@ window.PRACTICE_PROJECTS = [
    "area": "4.180 m²",
    "scope": "Gesundheitsbau und Planung",
    "status": "Im Bau",
-   "role": "Architektur für Spaceverse, in Arbeitsgemeinschaft mit MAIN Arch.: Unterstützung der Projektleitung, Bauüberwachung, Detailplanung. Seit Feb. 2025."
+   "role": "Architektur für SpaceVerse, in Arbeitsgemeinschaft mit MAIN Arch.: Unterstützung der Projektleitung, Bauüberwachung, Detailplanung. Seit Feb. 2025."
   },
   "by": "SpaceVerse · JV with MAIN Arch.",
   "byDe": "SpaceVerse · ARGE mit MAIN Arch."
@@ -1171,7 +1171,7 @@ window.PRACTICE_PROJECTS = [
    "area": "1,160 m²",
    "scope": "Public Institutional Library Architecture",
    "status": "In construction",
-   "role": "Project lead (Spaceverse): project management, detail design and working drawings, landscape detail design, 3D visualization, site supervision."
+   "role": "Project lead (SpaceVerse): project management, detail design and working drawings, landscape detail design, 3D visualization, site supervision."
   },
   "de": {
    "t": "M.A. Matin Public Library",
@@ -1183,7 +1183,7 @@ window.PRACTICE_PROJECTS = [
    "area": "1.160 m²",
    "scope": "Öffentlicher Bibliotheksbau",
    "status": "Im Bau",
-   "role": "Projektleitung (Spaceverse): Projektsteuerung, Detail- und Ausführungsplanung, Freiraum-Detailplanung, 3D-Visualisierung, Bauüberwachung."
+   "role": "Projektleitung (SpaceVerse): Projektsteuerung, Detail- und Ausführungsplanung, Freiraum-Detailplanung, 3D-Visualisierung, Bauüberwachung."
   },
   "by": "SpaceVerse"
  },

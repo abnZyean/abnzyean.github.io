@@ -40,9 +40,7 @@
   "sameAs": ["https://www.linkedin.com/in/architect-zyean/", "https://spaceverseltd.com"]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{
   --paper:#f3f0e8; --paper-2:#ebe6da; --ink:#17181a; --ink-2:#4a4b4f; --line:#c9c2b2;
@@ -555,7 +553,7 @@ dialog::backdrop{background:var(--scrim)}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Abdullah Al Numan Xyean</span><span lang="en">Images: SpaceVerse</span><span lang="de">Bilder: SpaceVerse</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Abdullah Al Numan Xyean</span><span lang="en">Images: SpaceVerse</span><span lang="de">Bilder: SpaceVerse</span><span><a href="impressum.html"><span lang="en">Legal notice</span><span lang="de">Impressum</span></a> · <a href="datenschutz.html"><span lang="en">Privacy</span><span lang="de">Datenschutz</span></a></span></div></footer>
 
 <dialog id="pv" aria-label="Project gallery">
   <div class="pv">
@@ -668,12 +666,12 @@ document.querySelectorAll("#mnav a").forEach(a => a.addEventListener("click", ()
 function setLang(l){
   document.documentElement.dataset.lang = l; document.documentElement.lang = l;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set===l));
-  try{ localStorage.setItem("lang", l) }catch(e){}
+  
 }
 let start = "de";
 try{ start = localStorage.getItem("lang") || ((navigator.language||"").toLowerCase().startsWith("en") ? "en" : "de") }catch(e){}
 setLang(start);
-document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { setLang(b.dataset.set); try{ localStorage.setItem("lang", b.dataset.set) }catch(e){} }));
 </script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressum — Abdullah Al Numan Xyean</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/case.css">
+<style>
+html[data-lang="en"] [lang="de"]:not(html),html[data-lang="de"] [lang="en"]:not(html){display:none!important}
+.legal{padding-block:clamp(40px,7vw,88px)}
+.legal h2{font-size:22px;line-height:1.25;margin:36px 0 10px}
+.legal h1{margin-bottom:24px}
+.legal address{font-style:normal;margin:0 0 1em}
+.legal ul{margin:0 0 1em;padding-left:20px;max-width:66ch}
+.legal a{overflow-wrap:anywhere}
+.todo{background:var(--accent);color:var(--paper);padding:2px 8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">XYEAN<b>/</b>ARCH</a>
+    <nav aria-label="Website">
+      <a href="/"><span lang="de">Startseite</span><span lang="en">Home</span></a>
+      <a href="/#contact"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<main class="wrap legal">
+<div lang="de">
+<h1>Impressum</h1>
+<h2>Angaben gemäß § 5 DDG</h2>
+<address>Abdullah Al Numan Xyean<br>
+<!-- ADDRESS --><span class="todo">Anschrift folgt</span></address>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:abnzyean@yahoo.com">abnzyean@yahoo.com</a><br>
+<!-- PHONE -->LinkedIn: <a href="https://www.linkedin.com/in/architect-zyean/">linkedin.com/in/architect-zyean</a></p>
+<h2>Bildrechte</h2>
+<p>Bilder und Zeichnungen: Abdullah Al Numan Xyean und SpaceVerse, sofern nicht anders angegeben.</p>
+</div>
+<div lang="en">
+<h1>Legal notice</h1>
+<h2>Information under § 5 DDG (German Digital Services Act)</h2>
+<address>Abdullah Al Numan Xyean<br>
+<!-- ADDRESS --><span class="todo">Address to follow</span></address>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:abnzyean@yahoo.com">abnzyean@yahoo.com</a><br>
+<!-- PHONE -->LinkedIn: <a href="https://www.linkedin.com/in/architect-zyean/">linkedin.com/in/architect-zyean</a></p>
+<h2>Image rights</h2>
+<p>Images and drawings: Abdullah Al Numan Xyean and SpaceVerse, unless stated otherwise.</p>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Abdullah Al Numan Xyean · <a href="/impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a> · <a href="/datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a></div></footer>
+<script>
+const TITLE = { de: "Impressum", en: "Legal notice" };
+function setLang(l){
+  document.documentElement.lang = l; document.documentElement.dataset.lang = l;
+  document.title = TITLE[l] + " — Abdullah Al Numan Xyean";
+  document.querySelectorAll("[data-lang-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.langSet === l));
+}
+let start = "de";
+try { start = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("en") ? "en" : "de"); } catch (e) {}
+setLang(start === "en" ? "en" : "de");
+document.querySelectorAll("[data-lang-set]").forEach(b => b.addEventListener("click", () => {
+  setLang(b.dataset.langSet); try { localStorage.setItem("lang", b.dataset.langSet); } catch (e) {}
+}));
+</script>
+</body>
+</html>
