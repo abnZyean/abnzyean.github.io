@@ -504,6 +504,42 @@ figure.cs-ba{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));g
 @media (max-width:560px){ .ba-t{font-size:9px;left:4px;top:4px;padding:3px 5px} .cs-ba>.ba-p+.ba-p::before{width:20px;height:20px;font-size:10px} }
 
 @media(min-width:900px){ .motion .cs-ba{display:grid} }
+/* ---------- intro (classic intro brought back and tightened, 24 Dec 2026) ---------- */
+.hx{padding:28px 0 36px}
+.js .hx{padding-top:85px}
+.hx .hero-grid{align-items:center}
+.hx h1{margin:14px 0 20px}
+.hx-l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hx-l>span{display:inline-block}
+.hx .lede{max-width:700px}
+.hx .cta{margin-top:24px}
+.hx-portrait{max-width:none;width:100%;margin:0}
+.hx-portrait img{height:auto;aspect-ratio:2/3;object-position:50% 30%}
+.hx-sig{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:26px;padding:10px 14px;border:1px solid var(--line);text-decoration:none;color:var(--ink-2);font-size:14px;background:var(--paper)}
+.hx-sig small{color:var(--accent);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.hx-sig b{color:var(--ink);font-weight:600}
+.hx-sig i{font-style:normal;color:var(--accent);transition:transform .3s}
+.hx-sig:hover{border-color:var(--accent)} .hx-sig:hover i{transform:translateX(4px)}
+.hx .tb{margin-top:34px}
+@media(min-width:900px){
+  .hx{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:36px 0 40px}
+  .js .hx{padding-top:93px}
+  .hx .hero-grid{grid-template-columns:minmax(0,1fr) clamp(280px,26vw,360px);gap:56px}
+  .hx-portrait img{max-height:calc(100svh - 190px);min-height:360px;width:100%}
+}
+@media(max-width:899px){
+  .hx-portrait{order:-1;width:min(64%,260px)}
+  .hx-portrait img{aspect-ratio:4/5;object-position:50% 20%}
+}
+@media (prefers-reduced-motion: no-preference){
+  .js .hx-l>span{animation:hxUp .9s var(--ease) both}
+  .js .hx-l+.hx-l>span{animation-delay:.12s}
+  .js .hx-in{animation:hxFade .8s var(--ease) both;animation-delay:.35s}
+  .js .hx-portrait{animation:hxReveal 1.1s var(--ease) both;animation-delay:.1s}
+}
+@keyframes hxUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes hxFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hxReveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 </style>
 </head>
 <body>
@@ -539,44 +575,38 @@ figure.cs-ba{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));g
 </header>
 
 <main id="top">
-<!-- ===== REEL HERO: full-bleed render that frames itself as you scroll ===== -->
-<div class="rh" id="hero" data-scroll="hero">
-  <div class="rh-stage">
-    <div class="rh-frame">
-      <picture>
-        <source media="(max-width: 720px)" srcset="images/silicon-heights/04.webp" width="1400" height="1400">
-        <img class="rh-img" src="images/silicon-heights/00.webp" width="1600" height="900" alt="Silicon Heights, Mymensingh: the curved glass podium at the street corner — SpaceVerse" data-de-alt="Silicon Heights, Mymensingh: der gekrümmte Glassockel an der Straßenecke – SpaceVerse" fetchpriority="high">
-      </picture>
-      <div class="rh-shade"></div>
-    </div>
-    <div class="rh-copy wrap">
-      <p class="eyebrow"><span lang="en">Architecture · AI-computational design · Germany from 2027</span><span lang="de">Architektur · KI-gestütztes Computational Design · Deutschland ab 2027</span></p>
-      <h1>Abdullah Al Numan <em>Xyean</em></h1>
-      <p class="rh-lede">
-        <span lang="en">Design, construction drawings and site supervision — 7+ years of practice — plus Rhino and Grasshopper workflows built with AI and checked in the model. Now M.A. Architecture [DIA] at Hochschule Anhalt.</span>
-        <span lang="de">Entwurf, Ausführungsplanung und Bauüberwachung – über 7 Jahre Praxis – dazu Rhino- und Grasshopper-Workflows, mit KI gebaut und im Modell geprüft. Jetzt Master Architecture [DIA] an der Hochschule Anhalt.</span>
-      </p>
-      <div class="cta">
-        <a class="btn solid" href="#apply"><span lang="en">Application at a glance</span><span lang="de">Bewerbung auf einen Blick</span></a>
-        <a class="btn accent" href="#ai"><span lang="en">AI-computational workflows ↓</span><span lang="de">KI-Computational-Workflows ↓</span></a>
+<!-- ===== INTRO: name + portrait (classic intro brought back, Xyean 24 Dec 2026) ===== -->
+<div class="hero hx" id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hx-copy">
+        <p class="eyebrow hx-in"><span lang="en">Architecture · job or internship · Germany from 2027</span><span lang="de">Architektur · Stelle oder Praktikum · Deutschland ab 2027</span></p>
+        <h1><span class="hx-l"><span>Abdullah Al</span></span> <span class="hx-l"><span>Numan <em>Xyean</em></span></span></h1>
+        <p class="lede hx-in">
+          <span lang="en">Architecture graduate (B.Arch, Khulna University) with 7+ years of practice in design, construction drawings and site supervision, and founder of the Dhaka studio SpaceVerse. Now enrolled in the M.A. Architecture [DIA] at Hochschule Anhalt, I build Rhino and Grasshopper workflows with AI and check every result in the model. I am looking for a position or an internship in an architecture office in Germany: anywhere in the country from 2027, remote from now.</span>
+          <span lang="de">Architekturabschluss (B.Arch, Khulna University) mit über 7 Jahren Praxis in Entwurf, Ausführungsplanung und Bauüberwachung; Gründer des Büros SpaceVerse in Dhaka. Derzeit studiere ich im Master Architecture [DIA] an der Hochschule Anhalt und entwickle Rhino- und Grasshopper-Workflows mit KI, deren Ergebnisse ich im Modell prüfe. Ich suche eine Stelle oder ein Praktikum in einem Architekturbüro in Deutschland: deutschlandweit ab 2027, remote ab sofort.</span>
+        </p>
+        <div class="cta hx-in">
+          <a class="btn solid" href="#apply"><span lang="en">Application at a glance</span><span lang="de">Bewerbung auf einen Blick</span></a>
+          <a class="btn accent" href="#ai"><span lang="en">AI-computational workflows ↓</span><span lang="de">KI-Computational-Workflows ↓</span></a>
+          <a class="btn" href="lebenslauf.pdf" target="_blank" rel="noopener"><span lang="en">Lebenslauf (German CV)</span><span lang="de">Lebenslauf (PDF)</span></a>
+          <a class="btn" href="arbeitsproben.pdf" target="_blank" rel="noopener"><span lang="en">Work samples (PDF)</span><span lang="de">Arbeitsproben (PDF)</span></a>
+        </div>
+        <a class="hx-sig hx-in" href="#walk"><small class="mono"><span lang="en">Signature project</span><span lang="de">Signaturprojekt</span></small> <b>Silicon Heights, Mymensingh</b> <span lang="en">19-storey mixed-use tower · 37,220 m² · in construction</span><span lang="de">19-geschossiges Wohn- und Geschäftshaus · 37.220 m² · im Bau</span> <i aria-hidden="true">→</i></a>
       </div>
+      <figure class="portrait hx-portrait">
+        <img src="images/zyean.webp" width="900" height="900" alt="Portrait of Abdullah Al Numan Xyean" data-de-alt="Porträt von Abdullah Al Numan Xyean" fetchpriority="high">
+        <figcaption><span>Abdullah Al Numan Xyean</span><span lang="en">B.Arch · M.A. student</span><span lang="de">B.Arch · M.A.-Student</span></figcaption>
+      </figure>
     </div>
-    <a class="rh-sig" href="#walk">
-      <small class="mono"><span lang="en">Signature project</span><span lang="de">Signaturprojekt</span></small>
-      <b>Silicon Heights, Mymensingh</b>
-      <span lang="en">19-storey mixed-use tower · 37,220 m² · in construction</span><span lang="de">19-geschossiges Wohn- und Geschäftshaus · 37.220 m² · im Bau</span>
-    </a>
-    <div class="rh-cue" aria-hidden="true"><span lang="en">Scroll</span><span lang="de">Scrollen</span><i></i></div>
-    <div class="rh-tb wrap">
-      <div class="tb" aria-label="Summary" data-de-aria-label="Zusammenfassung">
-        <div><small><span lang="en">Seeking</span><span lang="de">Gesucht</span></small><span lang="en">Job or internship, architecture office</span><span lang="de">Stelle oder Praktikum im Architekturbüro</span></div>
-        <div><small><span lang="en">Available</span><span lang="de">Verfügbar</span></small><span lang="en">Germany-wide 2027 · remote now</span><span lang="de">Deutschlandweit 2027 · remote sofort</span></div>
-        <div><small><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></small><span lang="en">7+ years · HOAI stages 2, 4, 5, 8</span><span lang="de">7+ Jahre · LP 2, 4, 5, 8</span></div>
-        <div><small><span lang="en">Education</span><span lang="de">Studium</span></small><span lang="en">B.Arch (5 yrs) · M.A. Hochschule Anhalt</span><span lang="de">B.Arch (5 J.) · M.A. Hochschule Anhalt</span></div>
-        <div><small><span lang="en">Tools</span><span lang="de">Werkzeuge</span></small><span>Rhino · Grasshopper · Claude via Rhino MCP · AutoCAD · Revit · D5</span></div>
-        <div><small><span lang="en">Languages</span><span lang="de">Sprachen</span></small><span lang="en">German A1 (Goethe) → B2 · English C1</span><span lang="de">Deutsch A1 (Goethe) → B2 · Englisch C1</span></div>
+    <div class="tb" aria-label="Summary" data-de-aria-label="Zusammenfassung">
+      <div><small><span lang="en">Seeking</span><span lang="de">Gesucht</span></small><span lang="en">Job or internship, architecture office</span><span lang="de">Stelle oder Praktikum im Architekturbüro</span></div>
+      <div><small><span lang="en">Available</span><span lang="de">Verfügbar</span></small><span lang="en">Germany-wide 2027 · remote now</span><span lang="de">Deutschlandweit 2027 · remote sofort</span></div>
+      <div><small><span lang="en">Experience</span><span lang="de">Berufserfahrung</span></small><span lang="en">7+ years · HOAI stages 2, 4, 5, 8</span><span lang="de">7+ Jahre · LP 2, 4, 5, 8</span></div>
+      <div><small><span lang="en">Education</span><span lang="de">Studium</span></small><span lang="en">B.Arch (5 yrs) · M.A. Hochschule Anhalt</span><span lang="de">B.Arch (5 J.) · M.A. Hochschule Anhalt</span></div>
+      <div><small><span lang="en">Tools</span><span lang="de">Werkzeuge</span></small><span>Rhino · Grasshopper · Claude via Rhino MCP · AutoCAD · Revit · D5</span></div>
+      <div><small><span lang="en">Languages</span><span lang="de">Sprachen</span></small><span lang="en">German A1 (Goethe) → B2 · English C1</span><span lang="de">Deutsch A1 (Goethe) → B2 · Englisch C1</span></div>
       </div>
-    </div>
   </div>
 </div>
 
@@ -1192,7 +1222,6 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
     const vh = innerHeight;
     const docMax = document.documentElement.scrollHeight - vh;
     prog.style.setProperty("--sp", docMax > 0 ? (scrollY / docMax).toFixed(4) : 0);
-    bar.classList.toggle("over", scrollY < (document.getElementById("hero").offsetHeight - vh * 1.05));
     if (!root.classList.contains("motion")) return;
     for (const s of secs){
       const r = s.getBoundingClientRect();
