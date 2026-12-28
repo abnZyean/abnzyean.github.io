@@ -1472,7 +1472,7 @@ window.PRACTICE_PROJECTS = [
    "area": "",
    "scope": "Studio IX",
    "status": "Academic",
-   "role": "Concept, drawings and SketchUp model."
+   "role": "Individual work: design, drawings, SketchUp and physical model."
   },
   "de": {
    "t": "Virtual Game Development Centre",
@@ -1484,7 +1484,7 @@ window.PRACTICE_PROJECTS = [
    "area": "",
    "scope": "Studio IX",
    "status": "Studium",
-   "role": "Konzept, Zeichnungen und SketchUp-Modell."
+   "role": "Einzelarbeit: Entwurf, Zeichnungen, SketchUp- und Arbeitsmodell."
   },
   "imgs": [
    {
@@ -1533,7 +1533,7 @@ window.PRACTICE_PROJECTS = [
   "id": "pause-in-motion",
   "cat": "Academic",
   "catDe": "Studium",
-  "by": "Studio V · Khulna University",
+  "by": "Studio VI · Khulna University",
   "en": {
    "t": "Pause in Motion",
    "loc": "Khulna University (studio)",
@@ -1542,7 +1542,7 @@ window.PRACTICE_PROJECTS = [
    "client": "",
    "year": "",
    "area": "",
-   "scope": "Studio V — structural exploration",
+   "scope": "Studio VI — structural exploration",
    "status": "Academic",
    "role": "Individual studio project: concept, plans, Rhino model and physical model."
   },
@@ -1554,7 +1554,7 @@ window.PRACTICE_PROJECTS = [
    "client": "",
    "year": "",
    "area": "",
-   "scope": "Studio V – Tragwerksstudie",
+   "scope": "Studio VI – Tragwerksstudie",
    "status": "Studium",
    "role": "Eigenständiger Studioentwurf: Konzept, Pläne, Rhino-Modell und physisches Modell."
   },

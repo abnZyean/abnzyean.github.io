@@ -3,7 +3,7 @@
 ## What this is
 Personal portfolio for Abdullah Al Numan Xyean (licensed architect, founder of Spaceverse Ltd., Dhaka) aimed at
 German architecture offices: he seeks a job (Mitarbeit) or an internship, anywhere in Germany from 2027, remote now
-(decided 9 Nov 2026). German is the default language. Residence: permit for study (§ 16b AufenthG) via the
+(decided 9 Nov 2026). German is the default language. Residence: study visa not issued yet; online from Dhaka until then (confirm with Xyean before going live). Permit for study (§ 16b AufenthG) will come via the
 M.A. Architecture [DIA] at Hochschule Anhalt (enrolled WS 2026/27).
 Hosted free on GitHub Pages from the `main` branch root.
 
@@ -29,10 +29,9 @@ Hosted free on GitHub Pages from the `main` branch root.
   Academic (`cat: "Academic"`) and competition (`cat: "Competition"`) projects are in `data.js` too, with galleries cropped
   from Xyean's A3 portfolio boards (Drive: ACADEMIC / COMPETITION / PROFESSIONAL PORTFOLIO.pdf). Items without images
   (Bamiyan, Berger Award) stay in the "Also shortlisted & exhibited" list in `index.html`.
-- `lebenslauf.pdf` (German, with photo) is generated from `lebenslauf.src.html` the same way; `arbeitsproben.pdf` = cover +
-  Drive PROFESSIONAL, ACADEMIC, COMPETITION PORTFOLIO.pdf merged with pikepdf (12 A3 pages). `arbeitsproben-hohe-aufloesung.pdf`
-  is that full file (7 MB); `arbeitsproben.pdf` is the version compressed from it (keep it under 5 MB, many German upload forms stop there). The cover (page 1) is printed from `arbeitsproben-cover.src.html` with the
-  same Chrome command (A3 landscape) and swapped in with pikepdf; pages 2–12 stay as they are.
+- `lebenslauf.pdf` (German, with photo) is generated from `lebenslauf.src.html` the same way; `arbeitsproben-hohe-aufloesung.pdf` is his
+  31-page A4 portfolio of 28 Dec 2026 (from the SCHOLARSHIP project; replaces the 12 A3 boards); `arbeitsproben.pdf` is compressed from it (keep it
+  under 5 MB, many German upload forms stop there). On its cover PICC reads "exhibited", never "shortlisted".
 - The HOAI matrix in `#apply` maps only documented tasks to LP 1–9; change it only from the CV or Xyean's word.
 - `cv.pdf` is generated from `cv.src.html` (public version: no address, phone, DOB, referees' contacts). Regenerate with
   `google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=cv.pdf cv.src.html`. Keep it at 2 A4 pages.
@@ -75,7 +74,7 @@ Hosted free on GitHub Pages from the `main` branch root.
   The CV's "Single Family Triplex, Mymensingh" is mapped to spaceverseltd.com's Chayabithi Triplex (Gazipur, client Dostogir
   Family) — location shown as Gazipur per the project source; Xyean to confirm whether the CV's "Mymensingh" is a typo.
 - From the portfolio boards: thesis "High Tech Park" Studio X, supervisor Dr. Anirban Mostafa, physical model ·
-  "Pause in Motion" Studio V metro station · PICC 2024: concept development, plan/presentation drawings · IEB Convention
+  "Pause in Motion" Studio VI (2015; the old board said V) metro station · PICC 2024: concept development, plan/presentation drawings · IEB Convention
   Centre 2017 (Agargaon): 3D visualisation + graphic post-production, team Ratul/Yasmin/Imam/Riyadh · Public Library
   Shahbag 2017: same role, team Ratul/Emran/Riyadh · "Land is More" Affordable Housing Dolpur, Savar 2019: same role,
   team Ratul/Yasmin/Abbas · Ma O Shishu board: Uttara, 670 m² site, FAR 5.5, JV with MAIN Arch, PM + construction
