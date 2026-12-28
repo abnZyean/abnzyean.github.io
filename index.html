@@ -1007,7 +1007,7 @@ figure.cs-ba{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));g
   </div>
 </dialog>
 
-<script src="data.js?v=20261225"></script>
+<script src="data.js?v=20261228"></script>
 <script>
 const P = window.PRACTICE_PROJECTS || [];
 const FILTERS = [
@@ -1068,6 +1068,7 @@ function info(){
       <h3>${esc(t.t)}</h3>
       ${t.role?`<p class="role"><span class="k">${K.r}</span><br>${esc(t.role)}</p>`:""}
       <p>${esc(t.b || t.d)}</p>
+      ${p.page?`<p><a href="${esc(p.page)}">${l==="de"?"Zur Projektseite mit Grundrissen und Schnitt →":"Project page with plans and section →"}</a></p>`:""}
       <dl>
         <dt>${K.l}</dt><dd>${esc(t.loc)}</dd>
         ${t.client?`<dt>${K.c}</dt><dd>${esc(t.client)}</dd>`:""}

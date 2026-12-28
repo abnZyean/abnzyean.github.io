@@ -1457,6 +1457,79 @@ window.PRACTICE_PROJECTS = [
   "byDe": "B.Arch-Abschlussarbeit · Khulna University"
  },
  {
+  "id": "virtual-game-development-centre",
+  "cat": "Academic",
+  "catDe": "Studium",
+  "by": "Studio IX · Khulna University",
+  "page": "work/virtual-game-development-centre/",
+  "en": {
+   "t": "Virtual Game Development Centre",
+   "loc": "Khulna University (studio)",
+   "d": "Gaming halls, exhibition and workplaces for game developers, raised over an open court.",
+   "b": "A studio project for a place where people who play games and people who make them meet. The halls and the tower are raised, so the ground stays public with a planted court, a plaza and an open exhibition space. A folded bar spans the court; its slope becomes seating that leads to the gaming hall. The developers work in the leaning tower above. The structural concept shown last was added in 2026 with AI assistance; it is indicative and not checked by an engineer.",
+   "client": "",
+   "year": "2017",
+   "area": "",
+   "scope": "Studio IX",
+   "status": "Academic",
+   "role": "Concept, drawings and SketchUp model."
+  },
+  "de": {
+   "t": "Virtual Game Development Centre",
+   "loc": "Khulna University (Studio)",
+   "d": "Gaming-Hallen, Ausstellung und Arbeitsplätze für Spieleentwickler, angehoben über einem offenen Hof.",
+   "b": "Ein Studioentwurf für einen Ort, an dem sich Spielende und Spieleentwickler begegnen. Hallen und Turm sind angehoben, damit der Boden mit bepflanztem Hof, Platz und offener Ausstellungsfläche öffentlich bleibt. Ein gefalteter Riegel überspannt den Hof; seine Schräge wird zur Sitztreppe in die Gaming-Halle. Die Entwickler arbeiten im geneigten Turm darüber. Das zuletzt gezeigte Tragwerkskonzept kam 2026 mit KI-Unterstützung hinzu; es ist eine erste Annahme und nicht von einem Tragwerksplaner geprüft.",
+   "client": "",
+   "year": "2017",
+   "area": "",
+   "scope": "Studio IX",
+   "status": "Studium",
+   "role": "Konzept, Zeichnungen und SketchUp-Modell."
+  },
+  "imgs": [
+   {
+    "src": "images/virtual-game-development-centre/00.webp",
+    "w": 1600,
+    "h": 1054
+   },
+   {
+    "src": "images/virtual-game-development-centre/01.webp",
+    "w": 1400,
+    "h": 1100
+   },
+   {
+    "src": "images/virtual-game-development-centre/02.webp",
+    "w": 1103,
+    "h": 1600
+   },
+   {
+    "src": "images/virtual-game-development-centre/03.webp",
+    "w": 1196,
+    "h": 1600
+   },
+   {
+    "src": "images/virtual-game-development-centre/04.webp",
+    "w": 1206,
+    "h": 1600
+   },
+   {
+    "src": "images/virtual-game-development-centre/05.webp",
+    "w": 1272,
+    "h": 1368
+   },
+   {
+    "src": "images/virtual-game-development-centre/06.webp",
+    "w": 1300,
+    "h": 1498
+   },
+   {
+    "src": "images/virtual-game-development-centre/07.webp",
+    "w": 1090,
+    "h": 1049
+   }
+  ]
+ },
+ {
   "id": "pause-in-motion",
   "cat": "Academic",
   "catDe": "Studium",

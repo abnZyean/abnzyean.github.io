@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-de="Virtual Game Development Centre: Studio IX, Khulna University — Abdullah Al Numan Xyean">Virtual Game Development Centre: Studio IX, Khulna University — Abdullah Al Numan Xyean</title>
+<meta name="description" content="Studioentwurf (2017, Studio IX, Khulna University): Gaming-Hallen, Ausstellung und Arbeitsplätze für Spieleentwickler um einen offenen Hof. Grundrisse, Schnitt, Konzeptskizze und Tragwerkskonzept.">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/case.css">
+<link rel="stylesheet" href="../../assets/work.css">
+<style>
+.vg-2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 40px;align-items:start}
+.vg-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;margin-top:32px}
+.vg-list{margin:0 0 24px;padding:0;list-style:none}
+.vg-list li{padding:10px 0;border-top:1px solid var(--line)}
+.vg-num{counter-reset:n}
+.vg-num li{counter-increment:n;display:grid;grid-template-columns:36px 1fr}
+.vg-num li::before{content:"0" counter(n);font:500 12px/2 var(--mono);color:var(--accent)}
+.vg-note{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:0 0 28px}
+.vg-why th,.vg-why td{white-space:normal;text-align:left;vertical-align:top}
+.vg-why table{margin-top:0}
+.vg-tower{max-width:760px}
+@media(max-width:820px){.vg-2,.vg-3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">XYEAN<b>/</b>ARCH</a>
+    <nav aria-label="Site" data-de-aria-label="Website">
+      <a href="../" data-de="Arbeiten">Work</a>
+      <a href="/#apply" data-de="Bewerbung">Application</a>
+      <a href="/#cv" data-de="Lebenslauf">CV</a>
+      <a href="/#contact" data-de="Kontakt">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-de-aria-label="Sprache">
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="q wrap" id="project">
+  <a class="back mono" href="../" data-de="← Alle Arbeiten">← All work</a>
+  <p class="mono" data-de="Entwurfsprojekt · Studio IX · 2017">Design project · Studio IX · 2017</p>
+  <h1 data-de="Virtual Game <em>Development</em> Centre">Virtual Game <em>Development</em> Centre</h1>
+  <dl class="facts">
+    <div><dt data-de="Aufgabe">Task</dt><dd data-de="Ein Ort, an dem sich Spielende und Spieleentwickler begegnen">A place where people who play games and people who make them meet</dd></div>
+    <div><dt data-de="Kontext">Context</dt><dd data-de="Studio IX, B.Arch, Khulna University">Studio IX, B.Arch, Khulna University</dd></div>
+    <div><dt data-de="Meine Rolle">My role</dt><dd class="role" data-de="Konzept, Zeichnungen und SketchUp-Modell.">Concept, drawings and SketchUp model.</dd></div>
+    <div><dt data-de="Weiterarbeit 2026">Later work, 2026</dt><dd class="role" data-de="Grasshopper-Nachbau und Tragwerkskonzept, beides mit KI">Grasshopper rebuild and structural concept, both with AI</dd></div>
+  </dl>
+  <nav class="toc" aria-label="On this page" data-de-aria-label="Auf dieser Seite">
+    <a href="#idea" data-de="Idee">Idea</a><a href="#section" data-de="Schnitt">Section</a><a href="#plans" data-de="Grundrisse">Plans</a><a href="#structure" data-de="Tragwerk">Structure</a><a href="#rebuild" data-de="Nachbau">Rebuild</a>
+  </nav>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <figure class="hero">
+        <button type="button" class="zoomable" data-full="img/node-view.webp"><img src="img/node-view.webp" width="1600" height="1054" alt="Night view from the road junction: a leaning glazed tower above folded, cantilevered volumes around an open plaza" data-de-alt="Nachtansicht von der Straßenkreuzung: ein geneigter verglaster Turm über gefalteten, auskragenden Baukörpern um einen offenen Platz"></button>
+        <figcaption data-de="Blick von der Straßenkreuzung. Visualisierung aus dem Studio, 2017.">View from the road junction. Studio render, 2017.</figcaption>
+      </figure>
+  </div>
+</section>
+
+<section class="band" id="idea">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Idee">Idea</p><h2 data-de="Drei Probleme, <em>ein</em> offenes Erdgeschoss">Three problems, <em>one</em> open ground floor</h2></div>
+      <p data-de="Hallen und Turm sind angehoben, damit der Boden öffentlich bleibt: ein bepflanzter Hof, ein Platz und eine offene Ausstellungsfläche.">The halls and the tower are raised, so the ground stays public: a planted court, a plaza and an open exhibition space.</p>
+    </div>
+    <div class="vg-2">
+      <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/concept-section.webp"><img src="img/concept-section.webp" width="1300" height="1498" alt="Hand-drawn concept section in marker: tower with roof garden, a hall raised over the public ground and parking below" data-de-alt="Handgezeichneter Konzeptschnitt mit Marker: Turm mit Dachgarten, eine über dem öffentlichen Boden angehobene Halle und Parkebenen darunter" loading="lazy"></button>
+        <figcaption data-de="Konzeptschnitt, von Hand gezeichnet. Die Nummern verweisen auf die Liste.">Concept section, drawn by hand. Numbers refer to the list.</figcaption>
+      </figure>
+      <div>
+        <div class="vg-why"><table>
+          <thead><tr><th data-de="Problem">Problem</th><th data-de="Antwort im Entwurf">Answer in the design</th></tr></thead>
+          <tbody>
+            <tr><td data-de="Einsteiger und Profis begegnen sich selten.">Beginners and professionals rarely meet.</td><td data-de="Gemeinsame Hallen und Pausenzonen, gut sichtbar und leicht erreichbar.">Shared halls and breakout spaces that are easy to see and reach.</td></tr>
+            <tr><td data-de="Bei langen Arbeitszeiten lässt die Konzentration nach.">Concentration drops over long working hours.</td><td data-de="Grüne Freiräume mit Verbindung zum öffentlichen Leben.">Green breathing spaces, connected to public activity.</td></tr>
+            <tr><td data-de="Die Öffentlichkeit sieht wenig von der Branche.">The public sees little of the industry.</td><td data-de="Ein offener Platz und Treffpunkte im Freien.">An open plaza and outdoor places to gather.</td></tr>
+          </tbody>
+        </table></div>
+        <h3 style="margin:32px 0 10px" data-de="Umweltziele in der Skizze">Environmental aims in the sketch</h3>
+        <ol class="vg-list vg-num">
+        <li data-de="Gründach">Green roof</li>
+        <li data-de="Wiederverwendete lokale Materialien">Recycled local materials</li>
+        <li data-de="Tageslicht">Daylight</li>
+        <li data-de="Raumluft und Innenraumqualität">Indoor environment quality</li>
+        <li data-de="Solarenergie">Solar energy</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="section">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Schnitt A–A′">Section A–A′</p><h2 data-de="Der Hof läuft <em>unter</em> dem Gebäude durch">The court runs <em>under</em> the building</h2></div>
+      <p data-de="Ein gefalteter Riegel überspannt den Hof. Seine Schräge wird zur Sitztreppe hinunter in die Gaming-Halle. Oben liegen drei Ebenen für Einsteiger, darunter hängt der Kinderbereich, unter der Erde liegen zwei Parkebenen.">A folded bar spans the court. Its slope becomes seating that leads down to the gaming hall. Three beginners’ floors sit on top, the kids’ zone hangs below them, and two parking levels lie underground.</p>
+    </div>
+    <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/section-aa.webp"><img src="img/section-aa.webp" width="1800" height="1414" alt="Section A–A′: folded bar with three beginners’ levels over a tree court, seating slope to the gaming hall, tower behind and two parking levels" data-de-alt="Schnitt A–A′: gefalteter Riegel mit drei Einsteiger-Ebenen über einem Baumhof, Sitztreppe zur Gaming-Halle, dahinter der Turm und zwei Parkebenen" loading="lazy"></button>
+        <figcaption data-de="Schnitt A–A′. Der Turm steht hinter der Schnittebene.">Section A–A′. The tower stands behind the cut.</figcaption>
+      </figure>
+  </div>
+</section>
+
+<section class="band" id="plans">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Grundrisse">Plans</p><h2 data-de="Vom Platz hinauf zu den <em>Arbeitsplätzen</em>">From the plaza up to the <em>desks</em></h2></div>
+      <p data-de="Ein L-förmiger Flügel nimmt die Hallen auf. Ein eigener Aufzugskern auf dem Platz erschließt den angehobenen Riegel. Die orange Linie markiert den Schnitt A–A′.">An L-shaped wing holds the halls. A separate lift core on the plaza serves the raised bar. The orange line marks section A–A′.</p>
+    </div>
+    <div class="vg-2">
+      <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/plan-ground.webp"><img src="img/plan-ground.webp" width="1730" height="2510" alt="Ground floor plan with site: L-shaped wing, planted court, paved plaza and a free-standing lift core" data-de-alt="Erdgeschossgrundriss mit Grundstück: L-förmiger Flügel, bepflanzter Hof, gepflasterter Platz und ein frei stehender Aufzugskern" loading="lazy"></button>
+        <figcaption data-de="Erdgeschoss">Ground floor</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin-bottom:10px" data-de="Erdgeschoss">Ground floor</h3>
+        <ul class="vg-list">
+        <li data-de="Zwei überdachte Eingänge führen vom Platz in den Flügel.">Two covered entrances lead from the plaza into the wing.</li>
+        <li data-de="Eine offene Ausstellungsfläche öffnet sich zum Platz.">An open exhibition space faces the plaza.</li>
+        <li data-de="Serverraum, Generator und Gebäudetechnik liegen an der geschlossenen Außenseite.">Server room, generator and building management line the closed outer side.</li>
+        <li data-de="Autos fahren am Rand des Grundstücks ein, abseits des Hofs.">Cars enter at the edge of the site, away from the court.</li>
+        </ul>
+        <p class="cap" data-de="Zeichnungen der Präsentationsblätter von 2017, für den Bildschirm umgefärbt. Nicht maßstäblich.">Drawings re-toned from the 2017 presentation sheets for reading on screen. Not to scale.</p>
+      </div>
+    </div>
+    <div class="vg-3">
+      <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/plan-10.webp"><img src="img/plan-10.webp" width="1386" height="1854" alt="Plan at +10 m: two gaming halls, café, souvenir shop and kids’ stations" data-de-alt="Grundriss auf +10 m: zwei Gaming-Hallen, Café, Souvenirladen und Kinderstationen" loading="lazy"></button>
+        <figcaption data-de="+10 m: Gaming-Hallen, Café, Laden, Kinderstationen">+10 m: gaming halls, café, shop, kids’ stations</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/plan-14-6.webp"><img src="img/plan-14-6.webp" width="1398" height="1854" alt="Plan at +14.6 m: galleries around the voids of both halls, and exhibition" data-de-alt="Grundriss auf +14,6 m: Ränge um die Lufträume beider Hallen und Ausstellung" loading="lazy"></button>
+        <figcaption data-de="+14,6 m: Ränge der Hallen und Ausstellung">+14.6 m: hall galleries and exhibition</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/plan-19-5.webp"><img src="img/plan-19-5.webp" width="1350" height="1746" alt="Plan at +19.5 m: exhibition, upper part of the halls and beginners’ zone" data-de-alt="Grundriss auf +19,5 m: Ausstellung, oberer Bereich der Hallen und Einsteigerbereich" loading="lazy"></button>
+        <figcaption data-de="+19,5 m: Ausstellung und Einsteigerbereich">+19.5 m: exhibition and beginners’ zone</figcaption>
+      </figure>
+    </div>
+    <div class="vg-2" style="margin-top:48px">
+      <figure class="shot vg-tower">
+        <button type="button" class="zoomable" data-full="img/plan-tower.webp"><img src="img/plan-tower.webp" width="1272" height="1368" alt="Typical tower plan: core on one side, workstations around it" data-de-alt="Regelgeschoss des Turms: Kern an einer Seite, Arbeitsplätze ringsum" loading="lazy"></button>
+        <figcaption data-de="Turm, Regelgeschoss">Tower, typical floor</figcaption>
+      </figure>
+      <div><h3 style="margin-bottom:10px" data-de="Turm">Tower</h3>
+        <p data-de="Hier arbeiten die Entwickler. Der Kern mit Aufzügen, Treppen und Nebenräumen liegt an einer Seite, so teilen sich die Arbeitsplätze eine offene Fläche ringsum.">The developers work here. The core with lifts, stairs and services sits to one side, so the desks share one open floor around it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="structure">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono" data-de="Tragwerk">Structure</p><h2 data-de="Von der Skelettskizze zum <em>Konzept</em>">From a skeleton sketch to a <em>concept</em></h2></div>
+      <p data-de="2017 habe ich den gefalteten Riegel und die Halle als Stahlskelett gezeichnet. Im November 2026 habe ich es mit Claude wieder aufgenommen und die Idee auf das ganze Gebäude erweitert.">In 2017 I drew the folded bar and the hall as a steel skeleton. In November 2026 I returned to it with Claude and extended the idea to the whole building.</p>
+    </div>
+    <p class="vg-note" data-de="<b>Nur eine erste Annahme.</b> Das Konzept von 2026 entstand mit KI-Unterstützung. Die Abmessungen sind erste Schätzungen und nicht von einem Tragwerksplaner geprüft."><b>Indicative only.</b> The 2026 concept is AI-assisted. Its sizes are first estimates, and no structural engineer has checked them.</p>
+    <div class="vg-2">
+      <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/structure-axo.webp"><img src="img/structure-axo.webp" width="1090" height="1049" alt="Axonometric of the full structural concept: dark frame, red diagonals, concrete cores" data-de-alt="Axonometrie des gesamten Tragwerkskonzepts: dunkler Rahmen, rote Diagonalen, Betonkerne" loading="lazy"></button>
+        <figcaption data-de="Tragwerkskonzept, November 2026. Rot: Diagonalen und geneigte Stützen.">Structural concept, November 2026. Red: diagonals and leaning columns.</figcaption>
+      </figure>
+      <div>
+        <figure class="shot">
+        <button type="button" class="zoomable" data-full="img/skeleton-2017.webp"><img src="img/skeleton-2017.webp" width="1470" height="774" alt="Line drawing of the steel skeleton from 2017: folded bar on raked legs and the lower hall" data-de-alt="Linienzeichnung des Stahlskeletts von 2017: gefalteter Riegel auf schrägen Stützen und die niedrigere Halle" loading="lazy"></button>
+        <figcaption data-de="Stahlskelett, Studiozeichnung, 2017">Steel skeleton, studio drawing, 2017</figcaption>
+      </figure>
+        <ul class="vg-list" style="margin-top:24px">
+        <li data-de="<b>Gefalteter Riegel:</b> Jede Längsfassade ist ein hohes Fachwerk, die Geschosse dazwischen kommen ohne Stützen aus."><b>Folded bar:</b> each long façade is one deep truss, so the floors between need no columns.</li>
+        <li data-de="<b>Turm:</b> Die Randstützen folgen der Neigung; Fachwerke an beiden Knicken binden sie an den Kern an."><b>Tower:</b> the perimeter columns follow the lean; trusses at both bends tie them to the core.</li>
+        <li data-de="<b>Offene Frage:</b> Der schlanke Kern muss die Neigung aufnehmen. Das ist der erste Punkt für die Tragwerksplanung."><b>Open question:</b> the slender core has to resist the lean. That is the first point for an engineer.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:40px">
+      <figure class="shot vg-tower">
+        <button type="button" class="zoomable" data-full="img/structure-south.webp"><img src="img/structure-south.webp" width="908" height="857" alt="Elevation of the structural concept: folded bar on the left, leaning tower on the right" data-de-alt="Ansicht des Tragwerkskonzepts: links der gefaltete Riegel, rechts der geneigte Turm" loading="lazy"></button>
+        <figcaption data-de="Ansicht des Konzepts über der transparent dargestellten Architektur">Elevation of the concept over the ghosted architecture</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rebuild">
+  <div class="wrap chap one">
+    <div><p class="mono" data-de="Dasselbe Gebäude, weitergeführt">The same building, continued</p>
+      <ol>
+        <li><a href="../daad-5-1/"><span>→</span><b data-de="Computational-Fall: ein Python-Skript gegen mein SketchUp-Modell">Computational case: one Python script against my SketchUp model</b><i class="mono" data-de="86–92 % innerhalb von 0,3 m">86–92% within 0.3 m</i></a></li>
+        <li><a href="../"><span>→</span><b data-de="Alle Arbeiten">All work</b></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Abdullah Al Numan Xyean · <a href="mailto:abnzyean@yahoo.com">abnzyean@yahoo.com</a> · <a href="https://www.linkedin.com/in/architect-zyean/">LinkedIn</a> · <a href="/impressum.html" data-de="Impressum">Legal notice</a> · <a href="/datenschutz.html" data-de="Datenschutz">Privacy</a></div></footer>
+
+<script src="../../assets/work.js?v=20261225"></script>
+</body>
+</html>
