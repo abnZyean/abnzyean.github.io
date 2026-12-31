@@ -3,7 +3,7 @@
 ## What this is
 Personal portfolio for Abdullah Al Numan Xyean (licensed architect, founder of Spaceverse Ltd., Dhaka) aimed at
 German architecture offices: he seeks a job (Mitarbeit) or an internship, anywhere in Germany from 2027, remote now
-(decided 9 Nov 2026). German is the default language. Residence: study visa not issued yet; online from Dhaka until then (confirm with Xyean before going live). Permit for study (§ 16b AufenthG) will come via the
+(decided 9 Nov 2026). German is the default language. Residence: study visa expected in February 2027 (Xyean, 31 Dec 2026), not issued yet; online from Dhaka until then. Permit for study (§ 16b AufenthG) will come via the
 M.A. Architecture [DIA] at Hochschule Anhalt (enrolled WS 2026/27).
 Hosted free on GitHub Pages from the `main` branch root.
 
@@ -79,7 +79,7 @@ Hosted free on GitHub Pages from the `main` branch root.
   Shahbag 2017: same role, team Ratul/Emran/Riyadh · "Land is More" Affordable Housing Dolpur, Savar 2019: same role,
   team Ratul/Yasmin/Abbas · Ma O Shishu board: Uttara, 670 m² site, FAR 5.5, JV with MAIN Arch, PM + construction
   detail drawings (board; CV dates used) · Ma Matin board says project year 2018–19 (CV Feb 2023– used).
-- Live LinkedIn URL: https://www.linkedin.com/in/architect-zyean/ (abdullah-numan-architecture redirects to it).
+- Live LinkedIn URL: https://www.linkedin.com/in/architect-abdullah-al-numan/ (confirmed by Xyean, 31 Dec 2026; do not use architect-zyean).
 - Name: Abdullah Al Numan Xyean (legal spelling on passport/certificates; Xyean's decision 2 Nov 2026: use Xyean on the site
   and CV). The GitHub handle/URL abnzyean and the email keep the old spelling. Public email: abnzyean@yahoo.com (his choice, 10 Nov 2026; matches LinkedIn).
 
